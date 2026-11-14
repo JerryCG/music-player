@@ -6075,6 +6075,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/grandchase_koreanartists.mp3?raw=true",
             name:"【GrandChase 永恆冒險】主題曲(全)",
             artist:"Korean Artists"
+        },
+        {
+            id:883,
+            genre:"Light Music",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/starpowder_kiraramagic.mp3?raw=true",
+            name:"Star Powder",
+            artist:"Kirara Magic"
         }
     ]
 }
