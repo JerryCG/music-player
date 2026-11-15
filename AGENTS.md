@@ -1,0 +1,193 @@
+# AGENTS.md — 果子狸のMusic Player
+
+Read this before changing the app. Prefer live git/repo state over any chat memory if they disagree.
+
+Personal static GitHub Pages PWA for [JerryCG](https://github.com/JerryCG). **Push to `main` is the live site.** Audio files live in a separate repo.
+
+| | |
+|--|--|
+| App | 果子狸のMusic Player |
+| Workspace | `D:\cheng\Projects\music-player` |
+| Code | `JerryCG/music-player` (`main`) |
+| Audio | `JerryCG/music-collection-db` (`music/*.mp3`) |
+| Live | https://jerrycg.github.io/music-player/ |
+| Brand | black / gold; Chinese + multi-language catalog |
+
+There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service worker cache, push.
+
+---
+
+## Current status (keep this current)
+
+Update this section on every catalog/SW change.
+
+- **HEAD:** `1fb6de5` — *Add Kirara Magic Star Powder with instrumental placeholder.*
+- **Catalog:** last id **883** (Star Powder / Kirara Magic). Next new track = **884**.
+- **Track count:** 882 entries. IDs 1–883 with a **gap at id 676** (never reuse 676).
+- **SW cache:** `mp-shell-v165` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **Working tree:** keep `main` clean except the in-progress add.
+- **Python:** `python` / `py` are **not** on PATH. Use:
+
+  ```bash
+  uv run --python 3.12 python scripts/download_lyrics.py --ids 884
+  uv run --python 3.12 python scripts/build_lyrics_map.py
+  uv run --python 3.12 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
+  ```
+
+After a deploy, the owner **hard-refreshes** (or clears the service worker) so the new cache name loads.
+
+---
+
+## Architecture
+
+Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.html` loads scripts in order; `js/app.js` boots.
+
+| File | Role |
+|------|------|
+| `js/data/musics.js` | **Only catalog.** `{id,name,artist,genre,file}`. Genres/artists derived at runtime. |
+| `js/data/lyrics-map.js` | Generated embed of every `lyrics/*.lrc`. Do not hand-edit. |
+| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist |
+| `js/library.js` | Genre/artist filters (exact + involves `+`), sort, table |
+| `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI) |
+| `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing |
+| `js/media-session.js` | Lock screen / headset. Covers as 512×512 JPEG **blob** URLs; omit app logo when song art exists |
+| `js/disc-art.js` | Disc visual + iTunes cover cache |
+| `js/sleep-timer.js` | Duration / N songs / end of selection |
+| `js/search.js` | Multi-token search; playing from search resets filters to All + Random |
+| `js/theme.js` | `dark` / `light` |
+| `js/audio-enhance.js` | Beat visualizer |
+| `js/utils.js` | Audio URL candidates + localStorage helpers |
+| `sw.js` | App-shell cache **only** — never MP3s |
+| `archive/` | Historical; **not** loaded by the site. Still append `archive/legacy-catalog/musics.js` when adding tracks. |
+
+Audio URL order (`js/utils.js`): `raw.githubusercontent.com` (path + refs) → jsDelivr → Fastly. Blob `audio/mpeg` is last resort (ORB / range failures). Never use `github.com/.../blob/...?raw=true` for playback.
+
+### Random / Loop
+
+- Random = fixed Fisher–Yates `shuffleOrder`. Prev/next walk it. Reshuffle only after a **full pass** (toast: “All played — reshuffling”).
+- Prev on first shuffle slot wraps to last of the **same** list.
+- `MPPlayer.getRemainingInSession()` = remaining in current Loop index / Random shuffle pass (including current). Sleep “end of selection” uses this.
+
+### Filters / restore
+
+- Artist chips: click = exact, Enter = involves (`+`). Multi-chip OR.
+- Persist `artistRules: [{value, mode}]` in `mp-player-state`. Never restore involves from the artist string alone (that turned `Alan Walker+` into `Alan Walker`).
+- Reload restores **last played session** scope, not pending unplayed dropdown edits.
+
+### localStorage keys
+
+| Key | Purpose |
+|-----|---------|
+| `mp-player-state` | id, mode, position, genre, artist, artistMode, artistRules |
+| `mp-volume` | 0–1 |
+| `mp-theme` | `dark` / `light` |
+| `mp-library-sort` | `id-asc` / `id-desc` / `title-asc` / `artist-asc` |
+| `mp-library-list-open` | track table expanded |
+| `mp-disc-covers-v1` | iTunes/cover cache |
+
+---
+
+## Adding a track
+
+Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit/push until asked.
+
+1. **CDN check** (do this first):
+
+   ```bash
+   curl.exe -sI "https://raw.githubusercontent.com/JerryCG/music-collection-db/main/music/<file>.mp3"
+   ```
+
+   If 404, probe close spellings (owner filenames sometimes typo). **Star Powder** was given as `starpower_…` but the CDN file is `starpowder_kiraramagic.mp3` — use the file that exists, tell the owner. You can still add catalog + lyrics while the mp3 is missing; **do not push** until 200 OK unless the owner insists.
+
+2. Append **next id** to `js/data/musics.js` (compact one-liner) **and** `archive/legacy-catalog/musics.js` (legacy blob-URL object).
+
+3. Lyrics:
+   - Timed LRC: `uv run --python 3.12 python scripts/download_lyrics.py --ids <id>`
+   - Then **restore** `lyrics/_report.json` and `lyrics/_misses.txt` (`git checkout -- lyrics/_report.json lyrics/_misses.txt`) and **surgically** add the new item. The download script rewrites the whole report (15k-line noisy diff).
+   - Owner says “no lyrics” / Light Music / Kugou wrong-match → instrumental placeholder (see below).
+   - Clean QQ junk: studio titles (`260812_Mastered A`), `版权所有` dumps. Keep 词/曲/编曲 credit lines.
+
+4. `uv run --python 3.12 python scripts/build_lyrics_map.py`
+
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v165** → next **v166**).
+
+6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
+
+### Genres (use these strings)
+
+`Chinese Pop` · `Chinese Ancientry` · `Japanese Pop` · `Korean Pop` · `Western Pop` · `Electronic` · `Epic` · `Light Music`
+
+### Filenames
+
+Lowercase, no spaces: `{title}_{artist}.mp3`. Chinese titles often pinyin. Display title may add ` - PinOut OST` / ` - Smash Hit OST` **not** in the filename. Keep the owner’s title spelling (including Traditional Chinese) even if the rest of the catalog is Simplified.
+
+### Instrumental placeholder
+
+```
+[ti:Title]
+[ar:Artist]
+[al:]
+[by:]
+[offset:0]
+[00:00.00]Title - Artist
+[00:01.00]纯音乐，请欣赏
+```
+
+Report item: `"source": "manual"`, `"meta": "instrumental-placeholder"`.
+
+### Shift lyrics
+
+Owner: “move 0.2s earlier” → negative delta. After each shift, rebuild map **and bump SW** even if the add is still uncommitted.
+
+```bash
+uv run --python 3.12 python scripts/shift_lrc.py lyrics/<file>.lrc --delta -0.2 --rebuild-map
+```
+
+`--anchor-text` / `--anchor-time` if they name a line. Script writes 3 decimal places. First vocal time is the number to report back.
+
+---
+
+## Lyrics pipeline
+
+Sources in order: **NetEase → QQ → Kugou → LRCLIB**. Player reads the **embedded map**, not APIs (LRCLIB is a thin browser fallback for missing files only).
+
+| Path | Role |
+|------|------|
+| `lyrics/<mp3-basename>.lrc` | Source of truth per track |
+| `js/data/lyrics-map.js` | What the player loads |
+| `lyrics/_report.json` | Coverage log. Keep PowerShell-ish formatting; surgical edits only |
+| `lyrics/_misses.txt` | Current misses |
+
+`lyrics/README.md` has extra command examples. Kugou can return a **wrong** instrumental (`June` / arkady sevidov). If `[ar:]` / `[ti:]` are not this song, replace with a placeholder.
+
+---
+
+## Do / don’t
+
+- Change only what the owner asked. Catalog adds are the usual task.
+- Verify CDN HEAD before calling a new track playable.
+- Bump SW whenever `musics.js`, `lyrics-map.js`, or shell assets change.
+- After UI/layout/state changes, verify in the browser if tools exist; otherwise say you could not.
+- **Do not** commit unless asked. **Do not** rewrite `_report.json` with `json.dump`.
+- **Do not** cache MP3s in the service worker.
+- **Do not** add a bundler, framework, or backend.
+- **Do not** reuse id **676**.
+- `果子狸のMusic Player.apk` in the repo root is a leftover Android wrap — not how the live app ships.
+
+---
+
+## Open items
+
+1. **Media Session artwork on phone** — v153+ materializes 512×512 JPEG blobs and omits the logo when song art exists. Owner was going to retest after hard-refresh. If lock-screen still shows the app logo: per-song iTunes miss vs blob pipeline; possible same-origin cover proxy.
+2. Optional: Lady Marmalade English lines in 饿狼传说 gap ~02:54–03:21.
+3. README track count and archive “IDs 1–849” are stale; **this file** is the live checklist.
+
+---
+
+## Owner working style
+
+- Adds songs one (or a few) at a time, then lyrics-timing tweaks, then “please commit and push”.
+- May say “you do not need lyrics” (placeholder).
+- May type a filename that 404s; check CDN variants.
+- After push: remind them to hard-refresh for the new `mp-shell-v*`.
+- Write in affirmative language. Do not contrast with alternatives they did not mention.

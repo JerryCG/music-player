@@ -4,6 +4,8 @@ Personal music collection player for [JerryCG](https://github.com/JerryCG). Audi
 
 **Live site:** https://jerrycg.github.io/music-player/
 
+**Agent / takeover notes:** [`AGENTS.md`](AGENTS.md) — architecture, add-track checklist, lyrics, SW cache, current catalog id. Read that before changing the app.
+
 ## Features
 
 - Filter by genre / artist (derived automatically from the catalog)
@@ -41,11 +43,12 @@ This is a **static** GitHub Pages app. Lyrics are **downloaded offline** into th
 You do **not** need the download script at play time. The player reads an **embedded map** (`js/data/lyrics-map.js`) built from the LRC files.
 
 ```bash
-# Requires Python 3.10+
-python scripts/download_lyrics.py              # fill lyrics/*.lrc; merge into full report
-python scripts/download_lyrics.py --ids 12,35  # subset only — still keeps full _report / _misses
-python scripts/download_lyrics.py --report-only  # refresh report from disk without network
-python scripts/build_lyrics_map.py             # pack lyrics/*.lrc → js/data/lyrics-map.js
+# Python is via uv on the owner machine (`python` is not on PATH):
+uv run --python 3.12 python scripts/download_lyrics.py              # fill lyrics/*.lrc
+uv run --python 3.12 python scripts/download_lyrics.py --ids 12,35  # subset
+uv run --python 3.12 python scripts/download_lyrics.py --report-only
+uv run --python 3.12 python scripts/build_lyrics_map.py             # pack → js/data/lyrics-map.js
+uv run --python 3.12 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
 ```
 
 Outputs: `lyrics/*.lrc`, `js/data/lyrics-map.js`, plus tracking files:
@@ -61,7 +64,7 @@ Hard-refresh the page (or wait for SW cache bump) after updating the map.
 index.html                 # page shell
 css/styles.css             # themes + layout
 js/
-  data/musics.js           # single catalog (854 tracks)
+  data/musics.js           # single catalog (see AGENTS.md for last id)
   app.js                   # bootstrap
   player.js                # playback + preload
   library.js               # cascading genre/artist filters
@@ -79,7 +82,7 @@ logo-web-removebg.png
 archive/                   # historical files only (not loaded by the site)
 ```
 
-Adding a song: append one object to `js/data/musics.js` with `id`, `name`, `artist`, `genre`, and `file` (filename under `music/` in the collection repo). Genres and artists update automatically.
+Adding a song: follow the checklist in [`AGENTS.md`](AGENTS.md) (catalog + LRC + lyrics-map + SW cache bump + CDN check). Genres and artists update automatically from the catalog.
 
 ## Local preview
 

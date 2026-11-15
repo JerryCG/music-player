@@ -25,5 +25,4 @@ Full pre-migration data files from git `01ce83a` (original page structure):
 | `artists.js` | Hand-maintained artist index |
 | `genres.js` | Hand-maintained genre index |
 
-**Live catalog:** `js/data/musics.js` (derived from this; IDs 1–849).  
-Prefer that file for any production edits. Use `legacy-catalog/` only if you need to compare or recover old fields.
+**Live catalog:** `js/data/musics.js`. Prefer that file for any production edits. Use `legacy-catalog/` only if you need to compare or recover old fields. Current last id is in [`AGENTS.md`](../AGENTS.md).

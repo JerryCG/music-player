@@ -7,6 +7,7 @@ One `.lrc` file per catalog track, named like the mp3:
 ## How files got here
 
 ```bash
+# On the owner machine: uv run --python 3.12 python scripts/…
 python scripts/download_lyrics.py              # full or partial; merges into report
 python scripts/download_lyrics.py --ids 35,75  # only some tracks — still keeps full report
 python scripts/download_lyrics.py --report-only  # rebuild report/misses from catalog + disk
@@ -39,6 +40,7 @@ If lyrics lead/lag the audio by a constant amount:
 
 ```bash
 # Move every timed line so a known lyric lands at 0:09
+# Owner machine: prefix with `uv run --python 3.12`
 python scripts/shift_lrc.py lyrics/reqingguangpu_shengwuguzhang.lrc \
   --anchor-text "鳴りやまぬ愛をさけぶよ" --anchor-time 9.0 --rebuild-map
 
