@@ -1,13 +1,13 @@
 {
-    "total":  874,
-    "ok":  822,
+    "total":  875,
+    "ok":  823,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  466
+                      "qq":  467
                   },
     "items":  [
                   {
@@ -7818,8 +7818,17 @@
                       "status":  "ok",
                       "source":  "manual",
                       "meta":  "instrumental-placeholder"
+                  },
+                  {
+                      "id":  884,
+                      "name":  "梦（《感染》ED片尾曲）",
+                      "artist":  "奥田美和子",
+                      "file":  "meng_aotianmeihezi.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "netease:no-match | qq:118769:score=53"
                   }
               ],
-    "updated_at":  "2026-11-14T18:56:00"
+    "updated_at":  "2026-11-25T15:30:00"
 }
 

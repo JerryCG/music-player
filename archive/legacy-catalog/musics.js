@@ -6082,6 +6082,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/starpowder_kiraramagic.mp3?raw=true",
             name:"Star Powder",
             artist:"Kirara Magic"
+        },
+        {
+            id:884,
+            genre:"Japanese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/meng_aotianmeihezi.mp3?raw=true",
+            name:"梦（《感染》ED片尾曲）",
+            artist:"奥田美和子"
         }
     ]
 }
