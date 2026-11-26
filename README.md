@@ -43,12 +43,12 @@ This is a **static** GitHub Pages app. Lyrics are **downloaded offline** into th
 You do **not** need the download script at play time. The player reads an **embedded map** (`js/data/lyrics-map.js`) built from the LRC files.
 
 ```bash
-# Python is via uv on the owner machine (`python` is not on PATH):
-uv run --python 3.12 python scripts/download_lyrics.py              # fill lyrics/*.lrc
-uv run --python 3.12 python scripts/download_lyrics.py --ids 12,35  # subset
-uv run --python 3.12 python scripts/download_lyrics.py --report-only
-uv run --python 3.12 python scripts/build_lyrics_map.py             # pack → js/data/lyrics-map.js
-uv run --python 3.12 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
+# Python 3.14 via uv on the owner machine (scripts are stdlib-only):
+uv run --python 3.14 python scripts/download_lyrics.py              # fill lyrics/*.lrc
+uv run --python 3.14 python scripts/download_lyrics.py --ids 12,35  # subset
+uv run --python 3.14 python scripts/download_lyrics.py --report-only
+uv run --python 3.14 python scripts/build_lyrics_map.py             # pack → js/data/lyrics-map.js
+uv run --python 3.14 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
 ```
 
 Outputs: `lyrics/*.lrc`, `js/data/lyrics-map.js`, plus tracking files:

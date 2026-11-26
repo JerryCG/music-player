@@ -26,12 +26,12 @@ Update this section on every catalog/SW change.
 - **Track count:** 882 entries. IDs 1–883 with a **gap at id 676** (never reuse 676).
 - **SW cache:** `mp-shell-v165` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
-- **Python:** `python` / `py` are **not** on PATH. Use:
+- **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
   ```bash
-  uv run --python 3.12 python scripts/download_lyrics.py --ids 884
-  uv run --python 3.12 python scripts/build_lyrics_map.py
-  uv run --python 3.12 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
+  uv run --python 3.14 python scripts/download_lyrics.py --ids 884
+  uv run --python 3.14 python scripts/build_lyrics_map.py
+  uv run --python 3.14 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
   ```
 
 After a deploy, the owner **hard-refreshes** (or clears the service worker) so the new cache name loads.
@@ -102,12 +102,12 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 2. Append **next id** to `js/data/musics.js` (compact one-liner) **and** `archive/legacy-catalog/musics.js` (legacy blob-URL object).
 
 3. Lyrics:
-   - Timed LRC: `uv run --python 3.12 python scripts/download_lyrics.py --ids <id>`
+   - Timed LRC: `uv run --python 3.14 python scripts/download_lyrics.py --ids <id>`
    - Then **restore** `lyrics/_report.json` and `lyrics/_misses.txt` (`git checkout -- lyrics/_report.json lyrics/_misses.txt`) and **surgically** add the new item. The download script rewrites the whole report (15k-line noisy diff).
    - Owner says “no lyrics” / Light Music / Kugou wrong-match → instrumental placeholder (see below).
    - Clean QQ junk: studio titles (`260812_Mastered A`), `版权所有` dumps. Keep 词/曲/编曲 credit lines.
 
-4. `uv run --python 3.12 python scripts/build_lyrics_map.py`
+4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
 5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v165** → next **v166**).
 
@@ -140,7 +140,7 @@ Report item: `"source": "manual"`, `"meta": "instrumental-placeholder"`.
 Owner: “move 0.2s earlier” → negative delta. After each shift, rebuild map **and bump SW** even if the add is still uncommitted.
 
 ```bash
-uv run --python 3.12 python scripts/shift_lrc.py lyrics/<file>.lrc --delta -0.2 --rebuild-map
+uv run --python 3.14 python scripts/shift_lrc.py lyrics/<file>.lrc --delta -0.2 --rebuild-map
 ```
 
 `--anchor-text` / `--anchor-time` if they name a line. Script writes 3 decimal places. First vocal time is the number to report back.
