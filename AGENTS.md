@@ -21,10 +21,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Change Adieu Aru Classique genre to Electronic.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Make Android background playback independent of the visualizer and fix app icons.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **887** (Classique / Adieu Aru). Next new track = **888**.
 - **Track count:** 886 entries. IDs 1–887 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v172` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v173` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -55,9 +55,10 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 | `js/sleep-timer.js` | Duration / N songs / end of selection |
 | `js/search.js` | Multi-token search; playing from search resets filters to All + Random |
 | `js/theme.js` | `dark` / `light` |
-| `js/audio-enhance.js` | Beat visualizer |
+| `js/audio-enhance.js` | Beat visualizer. Chrome/Edge: analyser taps `audio.captureStream()` so sound stays on the native `<audio>` output (background / lock screen); context suspended while hidden. Never route playback through `createMediaElementSource` on phones |
 | `js/utils.js` | Audio URL candidates + localStorage helpers |
 | `sw.js` | App-shell cache **only** — never MP3s |
+| `icons/` | Manifest icons: `icon-192/512.png` (any) and `maskable-192/512.png` (logo at 62% on white, inside the safe zone). Generated from the 200×200 `logo-web.png`; replace with a larger original for sharper icons |
 | `archive/` | Historical; **not** loaded by the site. Still append `archive/legacy-catalog/musics.js` when adding tracks. |
 
 Audio URL order (`js/utils.js`): `raw.githubusercontent.com` (path + refs) → jsDelivr → Fastly. Blob `audio/mpeg` is last resort (ORB / range failures). Never use `github.com/.../blob/...?raw=true` for playback.
@@ -109,7 +110,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v172** → next **v173**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v173** → next **v174**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
@@ -178,7 +179,7 @@ Sources in order: **NetEase → QQ → Kugou → LRCLIB**. Player reads the **em
 
 ## Open items
 
-1. **Media Session artwork on phone** — v153+ materializes 512×512 JPEG blobs and omits the logo when song art exists. Owner was going to retest after hard-refresh. If lock-screen still shows the app logo: per-song iTunes miss vs blob pipeline; possible same-origin cover proxy.
+1. **Android background playback / media card** — v173 moved the visualizer off the audio path (`captureStream`), fixed manifest icon sizes, and stopped lyric-line updates restarting artwork conversion. Owner to retest on the phone. The small app badge on Android's media card is Chrome's (Chrome posts the notification); the page controls only artwork, title, artist and album. Not yet changed: `player.js` retries `play()` after *any* pause while `playbackIntent` is set, which also fights system pauses (audio focus, calls).
 2. Optional: Lady Marmalade English lines in 饿狼传说 gap ~02:54–03:21.
 3. README track count and archive “IDs 1–849” are stale; **this file** is the live checklist.
 

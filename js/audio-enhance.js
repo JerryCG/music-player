@@ -1,11 +1,20 @@
 /**
  * Real beat/volume visualizer via Web Audio AnalyserNode.
  *
- * Graph (lazy, on first play — needs user gesture for AudioContext):
- *   <audio> → MediaElementSource → Analyser → Gain(1) → destination
+ * Graph (lazy, on first play — needs user gesture for AudioContext). Two taps:
  *
- * Sound still plays through this path (unity gain). If setup fails,
- * falls back to a quiet idle animation so playback is never broken.
+ *  - 'capture' (Chrome / Edge, including Android):
+ *      <audio>.captureStream() → MediaStreamSource → Analyser (not played)
+ *    The <audio> element keeps its native output, so lock-screen / background
+ *    playback never depends on the AudioContext. The context is suspended
+ *    while the page is hidden (nothing is drawn) to save battery.
+ *
+ *  - 'element' (desktop browsers without captureStream):
+ *      <audio> → MediaElementSource → Analyser → Gain(1) → destination
+ *    Sound plays through this path (unity gain).
+ *
+ * Phones / tablets without captureStream get no live graph (idle animation),
+ * so their audio also stays on the native element output.
  */
 (function () {
   let ctx = null;
@@ -15,6 +24,13 @@
   let graphReady = false;
   let graphFailed = false;
   let connecting = false;
+  /** 'capture' | 'element' | null */
+  let tapMode = null;
+  /** @type {MediaStream|null} */
+  let captureStream = null;
+  /** @type {MediaStreamAudioSourceNode|null} */
+  let streamSource = null;
+  let streamTrackId = '';
   let raf = null;
   let canvas = null;
   let c2d = null;
@@ -39,10 +55,9 @@
       } catch (_) {}
 
       audioEl.addEventListener('play', onPlay);
-      audioEl.addEventListener('playing', function () {
-        resume();
-      });
+      audioEl.addEventListener('playing', onPlaying);
     }
+    document.addEventListener('visibilitychange', onVisibility);
     startVisualizer();
   }
 
@@ -53,9 +68,7 @@
       audioEl.crossOrigin = 'anonymous';
     } catch (_) {}
     audioEl.addEventListener('play', onPlay);
-    audioEl.addEventListener('playing', function () {
-      resume();
-    });
+    audioEl.addEventListener('playing', onPlaying);
   }
 
   function onPlay() {
@@ -64,28 +77,87 @@
     startVisualizer();
   }
 
+  function onPlaying() {
+    resume();
+    // Each new track gives the captured stream a new audio track
+    bindCaptureTrack();
+  }
+
+  function onVisibility() {
+    if (!ctx || tapMode !== 'capture') return;
+    if (document.hidden) {
+      // Nothing is drawn while hidden; the music itself is unaffected in capture mode
+      try {
+        if (ctx.state === 'running') ctx.suspend().catch(function () {});
+      } catch (_) {}
+    } else {
+      resume();
+      bindCaptureTrack();
+    }
+  }
+
+  function pickTapMode(el) {
+    if (typeof el.captureStream === 'function') return 'capture';
+    var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    return coarse ? null : 'element';
+  }
+
+  function liveAudioTracks(stream) {
+    if (!stream) return [];
+    return stream.getAudioTracks().filter(function (t) {
+      return t.readyState === 'live';
+    });
+  }
+
+  /** Point the analyser at the captured stream's current audio track. */
+  function bindCaptureTrack() {
+    if (tapMode !== 'capture' || !ctx || !analyser || !audioEl) return;
+    try {
+      if (!captureStream) {
+        captureStream = audioEl.captureStream();
+        captureStream.addEventListener('addtrack', bindCaptureTrack);
+      }
+      var tracks = liveAudioTracks(captureStream);
+      // Media is playing but the old capture ended without new tracks: capture again
+      if (!tracks.length && !audioEl.paused && audioEl.readyState >= 2) {
+        captureStream.removeEventListener('addtrack', bindCaptureTrack);
+        captureStream = audioEl.captureStream();
+        captureStream.addEventListener('addtrack', bindCaptureTrack);
+        tracks = liveAudioTracks(captureStream);
+      }
+      if (!tracks.length) return;
+      var track = tracks[tracks.length - 1];
+      if (track.id === streamTrackId) return;
+      if (streamSource) {
+        try {
+          streamSource.disconnect();
+        } catch (_) {}
+      }
+      streamSource = ctx.createMediaStreamSource(new MediaStream([track]));
+      streamSource.connect(analyser);
+      streamTrackId = track.id;
+    } catch (e) {
+      console.warn('Visualizer capture unavailable:', e);
+    }
+  }
+
   async function ensureGraph() {
     if (graphReady || graphFailed || connecting || !audioEl) return graphReady;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    tapMode = AC ? pickTapMode(audioEl) : null;
+    if (!tapMode) {
+      // No live graph: keep audio on the native element output
+      graphFailed = true;
+      return false;
+    }
     connecting = true;
     try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) {
-        graphFailed = true;
-        return false;
-      }
-
-      // Must set before MediaElementSource; keep for subsequent tracks
+      // CORS is required to read cross-origin GitHub/CDN streams
       if (!audioEl.crossOrigin) {
         audioEl.crossOrigin = 'anonymous';
       }
 
       ctx = new AC();
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
-
-      // Once created, all audio is routed through this graph
-      source = ctx.createMediaElementSource(audioEl);
 
       analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
@@ -93,12 +165,18 @@
       analyser.minDecibels = -90;
       analyser.maxDecibels = -22;
 
-      gainNode = ctx.createGain();
-      gainNode.gain.value = 1;
-
-      source.connect(analyser);
-      analyser.connect(gainNode);
-      gainNode.connect(ctx.destination);
+      if (tapMode === 'capture') {
+        // Analyser only: its output is not connected, so nothing plays twice
+        bindCaptureTrack();
+      } else {
+        // Once created, all audio is routed through this graph
+        source = ctx.createMediaElementSource(audioEl);
+        gainNode = ctx.createGain();
+        gainNode.gain.value = 1;
+        source.connect(analyser);
+        analyser.connect(gainNode);
+        gainNode.connect(ctx.destination);
+      }
 
       freqData = new Uint8Array(analyser.frequencyBinCount);
       timeData = new Uint8Array(analyser.fftSize);
@@ -109,15 +187,24 @@
     } catch (e) {
       console.warn('Live visualizer unavailable, using fallback animation:', e);
       graphFailed = true;
-      // If source was created but connect failed, try hard to keep sound
-      try {
-        if (source && ctx) {
-          source.disconnect();
-          source.connect(ctx.destination);
-          graphReady = true;
-          analyser = null;
-        }
-      } catch (_) {}
+      if (tapMode === 'element') {
+        // If source was created but connect failed, try hard to keep sound
+        try {
+          if (source && ctx) {
+            source.disconnect();
+            source.connect(ctx.destination);
+            graphReady = true;
+            analyser = null;
+          }
+        } catch (_) {}
+      } else {
+        // Capture tap is outside the audio path: just drop it
+        try {
+          if (ctx) ctx.close();
+        } catch (_) {}
+        ctx = null;
+        analyser = null;
+      }
       return graphReady;
     } finally {
       connecting = false;
@@ -126,6 +213,8 @@
 
   async function resume() {
     if (!ctx) return;
+    // Capture mode: stay suspended while hidden (visualizer only, not the music)
+    if (tapMode === 'capture' && document.hidden) return;
     try {
       if (ctx.state === 'suspended') await ctx.resume();
     } catch (_) {}

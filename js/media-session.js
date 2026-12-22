@@ -14,6 +14,9 @@
   /** @type {Record<string, string>} materialized blob: URLs for Media Session */
   let blobUrlByTrack = {};
   let artworkJob = 0;
+  /** Track id + source currently being converted (lyric-line updates must not restart it) */
+  let pendingArtId = '';
+  let pendingArtSource = '';
 
   function init() {
     if (!('mediaSession' in navigator)) {
@@ -24,11 +27,9 @@
     let path = window.location.pathname;
     if (!path.endsWith('/')) path = path.replace(/\/[^/]*$/, '/');
     const base = window.location.origin + path;
-    const logo = new URL('logo-web.png', base).href;
-    const logoSm = new URL('logo-web-removebg.png', base).href;
     logoArtwork = [
-      { src: logoSm, sizes: '192x192', type: 'image/png' },
-      { src: logo, sizes: '512x512', type: 'image/png' },
+      { src: new URL('icons/icon-192.png', base).href, sizes: '192x192', type: 'image/png' },
+      { src: new URL('icons/icon-512.png', base).href, sizes: '512x512', type: 'image/png' },
     ];
 
     const handlers = {
@@ -275,9 +276,20 @@
       { src: source, sizes: '256x256', type: mime },
     ]);
 
+    // Same cover already converting: its result will be applied (with the latest lyric)
+    if (pendingArtId === id && pendingArtSource === source) return;
+
     var job = ++artworkJob;
+    pendingArtId = id;
+    pendingArtSource = source;
+    var clearPending = function () {
+      if (job !== artworkJob) return;
+      pendingArtId = '';
+      pendingArtSource = '';
+    };
     materializeArtwork(source)
       .then(function (blobUrl) {
+        clearPending();
         if (job !== artworkJob) {
           try {
             URL.revokeObjectURL(blobUrl);
@@ -301,6 +313,7 @@
         ]);
       })
       .catch(function () {
+        clearPending();
         /* keep optimistic source or logo already applied */
       });
   }

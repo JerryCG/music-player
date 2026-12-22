@@ -1,5 +1,5 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v172';
+const CACHE = 'mp-shell-v173';
 const SHELL = [
   './',
   './index.html',
@@ -19,6 +19,10 @@ const SHELL = [
   './js/data/lyrics-map.js',
   './logo-web-removebg.png',
   './logo-web.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/maskable-192.png',
+  './icons/maskable-512.png',
   './manifest.webmanifest',
 ];
 
