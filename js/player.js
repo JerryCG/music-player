@@ -25,11 +25,26 @@
   const PRELOAD_MIN_READY = 2; // HAVE_CURRENT_DATA
   /** Retries after play() fails in background (ms) — Chrome Android often needs several */
   const PLAY_RETRY_DELAYS_MS = [0, 40, 120, 300, 700, 1500, 3000, 6000, 12000];
+  /**
+   * Silent bridge across song changes (Android). Chrome hides its media notification
+   * 500 ms after the last player stops and drops the foreground service with it; on
+   * Android 15+ an app in the background without that service is refused audio focus,
+   * so Chrome pauses the next song right after it starts. A silent looping <audio> that
+   * plays from just before a song ends (or a source change) until the next song is
+   * playing keeps the media session alive, so no new focus request is needed.
+   */
+  const BRIDGE_LEAD_S = 2;
+  const BRIDGE_HOLD_MS = 1000;
+  const BRIDGE_MAX_MS = 30000;
 
   /** @type {HTMLAudioElement|null} */
   let audio = null;
   /** @type {HTMLAudioElement|null} hidden warm-up element */
   let preloader = null;
+  /** @type {HTMLAudioElement|null} silent bridge between songs (see BRIDGE_LEAD_S) */
+  let bridge = null;
+  let bridgeMaxTimer = null;
+  let bridgeHoldTimer = null;
 
   let queue = [];
   let queueIndex = -1;
@@ -153,8 +168,11 @@
         typeof MPSleepTimer.shouldBlockNext === 'function' &&
         MPSleepTimer.shouldBlockNext(true)
       ) {
+        stopBridge();
         return;
       }
+      // Normally already running since BRIDGE_LEAD_S before the end
+      startBridge('song-end');
       // Keep continuous session for lock-screen / background auto-advance
       playbackIntent = true;
       pendingPlayRetry = true;
@@ -165,6 +183,15 @@
     el.addEventListener('error', onAudioError);
     el.addEventListener('timeupdate', () => {
       emit('timeupdate', getProgress());
+      // Song about to end: keep the media session alive across the change
+      if (
+        playbackIntent &&
+        !el.paused &&
+        el.duration > 10 &&
+        el.duration - el.currentTime < BRIDGE_LEAD_S
+      ) {
+        startBridge('song-end');
+      }
       // Warm next track once we're into the song
       if (el.currentTime > 8 && el.duration && el.currentTime / el.duration > 0.12) {
         ensureUpcomingAndPreload();
@@ -229,6 +256,7 @@
       log('pause', playbackIntent ? 'external' : 'user');
       playbackIntent = false;
       clearPlayRetries();
+      stopBridge();
       document.body.classList.remove('is-playing');
       setStatus('paused');
       emit('pause', currentTrack);
@@ -246,6 +274,7 @@
     });
     el.addEventListener('playing', () => {
       log('playing', srcLabel(el.currentSrc || el.getAttribute('src')));
+      scheduleBridgeStop();
       clearStallTimer();
       clearLoadTimer();
       clearPlayRetries();
@@ -260,6 +289,109 @@
       // Buffering progress — clear slow-load timer once we have data
       if (el.readyState >= PRELOAD_MIN_READY) clearLoadTimer();
     });
+  }
+
+  /** 10 s of 8 kHz 8-bit mono silence as a WAV blob: URL (≥5 s so Chrome treats it as music). */
+  function makeSilentWavUrl(seconds) {
+    const rate = 8000;
+    const n = rate * seconds;
+    const buf = new ArrayBuffer(44 + n);
+    const v = new DataView(buf);
+    const text = function (offset, s) {
+      for (let i = 0; i < s.length; i++) v.setUint8(offset + i, s.charCodeAt(i));
+    };
+    text(0, 'RIFF');
+    v.setUint32(4, 36 + n, true);
+    text(8, 'WAVE');
+    text(12, 'fmt ');
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); // PCM
+    v.setUint16(22, 1, true); // mono
+    v.setUint32(24, rate, true);
+    v.setUint32(28, rate, true); // byte rate
+    v.setUint16(32, 1, true); // block align
+    v.setUint16(34, 8, true); // bits per sample
+    text(36, 'data');
+    v.setUint32(40, n, true);
+    new Uint8Array(buf, 44).fill(128); // 8-bit PCM silence
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+
+  function createBridge() {
+    // Android-only problem; on iOS a second playing element can pause the main one
+    if (!/Android/i.test(navigator.userAgent || '')) return null;
+    try {
+      const el = document.createElement('audio');
+      el.loop = true;
+      el.preload = 'auto';
+      el.controls = false;
+      // Not muted: Chrome leaves always-muted players out of the media session
+      el.muted = false;
+      el.volume = 1;
+      el.setAttribute('playsinline', '');
+      el.setAttribute('aria-hidden', 'true');
+      el.style.cssText = 'display:none!important';
+      el.src = makeSilentWavUrl(10);
+      el.load();
+      return el;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /** Start the silent bridge (no-op if already running). */
+  function startBridge(reason) {
+    if (!bridge || !playbackIntent || !audioUnlocked) return;
+    if (bridgeHoldTimer) {
+      clearTimeout(bridgeHoldTimer);
+      bridgeHoldTimer = null;
+    }
+    if (bridgeMaxTimer) clearTimeout(bridgeMaxTimer);
+    bridgeMaxTimer = setTimeout(function () {
+      log('bridge-off', 'max');
+      stopBridge();
+    }, BRIDGE_MAX_MS);
+    if (!bridge.paused) return;
+    log('bridge-on', reason);
+    try {
+      const p = bridge.play();
+      if (p && p.catch) {
+        p.catch(function (e) {
+          log('bridge-failed', (e && e.name) || '');
+        });
+      }
+    } catch (_) {}
+  }
+
+  function stopBridge() {
+    if (bridgeHoldTimer) {
+      clearTimeout(bridgeHoldTimer);
+      bridgeHoldTimer = null;
+    }
+    if (bridgeMaxTimer) {
+      clearTimeout(bridgeMaxTimer);
+      bridgeMaxTimer = null;
+    }
+    if (!bridge || bridge.paused) return;
+    log('bridge-off');
+    try {
+      bridge.pause();
+    } catch (_) {}
+  }
+
+  /**
+   * The main player is playing: stop the bridge shortly after, once Chrome has added the
+   * new player to the session (stopping both at once could briefly empty it).
+   */
+  function scheduleBridgeStop() {
+    if (!bridge || bridge.paused || bridgeHoldTimer) return;
+    bridgeHoldTimer = setTimeout(function () {
+      bridgeHoldTimer = null;
+      if (!audio || audio.paused) return;
+      // Still in the last seconds of a song: the bridge is covering the coming change
+      if (audio.duration > 10 && audio.duration - audio.currentTime < BRIDGE_LEAD_S + 0.5) return;
+      stopBridge();
+    }, BRIDGE_HOLD_MS);
   }
 
   function keepMediaSessionPlaying() {
@@ -351,6 +483,9 @@
     } else {
       document.body.appendChild(preloader);
     }
+
+    bridge = createBridge();
+    if (bridge) preloader.parentNode.appendChild(bridge);
 
     bindLifecycleResume();
     return audio;
@@ -447,6 +582,7 @@
     const url = urls[urlAttempt] || urls[0];
     const gen = ++loadGeneration;
     log('switch-source', srcLabel(url) + ' resume=' + (Number.isFinite(resumeAt) ? resumeAt.toFixed(1) : '-'));
+    startBridge('switch-source');
     suppressEnded = true;
     setStatus('loading');
     audio.crossOrigin = 'anonymous';
@@ -1035,6 +1171,8 @@
     const prev = audio.getAttribute('src') || '';
     if (prev !== url) {
       log('load', srcLabel(url) + ' attempt=' + urlAttempt);
+      // Replacing the source removes the current player from Chrome's media session
+      if (autoplay) startBridge('load');
       // Drop previous blob: URL if any (frees memory)
       revokeObjectUrl();
       audio.src = url;
@@ -1123,6 +1261,7 @@
     blobAbort = new AbortController();
     blobMode = true;
     log('load', 'full-download ' + srcLabel(url));
+    if (autoplay) startBridge('full-download');
 
     MPUtils.fetchAsMpegObjectUrl(url, blobAbort.signal)
       .then(function (blobUrl) {
@@ -1248,6 +1387,7 @@
     pendingPlayRetry = false;
     advancing = false;
     clearPlayRetries();
+    stopBridge();
     if (audio) audio.pause();
   }
 

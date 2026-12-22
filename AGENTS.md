@@ -21,10 +21,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Accept outside pauses instead of fighting them, and add an on-device playback log.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Keep Chrome's media session alive across song changes on Android with a silent bridge.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **887** (Classique / Adieu Aru). Next new track = **888**.
 - **Track count:** 886 entries. IDs 1–887 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v175` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v176` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -46,7 +46,7 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 |------|------|
 | `js/data/musics.js` | **Only catalog.** `{id,name,artist,genre,file}`. Genres/artists derived at runtime. |
 | `js/data/lyrics-map.js` | Generated embed of every `lyrics/*.lrc`. Do not hand-edit. |
-| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s). `play()` retries run only while a track is starting; a pause from outside the page during steady playback (Android audio focus, Chrome controls) is accepted, never fought (fighting it looped pause/play: stutter and a flashing lock-screen card) |
+| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s). `play()` retries run only while a track is starting; a pause from outside the page during steady playback (Android audio focus, Chrome controls) is accepted, never fought (fighting it looped pause/play: stutter and a flashing lock-screen card). Android only: a silent looping WAV "bridge" `<audio>` plays from 2 s before a song ends (or any source change) until 1 s after the next song is playing, so Chrome's media session never empties between songs |
 | `js/library.js` | Genre/artist filters (exact + involves `+`), sort, table |
 | `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI) |
 | `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing |
@@ -112,7 +112,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v175** → next **v176**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v176** → next **v177**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
@@ -181,7 +181,7 @@ Sources in order: **NetEase → QQ → Kugou → LRCLIB**. Player reads the **em
 
 ## Open items
 
-1. **Android background playback / media card** — v173 moved the visualizer off the audio path (`captureStream`), fixed manifest icon sizes, and stopped lyric-line updates restarting artwork conversion. Owner retested v173: fine. v174 then fixed background glitches: stall recovery no longer seeks healthy playback, next track prefetched into memory, lyrics/UI do no DOM or layout work while hidden (lock-screen lyric still updates). The small app badge on Android's media card is Chrome's (Chrome posts the notification); the page controls only artwork, title, artist and album. Owner then saw the lock-screen card appearing and disappearing with stutter: `player.js` was calling `play()` again after *any* pause, fighting Android's audio-focus pauses in a loop. v175 accepts outside pauses and adds the `?log` playback log. If problems remain, ask the owner to open `?log`, tap Copy and paste it.
+1. **Android background playback / media card** — v173 moved the visualizer off the audio path (`captureStream`), fixed manifest icon sizes, and stopped lyric-line updates restarting artwork conversion. Owner retested v173: fine. v174 then fixed background glitches: stall recovery no longer seeks healthy playback, next track prefetched into memory, lyrics/UI do no DOM or layout work while hidden (lock-screen lyric still updates). The small app badge on Android's media card is Chrome's (Chrome posts the notification); the page controls only artwork, title, artist and album. Owner then saw the lock-screen card appearing and disappearing with stutter: `player.js` was calling `play()` again after *any* pause, fighting Android's audio-focus pauses in a loop. v175 accepts outside pauses and adds the `?log` playback log. Owner then saw the next song play ~1 s and stop, and the lock-screen play button sometimes failing. Cause (Chromium source): Chrome hides its media notification 500 ms after the last player stops and drops its foreground service; Android 15+ refuses audio focus to an app that is neither on screen nor running a foreground service, so Chrome pauses the next song. Chrome also leaves foreground as soon as media is paused, so the lock-screen play button can be refused after a pause; the page cannot change that (Chrome requests focus before the page sees the action). v176 adds the silent bridge for song changes. If problems remain, ask the owner to open `?log`, tap Copy and paste it.
 2. Optional: Lady Marmalade English lines in 饿狼传说 gap ~02:54–03:21.
 3. README track count and archive “IDs 1–849” are stale; **this file** is the live checklist.
 
