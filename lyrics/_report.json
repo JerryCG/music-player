@@ -1,6 +1,6 @@
 {
-    "total":  877,
-    "ok":  825,
+    "total":  878,
+    "ok":  826,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
@@ -7845,8 +7845,17 @@
                       "status":  "ok",
                       "source":  "manual",
                       "meta":  "instrumental-placeholder"
+                  },
+                  {
+                      "id":  887,
+                      "name":  "Classique",
+                      "artist":  "Adieu Aru",
+                      "file":  "classique_adieuaru.lrc",
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   }
               ],
-    "updated_at":  "2026-12-21T12:30:00"
+    "updated_at":  "2026-12-21T23:00:00"
 }
 

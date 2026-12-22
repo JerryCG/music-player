@@ -21,15 +21,15 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add Kolorama Shelter with instrumental placeholder.* (confirm the hash with `git log --oneline -1`)
-- **Catalog:** last id **886** (Shelter / Kolorama). Next new track = **887**.
-- **Track count:** 885 entries. IDs 1–886 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v170` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **HEAD:** *Add Adieu Aru Classique with instrumental placeholder.* (confirm the hash with `git log --oneline -1`)
+- **Catalog:** last id **887** (Classique / Adieu Aru). Next new track = **888**.
+- **Track count:** 886 entries. IDs 1–887 with a **gap at id 676** (never reuse 676).
+- **SW cache:** `mp-shell-v171` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
   ```bash
-  uv run --python 3.14 python scripts/download_lyrics.py --ids 887
+  uv run --python 3.14 python scripts/download_lyrics.py --ids 888
   uv run --python 3.14 python scripts/build_lyrics_map.py
   uv run --python 3.14 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
   ```
@@ -109,7 +109,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v170** → next **v171**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v171** → next **v172**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 

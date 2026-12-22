@@ -886,7 +886,8 @@ function getMusics() {
     {id:883,name:"Star Powder",artist:"Kirara Magic",genre:"Light Music",file:"starpowder_kiraramagic.mp3"},
     {id:884,name:"梦（《感染》ED片尾曲）",artist:"奥田美和子",genre:"Japanese Pop",file:"meng_aotianmeihezi.mp3"},
     {id:885,name:"Flight to Polaris",artist:"Hindrick",genre:"Light Music",file:"flighttopolaris_hindrick.mp3"},
-    {id:886,name:"Shelter",artist:"Kolorama",genre:"Light Music",file:"shelter_kolorama.mp3"}
+    {id:886,name:"Shelter",artist:"Kolorama",genre:"Light Music",file:"shelter_kolorama.mp3"},
+    {id:887,name:"Classique",artist:"Adieu Aru",genre:"Light Music",file:"classique_adieuaru.mp3"}
   ];
 }
 

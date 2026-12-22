@@ -6103,6 +6103,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/shelter_kolorama.mp3?raw=true",
             name:"Shelter",
             artist:"Kolorama"
+        },
+        {
+            id:887,
+            genre:"Light Music",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/classique_adieuaru.mp3?raw=true",
+            name:"Classique",
+            artist:"Adieu Aru"
         }
     ]
 }
