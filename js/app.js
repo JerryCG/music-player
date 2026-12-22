@@ -320,14 +320,18 @@
       MPMediaSession.updatePlaybackState(false);
     });
     MPPlayer.on('timeupdate', (p) => {
-      const cur = document.getElementById('time-current');
-      const dur = document.getElementById('time-duration');
-      const bar = document.getElementById('progress-bar');
-      if (cur) cur.textContent = MPUtils.formatTime(p.current);
-      if (dur) dur.textContent = MPUtils.formatTime(p.duration);
-      // Only freeze the thumb while actively dragging — not merely because it has focus
-      if (bar && p.duration && !userSeekingProgress) {
-        bar.value = String(p.current / p.duration);
+      // Hidden (screen off / another app): skip on-screen updates; the next
+      // timeupdate after returning refreshes them.
+      if (!document.hidden) {
+        const cur = document.getElementById('time-current');
+        const dur = document.getElementById('time-duration');
+        const bar = document.getElementById('progress-bar');
+        if (cur) cur.textContent = MPUtils.formatTime(p.current);
+        if (dur) dur.textContent = MPUtils.formatTime(p.duration);
+        // Only freeze the thumb while actively dragging — not merely because it has focus
+        if (bar && p.duration && !userSeekingProgress) {
+          bar.value = String(p.current / p.duration);
+        }
       }
       MPLyrics.sync(p.current);
       const now = performance.now();

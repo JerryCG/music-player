@@ -21,10 +21,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Make Android background playback independent of the visualizer and fix app icons.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Fix background playback glitches: gentler stall recovery, in-memory next track, idle UI while hidden.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **887** (Classique / Adieu Aru). Next new track = **888**.
 - **Track count:** 886 entries. IDs 1–887 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v173` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v174` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -46,7 +46,7 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 |------|------|
 | `js/data/musics.js` | **Only catalog.** `{id,name,artist,genre,file}`. Genres/artists derived at runtime. |
 | `js/data/lyrics-map.js` | Generated embed of every `lyrics/*.lrc`. Do not hand-edit. |
-| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist |
+| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s) |
 | `js/library.js` | Genre/artist filters (exact + involves `+`), sort, table |
 | `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI) |
 | `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing |
@@ -110,7 +110,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v173** → next **v174**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v174** → next **v175**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
@@ -179,7 +179,7 @@ Sources in order: **NetEase → QQ → Kugou → LRCLIB**. Player reads the **em
 
 ## Open items
 
-1. **Android background playback / media card** — v173 moved the visualizer off the audio path (`captureStream`), fixed manifest icon sizes, and stopped lyric-line updates restarting artwork conversion. Owner to retest on the phone. The small app badge on Android's media card is Chrome's (Chrome posts the notification); the page controls only artwork, title, artist and album. Not yet changed: `player.js` retries `play()` after *any* pause while `playbackIntent` is set, which also fights system pauses (audio focus, calls).
+1. **Android background playback / media card** — v173 moved the visualizer off the audio path (`captureStream`), fixed manifest icon sizes, and stopped lyric-line updates restarting artwork conversion. Owner retested v173: fine. v174 then fixed background glitches: stall recovery no longer seeks healthy playback, next track prefetched into memory, lyrics/UI do no DOM or layout work while hidden (lock-screen lyric still updates). The small app badge on Android's media card is Chrome's (Chrome posts the notification); the page controls only artwork, title, artist and album. Not yet changed: `player.js` retries `play()` after *any* pause while `playbackIntent` is set, which also fights system pauses (audio focus, calls).
 2. Optional: Lady Marmalade English lines in 饿狼传说 gap ~02:54–03:21.
 3. README track count and archive “IDs 1–849” are stale; **this file** is the live checklist.
 

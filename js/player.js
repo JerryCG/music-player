@@ -16,6 +16,10 @@
   const STORAGE_KEY = 'mp-player-state';
   const LOAD_TIMEOUT_MS = 4500;
   const STALL_TIMEOUT_MS = 7000;
+  // Hidden page (screen off / other app): networks are bursty and Chrome refills the
+  // buffer by itself, so wait longer before switching CDN (which discards the buffer).
+  const LOAD_TIMEOUT_HIDDEN_MS = 12000;
+  const STALL_TIMEOUT_HIDDEN_MS = 15000;
   const PRELOAD_MIN_READY = 2; // HAVE_CURRENT_DATA
   /** Retries after play() fails in background (ms) — Chrome Android often needs several */
   const PLAY_RETRY_DELAYS_MS = [0, 40, 120, 300, 700, 1500, 3000, 6000, 12000];
@@ -57,6 +61,12 @@
 
   /** Next track we intend to play (preloaded when possible) */
   let upcomingTrack = null;
+  /**
+   * Whole-file prefetch of the upcoming track, played from memory when it starts so
+   * background / lock-screen playback does not depend on the network.
+   * @type {{id: number|null, url: string|null, ctrl: AbortController|null}}
+   */
+  let prefetchState = { id: null, url: null, ctrl: null };
   let loadTimer = null;
   let stallTimer = null;
   let loadGeneration = 0;
@@ -132,6 +142,7 @@
       // Warm next track once we're into the song
       if (el.currentTime > 8 && el.duration && el.currentTime / el.duration > 0.12) {
         ensureUpcomingAndPreload();
+        if (upcomingTrack) prefetchTrack(upcomingTrack);
       }
     });
     el.addEventListener('loadedmetadata', () => {
@@ -345,14 +356,21 @@
         urlAttempt += 1;
         applyUrl(track, autoplay, generation);
       }
-    }, LOAD_TIMEOUT_MS);
+    }, document.hidden ? LOAD_TIMEOUT_HIDDEN_MS : LOAD_TIMEOUT_MS);
   }
 
   function armStallTimer() {
     clearStallTimer();
+    if (!audio) return;
+    const armedAt = audio.currentTime;
+    const armedTrack = currentTrack;
     stallTimer = setTimeout(function () {
-      if (!audio || !currentTrack) return;
+      stallTimer = null;
+      if (!audio || !currentTrack || currentTrack !== armedTrack) return;
       if (audio.paused || audio.ended) return;
+      // Playback kept moving (e.g. 'stalled' fired while data was still buffered):
+      // leave it alone — the seek below would itself cause an audible glitch.
+      if (audio.currentTime > armedAt + 0.5) return;
       // Mid-play stall recovery
       const t = audio.currentTime;
       const track = currentTrack;
@@ -369,10 +387,11 @@
       // 2) if still starved shortly after, flip CDN while preserving position
       setTimeout(function () {
         if (!audio || currentTrack !== track) return;
+        if (audio.currentTime > t + 0.5) return;
         if (audio.readyState >= 3 && !audio.paused) return;
         recoverWithAlternateUrl(track, t);
       }, 2500);
-    }, STALL_TIMEOUT_MS);
+    }, document.hidden ? STALL_TIMEOUT_HIDDEN_MS : STALL_TIMEOUT_MS);
   }
 
   function recoverWithAlternateUrl(track, resumeAt) {
@@ -705,12 +724,74 @@
   }
 
   function clearPreloader() {
+    clearPrefetch();
     if (!preloader) return;
     try {
       preloader.removeAttribute('src');
       preloader.removeAttribute('data-track-id');
       preloader.load();
     } catch (_) {}
+  }
+
+  function clearPrefetch() {
+    if (prefetchState.ctrl) {
+      try {
+        prefetchState.ctrl.abort();
+      } catch (_) {}
+    }
+    if (prefetchState.url) {
+      try {
+        URL.revokeObjectURL(prefetchState.url);
+      } catch (_) {}
+    }
+    prefetchState = { id: null, url: null, ctrl: null };
+  }
+
+  /** Download the whole upcoming track into memory (one at a time, CDN fallbacks in order). */
+  function prefetchTrack(track) {
+    if (!track || typeof fetch !== 'function' || typeof AbortController === 'undefined') return;
+    if (prefetchState.id === track.id) return;
+    if (currentTrack && currentTrack.id === track.id) return;
+    clearPrefetch();
+    const urls = MPUtils.getAudioUrlCandidates(track);
+    if (!urls.length) return;
+    const ctrl = new AbortController();
+    prefetchState = { id: track.id, url: null, ctrl: ctrl };
+    let i = 0;
+    const attempt = function () {
+      return MPUtils.fetchAsMpegObjectUrl(urls[i], ctrl.signal).catch(function (e) {
+        i += 1;
+        if ((e && e.name === 'AbortError') || i >= urls.length) throw e;
+        return attempt();
+      });
+    };
+    attempt()
+      .then(function (blobUrl) {
+        if (prefetchState.ctrl !== ctrl) {
+          try {
+            URL.revokeObjectURL(blobUrl);
+          } catch (_) {}
+          return;
+        }
+        prefetchState.url = blobUrl;
+      })
+      .catch(function () {
+        // Streaming still works; just no in-memory copy for this track
+        if (prefetchState.ctrl === ctrl) prefetchState = { id: null, url: null, ctrl: null };
+      });
+  }
+
+  /** Hand over a finished prefetch for this track (caller owns the blob: URL). */
+  function takePrefetched(track) {
+    if (!track || prefetchState.id !== track.id) return null;
+    const url = prefetchState.url;
+    if (!url) {
+      // Still downloading: streaming takes over, so stop the duplicate download
+      clearPrefetch();
+      return null;
+    }
+    prefetchState = { id: null, url: null, ctrl: null };
+    return url;
   }
 
   /**
@@ -821,10 +902,14 @@
       } catch (_) {}
     }
 
-    // Fast path: promote warm preloader URL (HTTP cache already filled)
+    // Fastest path: the whole file is already in memory (no network while playing)
     const urls = MPUtils.getAudioUrlCandidates(track);
     let startUrl = urls[0];
-    if (isPreloaded(track) && preloader.currentSrc) {
+    const memoryUrl = takePrefetched(track);
+    if (memoryUrl) {
+      startUrl = memoryUrl;
+    } else if (isPreloaded(track) && preloader.currentSrc) {
+      // Fast path: promote warm preloader URL (HTTP cache already filled)
       startUrl = preloader.currentSrc || preloader.src || startUrl;
       // Use same host as preloaded for cache hit
       const preUrl = preloader.getAttribute('src') || preloader.src;
@@ -833,6 +918,16 @@
 
     setStatus(autoplay ? 'loading' : 'paused');
     applyUrl(track, autoplay, gen, startUrl);
+    // Owned like the last-resort blob: revoked on the next track change / source switch
+    if (memoryUrl) {
+      if (audio.getAttribute('src') === memoryUrl) {
+        objectUrl = memoryUrl;
+      } else {
+        try {
+          URL.revokeObjectURL(memoryUrl);
+        } catch (_) {}
+      }
+    }
 
     markPlayed(track.id);
     // After marking current, plan & warm the following track

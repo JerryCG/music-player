@@ -16,6 +16,9 @@
   let syncedLines = [];
   let plainText = '';
   let activeIndex = -1;
+  /** Last lyric pushed to the lock screen while the page was hidden */
+  let lockScreenIndex = -1;
+  let lockScreenLines = null;
   let abortCtrl = null;
   let currentId = null;
   let visible = true;
@@ -514,6 +517,21 @@
 
   function sync(currentTime) {
     if (!syncedLines.length || !linesEl) return;
+
+    // Hidden (screen off / another app): keep only the lock-screen lyric current.
+    // No DOM, layout or scroll work — it competes with audio for background CPU.
+    if (document.hidden) {
+      var hiddenIdx = indexForTime(currentTime);
+      if (hiddenIdx >= 0 && (hiddenIdx !== lockScreenIndex || lockScreenLines !== syncedLines)) {
+        lockScreenIndex = hiddenIdx;
+        lockScreenLines = syncedLines;
+        if (window.MPMediaSession && syncedLines[hiddenIdx]) {
+          MPMediaSession.setLyricLine(syncedLines[hiddenIdx].text);
+        }
+      }
+      return;
+    }
+    lockScreenIndex = -1;
 
     var browsing = userIsBrowsingLyrics();
 
