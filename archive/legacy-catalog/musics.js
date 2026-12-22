@@ -6089,6 +6089,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/meng_aotianmeihezi.mp3?raw=true",
             name:"梦（《感染》ED片尾曲）",
             artist:"奥田美和子"
+        },
+        {
+            id:885,
+            genre:"Light Music",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/flighttopolaris_hindrick.mp3?raw=true",
+            name:"Flight to Polaris",
+            artist:"Hindrick"
         }
     ]
 }

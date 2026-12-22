@@ -1,6 +1,6 @@
 {
-    "total":  875,
-    "ok":  823,
+    "total":  876,
+    "ok":  824,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
@@ -7827,8 +7827,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "netease:no-match | qq:118769:score=53"
+                  },
+                  {
+                      "id":  885,
+                      "name":  "Flight to Polaris",
+                      "artist":  "Hindrick",
+                      "file":  "flighttopolaris_hindrick.lrc",
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   }
               ],
-    "updated_at":  "2026-11-25T15:30:00"
+    "updated_at":  "2026-12-21T12:00:00"
 }
 

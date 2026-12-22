@@ -884,7 +884,8 @@ function getMusics() {
     {id:881,name:"红山果",artist:"安与骑兵",genre:"Chinese Pop",file:"hongshanguo_anyuqibing.mp3"},
     {id:882,name:"【GrandChase 永恆冒險】主題曲(全)",artist:"Korean Artists",genre:"Korean Pop",file:"grandchase_koreanartists.mp3"},
     {id:883,name:"Star Powder",artist:"Kirara Magic",genre:"Light Music",file:"starpowder_kiraramagic.mp3"},
-    {id:884,name:"梦（《感染》ED片尾曲）",artist:"奥田美和子",genre:"Japanese Pop",file:"meng_aotianmeihezi.mp3"}
+    {id:884,name:"梦（《感染》ED片尾曲）",artist:"奥田美和子",genre:"Japanese Pop",file:"meng_aotianmeihezi.mp3"},
+    {id:885,name:"Flight to Polaris",artist:"Hindrick",genre:"Light Music",file:"flighttopolaris_hindrick.mp3"}
   ];
 }
 
