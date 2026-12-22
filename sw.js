@@ -1,10 +1,11 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v174';
+const CACHE = 'mp-shell-v175';
 const SHELL = [
   './',
   './index.html',
   './css/styles.css',
   './js/utils.js',
+  './js/playback-log.js',
   './js/theme.js',
   './js/sleep-timer.js',
   './js/library.js',

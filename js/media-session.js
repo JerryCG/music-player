@@ -82,7 +82,10 @@
     function installHandlers() {
       for (const [action, handler] of Object.entries(handlers)) {
         try {
-          navigator.mediaSession.setActionHandler(action, handler);
+          navigator.mediaSession.setActionHandler(action, function (details) {
+            if (window.MPLog) MPLog.add('media-key', action);
+            handler(details);
+          });
         } catch (e) {
           /* unsupported action */
         }

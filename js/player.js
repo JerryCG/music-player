@@ -8,9 +8,11 @@
  *    when the list is exhausted) so back/forward stay predictable.
  *  - Slow primary source → timed failover to alternate CDN.
  *  - Mid-play stall recovery (wait, then gentle re-seek / alternate URL).
- *  - Background / lock-screen continuity (Android PWA): keep playbackIntent,
- *    avoid pause-before-src on auto-advance, multi-shot play() retries, and
- *    resume on visibility / page lifecycle / media canplay.
+ *  - Background / lock-screen continuity (Android PWA): keep playbackIntent across
+ *    track changes, avoid pause-before-src on auto-advance, multi-shot play() retries
+ *    while a track is starting, and resume on visibility / page lifecycle / canplay.
+ *    A pause from outside the page during steady playback (Android audio focus,
+ *    Chrome controls) is accepted, never fought with play().
  */
 (function () {
   const STORAGE_KEY = 'mp-player-state';
@@ -104,6 +106,29 @@
     listeners[event].push(fn);
   }
 
+  /** Playback diagnostics (js/playback-log.js): track id, position, extra detail. */
+  function log(type, detail) {
+    if (!window.MPLog) return;
+    try {
+      const t = audio && Number.isFinite(audio.currentTime) ? audio.currentTime.toFixed(1) : '-';
+      MPLog.add(
+        type,
+        '#' + (currentTrack ? currentTrack.id : '-') + ' t=' + t + (detail ? ' ' + detail : '')
+      );
+    } catch (_) {}
+  }
+
+  /** Short label for a media URL in the log (host, or "memory" for blob: URLs). */
+  function srcLabel(url) {
+    if (!url) return '-';
+    if (url.indexOf('blob:') === 0) return 'memory';
+    try {
+      return new URL(url).hostname;
+    } catch (_) {
+      return '?';
+    }
+  }
+
   function primaryUrl(track) {
     const urls = MPUtils.getAudioUrlCandidates(track);
     return urls[0] || null;
@@ -120,6 +145,7 @@
     el.setAttribute('controlslist', 'nodownload noplaybackrate');
 
     el.addEventListener('ended', () => {
+      log('ended', suppressEnded ? 'suppressed' : '');
       if (suppressEnded) return;
       // Sleep timer may consume this completion and stop instead of advancing
       if (
@@ -161,6 +187,7 @@
       ensureUpcomingAndPreload();
     });
     el.addEventListener('play', () => {
+      log('play', playbackIntent ? '' : 'resumed-by-system');
       audioUnlocked = true;
       playbackIntent = true;
       pendingPlayRetry = false;
@@ -179,15 +206,29 @@
     });
     el.addEventListener('pause', () => {
       clearStallTimer();
-      // Track handoff / loading next: do NOT treat as user pause (Android fires
-      // pause when src changes; clearing intent here breaks background autoplay).
-      if (suppressEnded || advancing || playbackIntent || pendingPlayRetry) {
-        if (playbackIntent || advancing || pendingPlayRetry) {
+      // Natural end: the 'ended' handler advances (or the sleep timer stops)
+      if (el.ended) {
+        log('pause', 'ended');
+        return;
+      }
+      // Track handoff / loading next / CDN switch: do NOT treat as user pause (Android
+      // fires pause when src changes; clearing intent here breaks background autoplay).
+      if (suppressEnded || advancing || pendingPlayRetry) {
+        log('pause', 'transition');
+        if (playbackIntent) {
           keepMediaSessionPlaying();
-          if (playbackIntent && el.paused) schedulePlayRetries();
+          if (el.paused) schedulePlayRetries();
         }
         return;
       }
+      // Steady playback paused by someone other than this page: Android audio focus
+      // (a call, another app's sound, a second open copy of the player) or Chrome's own
+      // controls. Accept it. Calling play() again at once makes Chrome pause again,
+      // which loops: stuttering sound and the lock-screen card flashing on and off.
+      // Chrome resumes by itself after a short interruption ('play' restores intent).
+      log('pause', playbackIntent ? 'external' : 'user');
+      playbackIntent = false;
+      clearPlayRetries();
       document.body.classList.remove('is-playing');
       setStatus('paused');
       emit('pause', currentTrack);
@@ -195,13 +236,16 @@
       if (window.MPMediaSession) MPMediaSession.updatePlaybackState(false);
     });
     el.addEventListener('waiting', () => {
+      log('waiting', 'rs=' + el.readyState);
       if (playbackIntent) setStatus('loading');
       armStallTimer();
     });
     el.addEventListener('stalled', () => {
+      log('stalled', 'rs=' + el.readyState);
       armStallTimer();
     });
     el.addEventListener('playing', () => {
+      log('playing', srcLabel(el.currentSrc || el.getAttribute('src')));
       clearStallTimer();
       clearLoadTimer();
       clearPlayRetries();
@@ -352,6 +396,7 @@
       if (!audio || currentTrack !== track) return;
       // Still no usable media → try next CDN / path
       if (audio.readyState < PRELOAD_MIN_READY) {
+        log('load-timeout', 'rs=' + audio.readyState);
         console.warn('Load timeout, trying alternate source for', track.name);
         urlAttempt += 1;
         applyUrl(track, autoplay, generation);
@@ -374,6 +419,7 @@
       // Mid-play stall recovery
       const t = audio.currentTime;
       const track = currentTrack;
+      log('stall-recovery', 'rs=' + audio.readyState);
       console.warn('Playback stall recovery at', t, track && track.name);
       // 1) soft nudge
       try {
@@ -400,6 +446,7 @@
     urlAttempt = Math.min(urlAttempt + 1, urls.length - 1);
     const url = urls[urlAttempt] || urls[0];
     const gen = ++loadGeneration;
+    log('switch-source', srcLabel(url) + ' resume=' + (Number.isFinite(resumeAt) ? resumeAt.toFixed(1) : '-'));
     suppressEnded = true;
     setStatus('loading');
     audio.crossOrigin = 'anonymous';
@@ -987,6 +1034,7 @@
     // Prefer network stream (range requests); avoid long-lived full-file copies
     const prev = audio.getAttribute('src') || '';
     if (prev !== url) {
+      log('load', srcLabel(url) + ' attempt=' + urlAttempt);
       // Drop previous blob: URL if any (frees memory)
       revokeObjectUrl();
       audio.src = url;
@@ -1038,6 +1086,7 @@
         const name = (err && err.name) || '';
         // New load aborted this play() — another loadTrack is in flight
         if (name === 'AbortError') return;
+        if (!isRetry) log('play-rejected', name || String(err));
 
         // Not ready yet / autoplay policy / background freeze:
         // keep intent and retry (canplay + scheduled retries + visibility).
@@ -1073,6 +1122,7 @@
     revokeObjectUrl();
     blobAbort = new AbortController();
     blobMode = true;
+    log('load', 'full-download ' + srcLabel(url));
 
     MPUtils.fetchAsMpegObjectUrl(url, blobAbort.signal)
       .then(function (blobUrl) {
@@ -1098,6 +1148,7 @@
 
   function onAudioError() {
     if (!currentTrack) return;
+    log('error', 'code=' + (audio && audio.error ? audio.error.code : '-') + ' attempt=' + urlAttempt);
     if (blobMode) {
       setStatus('error');
       MPUtils.toast('Could not play: ' + currentTrack.name);
@@ -1177,6 +1228,7 @@
 
   function play() {
     if (!audio) return;
+    log('play()');
     playbackIntent = true;
     pendingPlayRetry = true;
     advancing = false;
@@ -1191,6 +1243,7 @@
   }
 
   function pause() {
+    log('pause()');
     playbackIntent = false;
     pendingPlayRetry = false;
     advancing = false;
