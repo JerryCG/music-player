@@ -6096,6 +6096,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/flighttopolaris_hindrick.mp3?raw=true",
             name:"Flight to Polaris",
             artist:"Hindrick"
+        },
+        {
+            id:886,
+            genre:"Light Music",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/shelter_kolorama.mp3?raw=true",
+            name:"Shelter",
+            artist:"Kolorama"
         }
     ]
 }
