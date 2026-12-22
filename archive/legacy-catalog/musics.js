@@ -6106,7 +6106,7 @@ function getMusics() {
         },
         {
             id:887,
-            genre:"Light Music",
+            genre:"Electronic",
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/classique_adieuaru.mp3?raw=true",
             name:"Classique",
             artist:"Adieu Aru"
