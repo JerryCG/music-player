@@ -888,7 +888,8 @@ function getMusics() {
     {id:885,name:"Flight to Polaris",artist:"Hindrick",genre:"Light Music",file:"flighttopolaris_hindrick.mp3"},
     {id:886,name:"Shelter",artist:"Kolorama",genre:"Light Music",file:"shelter_kolorama.mp3"},
     {id:887,name:"Classique",artist:"Adieu Aru",genre:"Electronic",file:"classique_adieuaru.mp3"},
-    {id:888,name:"给电影人的情书（电影《一秒钟》推广曲）",artist:"单依纯",genre:"Chinese Pop",file:"geidianyingrendeqingshu_shanyichun.mp3"}
+    {id:888,name:"给电影人的情书（电影《一秒钟》推广曲）",artist:"单依纯",genre:"Chinese Pop",file:"geidianyingrendeqingshu_shanyichun.mp3"},
+    {id:889,name:"南男北女（《不朽的名曲2》Live）",artist:"朴基英",genre:"Korean Pop",file:"nannanbeinv_piaojiying.mp3"}
   ];
 }
 

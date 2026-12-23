@@ -6117,6 +6117,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/geidianyingrendeqingshu_shanyichun.mp3?raw=true",
             name:"给电影人的情书（电影《一秒钟》推广曲）",
             artist:"单依纯"
+        },
+        {
+            id:889,
+            genre:"Korean Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/nannanbeinv_piaojiying.mp3?raw=true",
+            name:"南男北女（《不朽的名曲2》Live）",
+            artist:"朴基英"
         }
     ]
 }
