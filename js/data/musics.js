@@ -887,7 +887,8 @@ function getMusics() {
     {id:884,name:"梦（《感染》ED片尾曲）",artist:"奥田美和子",genre:"Japanese Pop",file:"meng_aotianmeihezi.mp3"},
     {id:885,name:"Flight to Polaris",artist:"Hindrick",genre:"Light Music",file:"flighttopolaris_hindrick.mp3"},
     {id:886,name:"Shelter",artist:"Kolorama",genre:"Light Music",file:"shelter_kolorama.mp3"},
-    {id:887,name:"Classique",artist:"Adieu Aru",genre:"Electronic",file:"classique_adieuaru.mp3"}
+    {id:887,name:"Classique",artist:"Adieu Aru",genre:"Electronic",file:"classique_adieuaru.mp3"},
+    {id:888,name:"给电影人的情书（电影《一秒钟》推广曲）",artist:"单依纯",genre:"Chinese Pop",file:"geidianyingrendeqingshu_shanyichun.mp3"}
   ];
 }
 

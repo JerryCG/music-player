@@ -21,15 +21,15 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Keep Chrome's media session alive across song changes on Android with a silent bridge.* (confirm the hash with `git log --oneline -1`)
-- **Catalog:** last id **887** (Classique / Adieu Aru). Next new track = **888**.
-- **Track count:** 886 entries. IDs 1–887 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v176` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **HEAD:** *Add 单依纯 给电影人的情书 with timed lyrics.* (confirm the hash with `git log --oneline -1`)
+- **Catalog:** last id **888** (给电影人的情书 / 单依纯). Next new track = **889**.
+- **Track count:** 887 entries. IDs 1–888 with a **gap at id 676** (never reuse 676).
+- **SW cache:** `mp-shell-v177` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
   ```bash
-  uv run --python 3.14 python scripts/download_lyrics.py --ids 888
+  uv run --python 3.14 python scripts/download_lyrics.py --ids 889
   uv run --python 3.14 python scripts/build_lyrics_map.py
   uv run --python 3.14 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
   ```
@@ -112,7 +112,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v176** → next **v177**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v177** → next **v178**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 

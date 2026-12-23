@@ -6110,6 +6110,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/classique_adieuaru.mp3?raw=true",
             name:"Classique",
             artist:"Adieu Aru"
+        },
+        {
+            id:888,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/geidianyingrendeqingshu_shanyichun.mp3?raw=true",
+            name:"给电影人的情书（电影《一秒钟》推广曲）",
+            artist:"单依纯"
         }
     ]
 }

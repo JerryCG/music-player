@@ -1,13 +1,13 @@
 {
-    "total":  878,
-    "ok":  826,
+    "total":  879,
+    "ok":  827,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  467
+                      "qq":  468
                   },
     "items":  [
                   {
@@ -7854,8 +7854,17 @@
                       "status":  "ok",
                       "source":  "manual",
                       "meta":  "instrumental-placeholder"
+                  },
+                  {
+                      "id":  888,
+                      "name":  "给电影人的情书（电影《一秒钟》推广曲）",
+                      "artist":  "单依纯",
+                      "file":  "geidianyingrendeqingshu_shanyichun.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:286015987:picked by hand (official 4:38 single, timing checked against the mp3)"
                   }
               ],
-    "updated_at":  "2026-12-21T23:00:00"
+    "updated_at":  "2026-12-23T11:00:00"
 }
 
