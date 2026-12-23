@@ -21,10 +21,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add 朴基英 南男北女 with timed lyrics.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Change 和田薫 半妖 犬夜叉 genre to Epic.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **889** (南男北女 / 朴基英). Next new track = **890**.
 - **Track count:** 888 entries. IDs 1–889 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v178` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v179` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -112,7 +112,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v178** → next **v179**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v179** → next **v180**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 

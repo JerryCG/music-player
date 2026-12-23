@@ -2032,7 +2032,7 @@ function getMusics() {
         },
         {
             id:291,
-            genre:"Light Music",
+            genre:"Epic",
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/banyaoquanyecha_hetianxun.mp3?raw=true",
             name:"半妖 犬夜叉",
             artist:"和田薫 (わだかおる)"

@@ -292,7 +292,7 @@ function getMusics() {
     {id:288,name:"I Am",artist:"hitomi (古谷仁美)",genre:"Japanese Pop",file:"iam_hitomi.mp3"},
     {id:289,name:"ふたりの気持ち 两人的心情",artist:"和田薫 (わだかおる)",genre:"Light Music",file:"liangrendexinqing_hetianxun.mp3"},
     {id:290,name:"慕情",artist:"和田薫 (わだかおる)",genre:"Light Music",file:"muqing_hetianxun.mp3"},
-    {id:291,name:"半妖 犬夜叉",artist:"和田薫 (わだかおる)",genre:"Light Music",file:"banyaoquanyecha_hetianxun.mp3"},
+    {id:291,name:"半妖 犬夜叉",artist:"和田薫 (わだかおる)",genre:"Epic",file:"banyaoquanyecha_hetianxun.mp3"},
     {id:292,name:"戈薇和犬夜叉",artist:"和田薫 (わだかおる)",genre:"Light Music",file:"geweihequanyecha_hetianxun.mp3"},
     {id:293,name:"魂送りの歌 (送魂歌)",artist:"和田薫 (わだかおる)",genre:"Light Music",file:"songhunge_hetianxun.mp3"},
     {id:294,name:"时を越えてかごめ 戈薇超越时空",artist:"和田薫 (わだかおる)",genre:"Light Music",file:"geweichaoyueshikong_hetianxun.mp3"},
