@@ -324,9 +324,8 @@
       MPMediaSession.updatePlaybackState(false);
       if (window.MPLockLyrics) MPLockLyrics.hide();
     });
-    MPPlayer.on('timeupdate', (p) => {
-      // Hidden (screen off / another app): skip on-screen updates; the next
-      // timeupdate after returning refreshes them.
+    const showProgress = (p) => {
+      // Hidden (screen off / another app): skip on-screen updates
       if (!document.hidden) {
         const cur = document.getElementById('time-current');
         const dur = document.getElementById('time-duration');
@@ -340,6 +339,12 @@
       }
       MPLyrics.sync(p.current);
       MPMediaSession.updatePosition(p);
+    };
+    MPPlayer.on('timeupdate', showProgress);
+    // Back in the app: catch up at once. A song that was paused meanwhile (another app's
+    // sound, the lock screen) sends no timeupdate that would do it.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) showProgress(MPPlayer.getProgress());
     });
     MPPlayer.on('status', () => {
       updatePlayPauseUI(MPPlayer.isPlaying());

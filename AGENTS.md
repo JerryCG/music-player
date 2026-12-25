@@ -23,10 +23,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add lock-screen lyrics and drag-to-seek lyrics; keep the lock-screen picture in step with the app.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Show the right time and lyric line at once when returning to the app.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **890** (神のまにまに / ワンダーランズ×ショウタイム). Next new track = **891**.
 - **Track count:** 889 entries. IDs 1–890 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v182` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v183` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -50,7 +50,7 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 | `js/data/lyrics-map.js` | Generated embed of every `lyrics/*.lrc`. Do not hand-edit. |
 | `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s). `play()` retries run only while a track is starting; a pause from outside the page during steady playback (Android audio focus, Chrome controls) is accepted, never fought (fighting it looped pause/play: stutter and a flashing lock-screen card). Android only: a silent looping WAV "bridge" `<audio>` plays from 2 s before a song ends (or any source change) until 1 s after the next song is playing, so Chrome's media session never empties between songs |
 | `js/library.js` | Genre/artist filters (exact + involves `+`), sort, table |
-| `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI) |
+| `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI). The timeline and lyrics are not drawn while the page is hidden; they catch up on `visibilitychange` (a song paused meanwhile sends no `timeupdate`) |
 | `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing. Tapping a line plays from it. Dragging the lyrics marks the middle line and shows the gold `#lyrics-seek` button (▶ time) for 3 s; tapping it plays from there |
 | `js/lock-lyrics.js` | Android only, switch **Lock screen: off/on** above the lyrics, off by default. While the page is hidden and playing, one silent notification (tag `mp-lyrics`) shows the song name, the line being sung and the next line or translation. A fixed tag makes Chrome reuse its PendingIntents. Lines go out 0.3 s early (`LEAD_S`, measured on the owner's phone). `sw.js` handles tap, swipe and page close |
 | `js/lock-art.js` | Round cover with a gold rim for that notification |
@@ -117,7 +117,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v182** → next **v183**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v183** → next **v184**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
