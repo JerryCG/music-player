@@ -1070,7 +1070,8 @@ body.is-playing .disc {
   align-items: center;
   justify-content: flex-start;
   gap: 0.5rem;
-  min-height: 1.1rem;
+  /* Room for the buttons, so that the lyrics stay still when one appears */
+  min-height: 40px;
   margin-bottom: 0.45rem;
 }
 
@@ -1079,6 +1080,12 @@ body.is-playing .disc {
   font-size: 0.78rem;
   color: var(--text-muted);
   letter-spacing: 0.02em;
+}
+
+/* Android only: lyrics on the lock screen */
+#lock-lyrics-toggle {
+  margin-left: auto;
+  font-size: 0.78rem;
 }
 
 /* Hide header chrome when there is nothing to show */
@@ -1151,6 +1158,30 @@ body.is-playing .disc {
   background: rgba(201, 162, 39, 0.2);
   color: #5c4508;
   box-shadow: 0 0 0 1px rgba(154, 114, 9, 0.25);
+}
+
+/* Dragging the lyrics: the line in the middle, and the button that plays from it */
+.lyric-line.picked {
+  opacity: 1;
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+/* In the header, so that it neither covers a line nor catches the dragging finger */
+#lyrics-seek {
+  height: 40px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--gold-bright), var(--gold));
+  color: #1a1408;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .lyric-plain {

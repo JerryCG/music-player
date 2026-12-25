@@ -3,7 +3,9 @@
  *
  * Artwork (Android/Chrome):
  *  - Target size is ~512×512; tiny images are often ignored → falls back to app icon.
- *  - Prefer same-origin blob: JPEG URLs materialized from covers / procedural art.
+ *  - The picture is copied from the one the app shows (js/disc-art.js hands it over when it
+ *    appears) into a blob: JPEG, in the same step: nothing is looked up or loaded again
+ *    here, so the card cannot show another picture than the app.
  *  - When song art exists, do NOT also list the app logo (Android may pick the logo).
  *
  * Keep updates rare (Android). Chrome rebuilds the whole media notification for every
@@ -20,14 +22,9 @@
   /** Last position sent; the system moves it forward by itself while playing */
   let sentPosition = null;
   let logoArtwork = [];
-  /** @type {Record<string, string>} raw source (https / data) preferred for a track */
-  let coverSourceByTrack = {};
-  /** @type {Record<string, string>} materialized blob: URLs for Media Session */
-  let blobUrlByTrack = {};
-  let artworkJob = 0;
-  /** Track id + source currently being converted (lyric-line updates must not restart it) */
-  let pendingArtId = '';
-  let pendingArtSource = '';
+  /** Picture on the card, and the track it belongs to */
+  let artUrl = '';
+  let artTrackId = '';
 
   function init() {
     if (!('mediaSession' in navigator)) {
@@ -115,130 +112,26 @@
     });
   }
 
-  function revokeBlob(id) {
-    var u = blobUrlByTrack[id];
-    if (!u) return;
-    try {
-      URL.revokeObjectURL(u);
-    } catch (_) {}
-    delete blobUrlByTrack[id];
-  }
-
-  function loadImage(src, cors) {
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      if (cors) img.crossOrigin = 'anonymous';
-      img.onload = function () {
-        resolve(img);
-      };
-      img.onerror = function () {
-        reject(new Error('image load failed'));
-      };
-      img.src = src;
-    });
-  }
-
-  function canvasToJpegBlobUrl(canvas) {
-    return new Promise(function (resolve, reject) {
-      if (typeof canvas.toBlob === 'function') {
-        canvas.toBlob(
-          function (blob) {
-            if (!blob) {
-              reject(new Error('toBlob empty'));
-              return;
-            }
-            resolve(URL.createObjectURL(blob));
-          },
-          'image/jpeg',
-          0.92
-        );
-      } else {
-        try {
-          resolve(canvas.toDataURL('image/jpeg', 0.92));
-        } catch (e) {
-          reject(e);
-        }
-      }
-    });
-  }
-
-  /** Cover-fit into a 512×512 JPEG blob URL (Android notification target size). */
+  /**
+   * Cover-fit into a 512×512 JPEG blob URL (Android notification target size).
+   * Throws when the page may not read the picture (loaded without CORS).
+   */
   function toSquareArtworkUrl(source) {
     var size = 512;
     var c = document.createElement('canvas');
     c.width = size;
     c.height = size;
-    var ctx = c.getContext('2d');
+    // Kept in normal memory: Android may end Chrome's graphics process in the background
+    var ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.fillStyle = '#1a1408';
     ctx.fillRect(0, 0, size, size);
     var sw = source.naturalWidth || source.width || size;
     var sh = source.naturalHeight || source.height || size;
-    if (!sw || !sh) return canvasToJpegBlobUrl(c);
     var scale = Math.max(size / sw, size / sh);
     var dw = sw * scale;
     var dh = sh * scale;
     ctx.drawImage(source, (size - dw) / 2, (size - dh) / 2, dw, dh);
-    return canvasToJpegBlobUrl(c);
-  }
-
-  /**
-   * Turn https / data / blob into a same-origin-ish JPEG blob URL for Media Session.
-   * @param {string} src
-   * @returns {Promise<string>}
-   */
-  function materializeArtwork(src) {
-    if (!src) return Promise.reject(new Error('no src'));
-
-    // Already a JPEG/PNG data URL — decode then resize
-    if (src.indexOf('data:') === 0) {
-      return loadImage(src, false).then(toSquareArtworkUrl);
-    }
-
-    // Fetch with CORS (iTunes mzstatic sends ACAO: *)
-    return fetch(src, { mode: 'cors', credentials: 'omit', cache: 'force-cache' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('art fetch ' + res.status);
-        return res.blob();
-      })
-      .then(function (blob) {
-        if (typeof createImageBitmap === 'function') {
-          return createImageBitmap(blob).then(toSquareArtworkUrl);
-        }
-        var obj = URL.createObjectURL(blob);
-        return loadImage(obj, false)
-          .then(toSquareArtworkUrl)
-          .then(function (out) {
-            try {
-              URL.revokeObjectURL(obj);
-            } catch (_) {}
-            return out;
-          });
-      })
-      .catch(function () {
-        // Fallback: <img crossOrigin>
-        return loadImage(src, true).then(toSquareArtworkUrl);
-      });
-  }
-
-  function resolveSource(track, coverUrl) {
-    var id = String(track.id);
-    if (coverUrl) {
-      coverSourceByTrack[id] = coverUrl;
-      return coverUrl;
-    }
-    if (coverSourceByTrack[id]) return coverSourceByTrack[id];
-    try {
-      var map = MPUtils.storageGet('mp-disc-covers-v1', {}) || {};
-      if (map[id]) {
-        var u = String(map[id])
-          .replace(/100x100bb/g, '600x600bb')
-          .replace(/60x60bb/g, '600x600bb')
-          .replace(/300x300bb/g, '600x600bb');
-        coverSourceByTrack[id] = u;
-        return u;
-      }
-    } catch (_) {}
-    return null;
+    return MPUtils.canvasToBlobUrl(c, 'image/jpeg', 0.92);
   }
 
   function applyMetadata(track, artEntries) {
@@ -261,85 +154,45 @@
     }
   }
 
-  /**
-   * @param {object} track
-   * @param {string} [coverUrl] https / data / blob source to prefer
-   */
-  function updateMetadata(track, coverUrl) {
+  function updateMetadata(track) {
     if (!('mediaSession' in navigator) || !track) return;
-
-    var id = String(track.id);
-    var source = resolveSource(track, coverUrl);
-
-    // Fast path: already materialized for this source
-    if (source && blobUrlByTrack[id] && coverSourceByTrack[id] === source) {
-      applyMetadata(track, [
-        { src: blobUrlByTrack[id], sizes: '512x512', type: 'image/jpeg' },
-        { src: blobUrlByTrack[id], sizes: '256x256', type: 'image/jpeg' },
-      ]);
-      return;
-    }
-
-    if (!source) {
+    if (!artUrl || artTrackId !== String(track.id)) {
       applyMetadata(track, logoArtwork);
       return;
     }
-
-    // Optimistic: apply source immediately (may work on some devices), then upgrade to blob
-    var mime =
-      source.indexOf('data:image/png') === 0 || /\.png(\?|$)/i.test(source)
-        ? 'image/png'
-        : 'image/jpeg';
+    // Song art only — no logo fallback entries
     applyMetadata(track, [
-      { src: source, sizes: '512x512', type: mime },
-      { src: source, sizes: '256x256', type: mime },
+      { src: artUrl, sizes: '512x512', type: 'image/jpeg' },
+      { src: artUrl, sizes: '256x256', type: 'image/jpeg' },
     ]);
-
-    // Same cover already converting: its result will be applied (with the latest lyric)
-    if (pendingArtId === id && pendingArtSource === source) return;
-
-    var job = ++artworkJob;
-    pendingArtId = id;
-    pendingArtSource = source;
-    var clearPending = function () {
-      if (job !== artworkJob) return;
-      pendingArtId = '';
-      pendingArtSource = '';
-    };
-    materializeArtwork(source)
-      .then(function (blobUrl) {
-        clearPending();
-        if (job !== artworkJob) {
-          try {
-            URL.revokeObjectURL(blobUrl);
-          } catch (_) {}
-          return;
-        }
-        var cur =
-          window.MPPlayer && MPPlayer.getCurrentTrack && MPPlayer.getCurrentTrack();
-        if (!cur || String(cur.id) !== id) {
-          try {
-            URL.revokeObjectURL(blobUrl);
-          } catch (_) {}
-          return;
-        }
-        revokeBlob(id);
-        blobUrlByTrack[id] = blobUrl;
-        // Song art only — no logo fallback entries
-        applyMetadata(track, [
-          { src: blobUrl, sizes: '512x512', type: 'image/jpeg' },
-          { src: blobUrl, sizes: '256x256', type: 'image/jpeg' },
-        ]);
-      })
-      .catch(function () {
-        clearPending();
-        /* keep optimistic source or logo already applied */
-      });
   }
 
-  function setArtwork(track, coverUrl) {
-    if (!track || !coverUrl) return;
-    updateMetadata(track, coverUrl);
+  /**
+   * The app now shows this picture for this track: put the same one on the card.
+   * @param {object} track
+   * @param {HTMLCanvasElement|HTMLImageElement} picture
+   */
+  function setArtwork(track, picture) {
+    if (!('mediaSession' in navigator) || !track || !picture) return;
+    var url;
+    try {
+      url = toSquareArtworkUrl(picture);
+    } catch (_) {
+      // Not readable here: let Chrome load the same address
+      url = picture.src;
+    }
+    if (!url) return;
+    var old = artUrl;
+    artUrl = url;
+    artTrackId = String(track.id);
+    updateMetadata(track);
+    if (window.MPLockLyrics) MPLockLyrics.setPicture(track, picture);
+    // Later: Chrome may still be reading the old one
+    if (old.indexOf('blob:') === 0) {
+      setTimeout(function () {
+        URL.revokeObjectURL(old);
+      }, 10000);
+    }
   }
 
   function updatePlaybackState(playing) {

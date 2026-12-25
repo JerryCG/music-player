@@ -2,14 +2,14 @@
 
 The single, always-current summary across all sessions. **Overwrite it at the end of every session**; do not add dates or session names to this file's name. Per-session history goes in `notes/sessions/` (one memo per session, never rewritten). The operating manual is [`AGENTS.md`](../AGENTS.md); where the two disagree on a fact, check git and the live site.
 
-Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md)).
+Last updated: 2026-12-25 (lock-screen lyrics release). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
 
 ---
 
 ## Start here (next session)
 
 1. Read `AGENTS.md`, then this file. `git status` and `git log --oneline -5` should match the snapshot below.
-2. Ask the owner whether **v181** plays for over an hour with the screen locked (open item 1). Long logs cannot be pasted through WeChat / QQ: read `?log` over USB instead, or ask for the last lines.
+2. Ask the owner how the lock-screen lyrics (v182) work in the installed app, and whether playback still runs without a stop (open item 1). Long logs cannot be pasted through WeChat / QQ: read `?log` over USB instead, or ask for the last lines.
 3. Then carry on with whatever the owner asks; usually song adds (checklist in `AGENTS.md`).
 
 ## Snapshot
@@ -18,23 +18,22 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
 | Catalog | 889 entries, ids 1–890, gap at 676. Last id **890** (神のまにまに / ワンダーランズ×ショウタイム). Next **891** |
-| Service worker | `mp-shell-v181` (next bump v182) |
+| Service worker | `mp-shell-v182` (next bump v183) |
 | Lyrics | `_report.json`: total 881, ok 829, miss 52. `lyrics-map.js`: 837 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
 | Last song work | 2026-12-24: 神のまにまに (890) |
 
 ## Open items (most important first)
 
-1. **Android PWA stops after ~43 minutes — cause found, v181 waiting for the owner's phone test.**
-   - Phone: OPPO, ColorOS 17.0 (Android 17), Chrome 159. Stops on 2026-12-24 at 21:45:05 (43.0 min of playing) and between 17:46:41 and 17:51 (39–44 min).
-   - Proof, read over USB with `adb logcat -b events`: `am_kill: [0,23575,com.android.chrome,200,stop com.android.chrome due to too many art pendingintentrecord,310276]`. On the phone itself, `chrome://histograms/Stability.Android.SystemExitReason.Browser2` showed 8 ("other kill by system"). Android 17's memory limiter is disabled on this phone.
-   - Mechanism (Chromium 159 source): `MediaSessionHelper.mediaSessionPositionChanged` → `showNotification` → `MediaNotificationController.createPendingIntent` with `FLAG_CANCEL_CURRENT`, one new PendingIntent per button for every update. The page sent about 2,800–3,000 updates in those 43 minutes (one position per second, one per lyric line).
-   - v181: metadata, position and playback state go out only when they change (about 4 updates per song change in headless Chrome, 54 → 8 in a 44 s test with two changes); no lyric line on Android. The owner never saw that line anyway: ColorOS does not show the album field.
-   - Test: reopen the app, play with the screen locked for over an hour. If it still stops, read the reason again within a few minutes (`adb shell "logcat -b events -d | grep am_kill | grep com.android.chrome"`); `dumpsys activity exit-info com.android.chrome` keeps only 16 entries and closing tabs flushes it.
-   - Earlier history: v173 visualizer moved to `captureStream` → v174 gentler stall recovery, next track prefetched into memory → v175 accept outside pauses, `?log` → v176 silent bridge between songs (Chrome drops its foreground service when no player is left).
+1. **Lock-screen lyrics (v182) — live, waiting for the owner's experience in the installed app.**
+   - Trial on 2026-12-25 on the owner's phone (Chrome tab over USB): over an hour with lyrics in one Chrome session, the same three PendingIntents throughout, lines typically 0.02 s off the singing (11 line changes). The owner said it looks great.
+   - Phone settings it needs: notifications shown on the lock screen for Chrome (the installed app may have its own entry); and "always allow" once when Chrome warns about 疑似垃圾内容 for the site.
+   - Layout: ColorOS shows two rows. Chrome puts the site address beside the first one and a page cannot move it, so the first row has the song name (shortened when too long) and the second the line being sung. `ROW1` / `ROW2` are measured on the owner's lock screen. About 96% of the lyric lines and 84% of the song names fit (estimate).
+   - Dragging on the lock screen is not possible for a website notification; dragging works in the app.
+   - In tests never let real notifications appear on the owner's PC: replace `showNotification` with a stand-in.
 2. **Network-drop fix — built and under review, not in the repo.** Reproduced in desktop Chrome with Android's page freezing switched on: if the network fails at a song change while hidden, the player skips through songs, then Chrome freezes the page about 90 s after the last sound and it stays silent. (The phone's log shows the same 90 s freeze after a pause.) Planned: retry the same song with growing delays, a very quiet (not silent) bridge while hidden, prefetch back-off, download timeouts, a sturdier log with a "last alive" record.
    - Correction to older notes: lock-screen and headset PLAY reach the page's handler first; Chrome asks Android for audio focus after the page's `play()`. On this phone Chrome may restart its foreground service from the background (`SYSTEM_ALLOW_LISTED`), so 完全允许后台行为 works.
-   - Owner's wish: lyrics visible on the lock screen, if it causes no other problem. Any line sent through Media Session costs a notification rebuild, see item 1.
+   - Saved outside the repo as a patch against `2c6e394` (path in Claude's project memory, `lock-screen-lyrics-status`). It touches `media-session.js`, `player.js` and `sw.js`, so merge it with v182 by hand.
 3. **`scripts/download_lyrics.py` bugs (fix offered, owner has not decided):**
    - `clean_title` cuts the title at 电影 / OST / 主题曲 / 片头曲 / 片尾曲 / 插曲 / 推广曲 / 电视剧 / 网剧 / 原声 anywhere, even inside the real title (给电影人的情书 → 给, so every source missed). Proposed fix: strip those words only inside brackets or after a dash.
    - NetEase search (`/api/search/get/web`) fails with `'str' object has no attribute 'get'`; `/api/cloudsearch/pc` works (used by `scripts/tools/lyric_candidates.py`).
@@ -47,6 +46,9 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 9. Minor: the Pages workflow uploads the whole repo (~23 MB with `archive/android-wrap/*.apk`). Harmless; the APK could be deleted if the owner wants.
 
 ## Closed / decided
+
+- **Android PWA stopping after ~43 minutes (v181, 2026-12-24):** ColorOS killed Chrome, `am_kill … too many art pendingintentrecord` in `adb logcat -b events`. Mechanism (Chromium 159 source): each metadata / position / state update rebuilds the media notification with `FLAG_CANCEL_CURRENT`, one new PendingIntent per button; the page sent about 2,800–3,000 updates in 43 minutes. v181 sends only real changes. Owner's test in normal mixed use: about 90 minutes in one Chrome session. If a stop ever comes back, read the reason within a few minutes: `adb shell "logcat -b events -d | grep am_kill | grep com.android.chrome"` (ask the owner before each USB session).
+- **Wrong picture on the lock-screen card (v182):** the card kept the first picture made for a song (the drawn placeholder) after the real cover had arrived. `disc-art.js` now hands the shown picture itself to `media-session.js`.
 
 - **Earbud double-tap played next on both sides:** the earbuds' own setting (seven `nexttrack`, no `previoustrack` in the log). The owner changed it on 2026-12-24.
 - **Lock-screen card corner icon** is Chrome's and hard-coded by Chrome. Owner: "leave it this way." Do not pursue a native wrapper. (Also in Claude's project memory.)

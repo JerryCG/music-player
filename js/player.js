@@ -169,6 +169,7 @@
         MPSleepTimer.shouldBlockNext(true)
       ) {
         stopBridge();
+        emit('pause', currentTrack); // the 'pause' event at a song end is not passed on
         return;
       }
       // Normally already running since BRIDGE_LEAD_S before the end

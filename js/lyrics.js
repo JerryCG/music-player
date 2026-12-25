@@ -32,10 +32,28 @@
   let ignoreScrollEvents = false;
   let scrollAnimId = null;
 
+  /** Dragging the lyrics offers the line in the middle as the place to play from */
+  let seekBtn = null;
+  let pickedIndex = -1;
+  let pickTimer = null;
+  let dragging = false;
+  let dragStartTop = 0;
+
   function init() {
     panel = document.getElementById('lyrics-panel');
     linesEl = document.getElementById('lyrics-lines');
     statusEl = document.getElementById('lyrics-status');
+    seekBtn = document.getElementById('lyrics-seek');
+    if (seekBtn) {
+      const playPicked = function () {
+        if (pickedIndex < 0) return;
+        seekToLine(pickedIndex);
+        if (!MPPlayer.isPlaying()) MPPlayer.play();
+      };
+      seekBtn.addEventListener('click', playPicked);
+      // Chrome sends no click for a tap that stops the list while it is still gliding
+      seekBtn.addEventListener('pointerup', playPicked);
+    }
     const toggle = document.getElementById('lyrics-toggle');
     if (toggle) {
       toggle.addEventListener('click', function () {
@@ -73,14 +91,67 @@
         scrollAnimId = null;
       }
     };
+    // A finger or the wheel takes over from the automatic scrolling at once
+    var startDrag = function () {
+      ignoreScrollEvents = false;
+      markUserScroll();
+      if (!dragging) dragStartTop = linesEl.scrollTop;
+      dragging = true;
+      clearTimeout(pickTimer);
+      pickTimer = setTimeout(endPick, USER_SCROLL_IDLE_MS);
+    };
 
-    linesEl.addEventListener('wheel', markUserScroll, { passive: true });
-    linesEl.addEventListener('touchstart', markUserScroll, { passive: true });
+    linesEl.addEventListener('wheel', startDrag, { passive: true });
+    linesEl.addEventListener('touchstart', startDrag, { passive: true });
+    linesEl.addEventListener('touchmove', startDrag, { passive: true });
     linesEl.addEventListener('pointerdown', function (e) {
       if (e.target && e.target.closest && e.target.closest('.lyric-line')) return;
-      markUserScroll();
+      startDrag();
     });
-    linesEl.addEventListener('scroll', markUserScroll, { passive: true });
+    linesEl.addEventListener(
+      'scroll',
+      function () {
+        markUserScroll();
+        if (ignoreScrollEvents || !dragging) return;
+        if (pickedIndex >= 0 || Math.abs(linesEl.scrollTop - dragStartTop) > 8) pickMiddleLine();
+      },
+      { passive: true }
+    );
+  }
+
+  /** Mark the line in the middle of the box and show the button that plays from it. */
+  function pickMiddleLine() {
+    if (!seekBtn || !syncedLines.length) return;
+    clearTimeout(pickTimer);
+    pickTimer = setTimeout(endPick, USER_SCROLL_IDLE_MS);
+
+    var nodes = linesEl.querySelectorAll('.lyric-line');
+    var middle = linesEl.scrollTop + linesEl.clientHeight / 2;
+    var best = -1;
+    var bestDistance = Infinity;
+    for (var i = 0; i < nodes.length; i++) {
+      var distance = Math.abs(nodes[i].offsetTop + nodes[i].offsetHeight / 2 - middle);
+      if (distance >= bestDistance) break;
+      best = i;
+      bestDistance = distance;
+    }
+    if (best < 0 || best === pickedIndex) return;
+    if (nodes[pickedIndex]) nodes[pickedIndex].classList.remove('picked');
+    nodes[best].classList.add('picked');
+    pickedIndex = best;
+    var time = MPUtils.formatTime(syncedLines[best].time);
+    seekBtn.textContent = '▶ ' + time;
+    seekBtn.setAttribute('aria-label', 'Play from ' + time);
+    seekBtn.hidden = false;
+  }
+
+  function endPick() {
+    clearTimeout(pickTimer);
+    dragging = false;
+    pickedIndex = -1;
+    if (seekBtn) seekBtn.hidden = true;
+    var node = linesEl && linesEl.querySelector('.lyric-line.picked');
+    if (node) node.classList.remove('picked');
   }
 
   function userIsBrowsingLyrics() {
@@ -112,6 +183,7 @@
     seekLockUntil = 0;
     seekLockIndex = -1;
     clearUserScrollPause();
+    endPick();
     if (scrollAnimId) {
       cancelAnimationFrame(scrollAnimId);
       scrollAnimId = null;
@@ -425,30 +497,47 @@
       el.addEventListener('click', function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        var i = parseInt(el.getAttribute('data-i'), 10);
-        if (!Number.isFinite(i) || !syncedLines[i] || !window.MPPlayer) return;
-
-        var lineTime = syncedLines[i].time;
-        var seekTo = lineTime + 0.02;
-        if (i + 1 < syncedLines.length) {
-          var nextT = syncedLines[i + 1].time;
-          if (nextT > lineTime) {
-            seekTo = Math.min(seekTo, lineTime + (nextT - lineTime) * 0.25);
-          }
-        }
-
-        clearUserScrollPause();
-        seekLockIndex = i;
-        seekLockUntil = performance.now() + 500;
-        setActiveLine(i, true, { smooth: true, duration: 320, force: true });
-
-        try {
-          MPPlayer.seek(seekTo, false);
-        } catch (e) {
-          console.warn('Lyric seek failed', e);
-        }
+        seekToLine(parseInt(el.getAttribute('data-i'), 10));
       });
     });
+  }
+
+  function seekToLine(i) {
+    if (!Number.isFinite(i) || !syncedLines[i] || !window.MPPlayer) return;
+
+    var lineTime = syncedLines[i].time;
+    var seekTo = lineTime + 0.02;
+    if (i + 1 < syncedLines.length) {
+      var nextT = syncedLines[i + 1].time;
+      if (nextT > lineTime) {
+        seekTo = Math.min(seekTo, lineTime + (nextT - lineTime) * 0.25);
+      }
+    }
+
+    endPick();
+    clearUserScrollPause();
+    seekLockIndex = i;
+    seekLockUntil = performance.now() + 500;
+    setActiveLine(i, true, { smooth: true, duration: 320, force: true });
+
+    try {
+      const audio = MPPlayer.getAudio();
+      const songId = currentId;
+      if (Number.isFinite(audio.duration)) {
+        MPPlayer.seek(seekTo, false);
+      } else {
+        // Song still loading: go there once its length is known
+        audio.addEventListener(
+          'loadedmetadata',
+          function () {
+            if (currentId === songId) MPPlayer.seek(seekTo, false);
+          },
+          { once: true }
+        );
+      }
+    } catch (e) {
+      console.warn('Lyric seek failed', e);
+    }
   }
 
   function indexForTime(t) {
@@ -516,12 +605,14 @@
   }
 
   function sync(currentTime) {
+    if (!syncedLines.length && window.MPLockLyrics) MPLockLyrics.hide();
     if (!syncedLines.length || !linesEl) return;
 
     // Hidden (screen off / another app): keep only the lock-screen lyric current.
     // No DOM, layout or scroll work — it competes with audio for background CPU.
     if (document.hidden) {
       var hiddenIdx = indexForTime(currentTime);
+      if (window.MPLockLyrics) MPLockLyrics.follow(syncedLines, currentTime);
       if (hiddenIdx >= 0 && (hiddenIdx !== lockScreenIndex || lockScreenLines !== syncedLines)) {
         lockScreenIndex = hiddenIdx;
         lockScreenLines = syncedLines;

@@ -170,6 +170,14 @@ function storageSet(key, value) {
 }
 
 // Export for non-module script tags
+/** A picture as a blob: address, at once: toBlob answers up to a second later in a hidden page. */
+function canvasToBlobUrl(canvas, type, quality) {
+  const bin = atob(canvas.toDataURL(type, quality).split(',')[1]);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: type }));
+}
+
 window.MPUtils = {
   CDN_BASE,
   RAW_BASE,
@@ -181,6 +189,7 @@ window.MPUtils = {
   matchesQuery,
   findExactTrackLabel,
   formatTime,
+  canvasToBlobUrl,
   escapeHtml,
   highlightMatch,
   groupBy,

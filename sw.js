@@ -1,5 +1,5 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v181';
+const CACHE = 'mp-shell-v182';
 const SHELL = [
   './',
   './index.html',
@@ -12,6 +12,8 @@ const SHELL = [
   './js/search.js',
   './js/player.js',
   './js/lyrics.js',
+  './js/lock-art.js',
+  './js/lock-lyrics.js',
   './js/media-session.js',
   './js/audio-enhance.js',
   './js/disc-art.js',
@@ -38,6 +40,34 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
+  );
+});
+
+// Lock-screen lyrics (js/lock-lyrics.js): a tap opens the player, a swipe silences it
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((pages) =>
+      pages.length ? pages[0].focus() : self.clients.openWindow('./')
+    )
+  );
+});
+
+// The player page is closing: remove the line it leaves behind
+self.addEventListener('message', (event) => {
+  if (!event.data || event.data.type !== 'lock-lyrics-clear') return;
+  event.waitUntil(
+    new Promise((resolve) => setTimeout(resolve, 1000))
+      .then(() => self.registration.getNotifications({ tag: 'mp-lyrics' }))
+      .then((list) => list.forEach((n) => n.close()))
+  );
+});
+
+self.addEventListener('notificationclose', (event) => {
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((pages) =>
+      pages.forEach((page) => page.postMessage({ type: 'lock-lyrics-dismissed' }))
+    )
   );
 });
 

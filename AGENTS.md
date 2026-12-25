@@ -23,10 +23,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Update the lock-screen card only on real changes so ColorOS stops killing Chrome.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Add lock-screen lyrics and drag-to-seek lyrics; keep the lock-screen picture in step with the app.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **890** (神のまにまに / ワンダーランズ×ショウタイム). Next new track = **891**.
 - **Track count:** 889 entries. IDs 1–890 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v181` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v182` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -51,8 +51,10 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 | `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s). `play()` retries run only while a track is starting; a pause from outside the page during steady playback (Android audio focus, Chrome controls) is accepted, never fought (fighting it looped pause/play: stutter and a flashing lock-screen card). Android only: a silent looping WAV "bridge" `<audio>` plays from 2 s before a song ends (or any source change) until 1 s after the next song is playing, so Chrome's media session never empties between songs |
 | `js/library.js` | Genre/artist filters (exact + involves `+`), sort, table |
 | `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI) |
-| `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing |
-| `js/media-session.js` | Lock screen / headset. Covers as 512×512 JPEG **blob** URLs; omit app logo when song art exists. Sends metadata, position and state **only when they change**: on Android each update costs Chrome new PendingIntents, and ColorOS kills Chrome when they pile up (open item 1). No lyric line on Android for the same reason |
+| `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing. Tapping a line plays from it. Dragging the lyrics marks the middle line and shows the gold `#lyrics-seek` button (▶ time) for 3 s; tapping it plays from there |
+| `js/lock-lyrics.js` | Android only, switch **Lock screen: off/on** above the lyrics, off by default. While the page is hidden and playing, one silent notification (tag `mp-lyrics`) shows the song name, the line being sung and the next line or translation. A fixed tag makes Chrome reuse its PendingIntents. Lines go out 0.3 s early (`LEAD_S`, measured on the owner's phone). `sw.js` handles tap, swipe and page close |
+| `js/lock-art.js` | Round cover with a gold rim for that notification |
+| `js/media-session.js` | Lock screen / headset. `disc-art.js` hands over the very picture the app shows (`setArtwork(track, canvas or image)`), copied at once to a 512×512 JPEG **blob** URL, so the card always matches the app; omit app logo when song art exists. Sends metadata, position and state **only when they change**: on Android each update costs Chrome new PendingIntents, and ColorOS kills Chrome when they pile up (open item 1). No lyric line on Android for the same reason |
 | `js/disc-art.js` | Disc visual + iTunes cover cache |
 | `js/sleep-timer.js` | Duration / N songs / end of selection |
 | `js/search.js` | Multi-token search; playing from search resets filters to All + Random |
@@ -88,6 +90,7 @@ Audio URL order (`js/utils.js`): `raw.githubusercontent.com` (path + refs) → j
 | `mp-library-sort` | `id-asc` / `id-desc` / `title-asc` / `artist-asc` |
 | `mp-library-list-open` | track table expanded |
 | `mp-disc-covers-v1` | iTunes/cover cache |
+| `mp-lock-lyrics` | `true` when lock-screen lyrics are switched on |
 | `mp-playback-log` | Newest 600 playback-log lines (`js/playback-log.js`) |
 
 ---
@@ -114,7 +117,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v181** → next **v182**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v182** → next **v183**).
 
 6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
@@ -194,7 +197,7 @@ Known script gaps (open, see `notes/LATEST.md`): `download_lyrics.py`'s `clean_t
 
 Full list with history and decisions: [`notes/LATEST.md`](notes/LATEST.md). Short form:
 
-1. **Android background playback** — the owner's phone (OPPO, ColorOS 17 / Android 17, Chrome 159) closed Chrome after about 43 minutes of playing, twice on 2026-12-24. Reason in Android's event log: `am_kill … com.android.chrome … too many art pendingintentrecord`. Every metadata / position / state update makes Chrome rebuild the media notification and create a new PendingIntent per button (`MediaNotificationController.createPendingIntent`, `FLAG_CANCEL_CURRENT`); the page sent one position update per second plus one per lyric line. v181 sends only real changes (about 4 per song). **Waiting for the owner's test (screen locked, over an hour).** Never add a repeating Media Session update on Android. Earlier fixes: v173 visualizer via `captureStream`, v174 gentler stall recovery + next track in memory, v175 accept outside pauses + `?log`, v176 silent bridge across song changes. Details and the pending network-drop fix: `notes/LATEST.md`.
+1. **Android background playback — solved in v181, keep it that way.** ColorOS 17 on the owner's phone (OPPO, Android 17, Chrome 159) kills Chrome with "too many art pendingintentrecord" when the media card is updated again and again: every Media Session update makes Chrome create new PendingIntents. v181 sends only real changes (about 4 per song) and passed a 90-minute test on 2026-12-24 (before: killed after 43 minutes, twice). **Never add a repeating Media Session update on Android.** The network-drop fix is built but not in the repo; the owner has not approved it yet. Details: `notes/LATEST.md`.
 2. Optional: Lady Marmalade English lines in 饿狼传说 gap ~02:54–03:21.
 3. `download_lyrics.py` title-cleaner and NetEase-search bugs (above). The owner has not decided on a fix.
 4. Pages deploy can fail with “No artifacts named github-pages” (actions/deploy-pages #458); re-running the run fixes it.

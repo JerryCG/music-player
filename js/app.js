@@ -46,6 +46,11 @@
 
     MPLyrics.init();
     MPMediaSession.init();
+    try {
+      if (window.MPLockLyrics) MPLockLyrics.init();
+    } catch (e) {
+      console.warn('Lock-screen lyrics unavailable', e);
+    }
     MPAudioEnhance.initUI(audio);
     if (window.MPDiscArt) MPDiscArt.init();
 
@@ -317,6 +322,7 @@
       updatePlayPauseUI(false);
       MPMediaSession.updatePosition(MPPlayer.getProgress());
       MPMediaSession.updatePlaybackState(false);
+      if (window.MPLockLyrics) MPLockLyrics.hide();
     });
     MPPlayer.on('timeupdate', (p) => {
       // Hidden (screen off / another app): skip on-screen updates; the next

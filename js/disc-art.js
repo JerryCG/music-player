@@ -133,7 +133,8 @@
     canvas.height = size * dpr;
     canvas.style.width = '100%';
     canvas.style.height = '100%';
-    var ctx = canvas.getContext('2d');
+    // Kept in normal memory: Android may end Chrome's graphics process in the background
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var t = themeFor(track);
@@ -320,21 +321,13 @@
     MPUtils.storageSet(CACHE_KEY, map);
   }
 
-  function pushMediaArtwork(url) {
-    if (!url || !activeTrack) return;
+  /** Lock-screen / notification art: always the picture that just appeared on the disc */
+  function pushMediaArtwork(picture) {
+    if (!picture || !activeTrack) return;
     if (window.MPMediaSession && typeof MPMediaSession.setArtwork === 'function') {
       try {
-        MPMediaSession.setArtwork(activeTrack, url);
+        MPMediaSession.setArtwork(activeTrack, picture);
       } catch (_) {}
-    }
-  }
-
-  function proceduralDataUrl() {
-    if (!canvas) return null;
-    try {
-      return canvas.toDataURL('image/jpeg', 0.9);
-    } catch (_) {
-      return null;
     }
   }
 
@@ -345,11 +338,19 @@
       if (canvas) canvas.classList.add('is-covered');
       if (labelEl) labelEl.classList.add('has-cover');
       // Upgrade lock-screen / notification art to the real cover
-      pushMediaArtwork(url);
+      pushMediaArtwork(coverImg);
     };
     coverImg.onerror = function () {
+      if (coverImg.crossOrigin) {
+        // The server may not allow CORS: show the cover anyway
+        coverImg.crossOrigin = null;
+        coverImg.src = url;
+        return;
+      }
       hideCover();
     };
+    // CORS (iTunes mzstatic sends ACAO: *) lets media-session.js copy the loaded picture
+    coverImg.crossOrigin = 'anonymous';
     coverImg.src = url;
   }
 
@@ -464,8 +465,7 @@
     if (watermark) watermark.hidden = false;
 
     // Immediate unique art for Media Session (don't leave the app logo stuck)
-    var snap = proceduralDataUrl();
-    if (snap) pushMediaArtwork(snap);
+    pushMediaArtwork(canvas);
 
     // Progressive enhancement: real cover when available
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
