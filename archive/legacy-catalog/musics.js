@@ -6124,6 +6124,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/nannanbeinv_piaojiying.mp3?raw=true",
             name:"南男北女（《不朽的名曲2》Live）",
             artist:"朴基英"
+        },
+        {
+            id:890,
+            genre:"Japanese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/shendesuibozhuliu_qunxing.mp3?raw=true",
+            name:"神のまにまに (神的随波逐流) (feat. 天馬司&鳳えむ&草薙寧々&神代類&初音ミク)",
+            artist:"ワンダーランズ×ショウタイム"
         }
     ]
 }

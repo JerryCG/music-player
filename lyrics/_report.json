@@ -1,13 +1,13 @@
 {
-    "total":  880,
-    "ok":  828,
+    "total":  881,
+    "ok":  829,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  469
+                      "qq":  470
                   },
     "items":  [
                   {
@@ -7872,8 +7872,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:208101962:picked by hand (Immortal Songs 2 live stage), shifted +4.8s to match the mp3"
+                  },
+                  {
+                      "id":  890,
+                      "name":  "神のまにまに (神的随波逐流) (feat. 天馬司&鳳えむ&草薙寧々&神代類&初音ミク)",
+                      "artist":  "ワンダーランズ×ショウタイム",
+                      "file":  "shendesuibozhuliu_qunxing.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:459855184:picked by hand (SEKAI ALBUM vol.2, 4:15), timing checked against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-23T13:00:00"
+    "updated_at":  "2026-12-24T21:20:00"
 }
 

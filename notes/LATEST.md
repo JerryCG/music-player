@@ -17,11 +17,11 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 | | |
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
-| Catalog | 888 entries, ids 1–889, gap at 676. Last id **889** (南男北女 / 朴基英). Next **890** |
-| Service worker | `mp-shell-v179` (next bump v180) |
-| Lyrics | `_report.json`: total 880, ok 828, miss 52. `lyrics-map.js`: 836 tracks |
+| Catalog | 889 entries, ids 1–890, gap at 676. Last id **890** (神のまにまに / ワンダーランズ×ショウタイム). Next **891** |
+| Service worker | `mp-shell-v180` (next bump v181) |
+| Lyrics | `_report.json`: total 881, ok 829, miss 52. `lyrics-map.js`: 837 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
-| Last song work | 2026-12-23: 给电影人的情书 (888), 南男北女 (889), 半妖 犬夜叉 → Epic |
+| Last song work | 2026-12-24: 神のまにまに (890) |
 
 ## Open items (most important first)
 
