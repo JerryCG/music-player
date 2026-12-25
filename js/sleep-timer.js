@@ -265,7 +265,8 @@
     if (!isActive() && !fading) return;
     if (fading) return;
     var vol = getUserVolume();
-    if (vol < 0.02) {
+    // Also when another app has stopped the music: it must not go on after the timer ended
+    if (vol < 0.02 || document.body.dataset.playerStatus === 'paused') {
       completeStop();
       return;
     }

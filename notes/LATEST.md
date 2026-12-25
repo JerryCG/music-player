@@ -2,7 +2,7 @@
 
 The single, always-current summary across all sessions. **Overwrite it at the end of every session**; do not add dates or session names to this file's name. Per-session history goes in `notes/sessions/` (one memo per session, never rewritten). The operating manual is [`AGENTS.md`](../AGENTS.md); where the two disagree on a fact, check git and the live site.
 
-Last updated: 2026-12-25 (timeline fix, v183). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
+Last updated: 2026-12-25 (continue on return, v184). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
 
 ---
 
@@ -18,7 +18,7 @@ Last updated: 2026-12-25 (timeline fix, v183). Memo of the session before: [`ses
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
 | Catalog | 889 entries, ids 1–890, gap at 676. Last id **890** (神のまにまに / ワンダーランズ×ショウタイム). Next **891** |
-| Service worker | `mp-shell-v183` (next bump v184) |
+| Service worker | `mp-shell-v184` (next bump v185) |
 | Lyrics | `_report.json`: total 881, ok 829, miss 52. `lyrics-map.js`: 837 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
 | Last song work | 2026-12-24: 神のまにまに (890) |
@@ -31,8 +31,10 @@ Last updated: 2026-12-25 (timeline fix, v183). Memo of the session before: [`ses
    - Layout: ColorOS shows two rows. Chrome puts the site address beside the first one and a page cannot move it, so the first row has the song name (shortened when too long) and the second the line being sung. `ROW1` / `ROW2` are measured on the owner's lock screen. About 96% of the lyric lines and 84% of the song names fit (estimate).
    - Dragging on the lock screen is not possible for a website notification; dragging works in the app.
    - In tests never let real notifications appear on the owner's PC: replace `showNotification` with a stand-in.
-2. **Music does not always come back after another app's sound (owner, 2026-12-25: RedNote videos of a few seconds, lock screen shows ▶) — open.**
+2. **Music does not always come back after another app's sound (owner, 2026-12-25: RedNote, above all 直播; lock screen shows ▶) — v184 live, waiting for the owner's experience.**
    - Fixed in v183: the app showed the time from when it was last open, so tapping play seemed to jump ahead. The song itself had stopped at the right place.
+   - v184: opening the player continues the song by itself (`continueOnReturn` in `js/player.js`, log line `continue-on-return`). On the lock screen or in another app it cannot. Accepted side effects: it also continues within an hour after the earphones disconnected, and takes the sound from a live stream still running in a small window. During a call it may start too, as a tap on play would. The page cannot tell these cases apart.
+   - Seen in review, older than v184, not fixed: a pause on the lock screen while the player is switching to another address after a network stall is undone about 4 s later (`recoverWithAlternateUrl` and the load timeout call play without checking `playbackIntent`). Handle it together with the network-drop fix.
    - ▶ case: Chrome resumes by itself only when Android gives the audio focus back. If the other app took it for good, or still holds it, nothing tells Chrome or the page. What RedNote does is not known yet: read Android's focus list (`adb shell dumpsys audio`, lines for Chrome and RedNote only) during a short trial. Ask the owner before the USB session.
    - Second, separate case in the phone's log (2026-12-24, 21:51:56): Chrome did resume in the background, but its media service restarted with `allowWhileInUse=0` (`SYSTEM_ALLOW_LISTED`). Android 17 mutes such playback for apps targeting API 37, so the song probably ran on in silence. Cause: the page reports 'paused' on an outside pause and Chrome then leaves its foreground service. Reporting 'playing' for a while would keep it, but the lock-screen button would then show ❚❚ and not respond, so it is not built. Prove the muting on the phone first.
 3. **Network-drop fix — built and under review, not in the repo.** Reproduced in desktop Chrome with Android's page freezing switched on: if the network fails at a song change while hidden, the player skips through songs, then Chrome freezes the page about 90 s after the last sound and it stays silent. (The phone's log shows the same 90 s freeze after a pause.) Planned: retry the same song with growing delays, a very quiet (not silent) bridge while hidden, prefetch back-off, download timeouts, a sturdier log with a "last alive" record.

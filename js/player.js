@@ -36,6 +36,18 @@
   const BRIDGE_LEAD_S = 2;
   const BRIDGE_HOLD_MS = 1000;
   const BRIDGE_MAX_MS = 30000;
+  /**
+   * Android: another app that takes the sound for good (a live stream, a video) ends
+   * playback. Chrome never resumes it, and a page in the background cannot see when the
+   * other sound is over. So go on by itself when the owner is back in the player: after
+   * RETURN_DELAY_MS on screen (not while flicking through the open apps), and only if the
+   * interruption is not older than RETURN_LIMIT_MS.
+   */
+  const RETURN_DELAY_MS = 800;
+  const RETURN_LIMIT_MS = 60 * 60 * 1000;
+  /** Which open copy of the player played last: only that one may go on by itself */
+  const LAST_COPY_KEY = 'mp-last-copy';
+  const COPY_ID = Math.random().toString(36).slice(2);
 
   /** @type {HTMLAudioElement|null} */
   let audio = null;
@@ -102,6 +114,13 @@
   let pendingPlayRetry = false;
   /** True while auto-advancing / loading next with intent (suppress false "paused") */
   let advancing = false;
+  /** When steady playback was paused from outside the page (Date.now()), else 0 */
+  let interruptedAt = 0;
+  /** The owner was looking at the player when that happened */
+  let interruptedOnScreen = false;
+  let returnTimer = null;
+  /** When continueOnReturn() started the music (Date.now()) */
+  let continuedAt = 0;
 
   function emit(event, payload) {
     const fns = listeners[event];
@@ -217,9 +236,12 @@
     el.addEventListener('play', () => {
       log('play', playbackIntent ? '' : 'resumed-by-system');
       audioUnlocked = true;
-      playbackIntent = true;
+      // This event may arrive after pause() was called: the owner's stop stays a stop
+      if (!el.paused) playbackIntent = true;
       pendingPlayRetry = false;
       advancing = false;
+      interruptedAt = 0;
+      MPUtils.storageSet(LAST_COPY_KEY, COPY_ID);
       clearPlayRetries();
       if (window.MPAudioEnhance) {
         if (MPAudioEnhance.ensureGraph) MPAudioEnhance.ensureGraph();
@@ -253,8 +275,13 @@
       // (a call, another app's sound, a second open copy of the player) or Chrome's own
       // controls. Accept it. Calling play() again at once makes Chrome pause again,
       // which loops: stuttering sound and the lock-screen card flashing on and off.
-      // Chrome resumes by itself after a short interruption ('play' restores intent).
+      // Chrome resumes by itself after a short interruption ('play' restores intent);
+      // otherwise continueOnReturn() does when the owner opens the player again.
       log('pause', playbackIntent ? 'external' : 'user');
+      if (playbackIntent) {
+        interruptedAt = Date.now();
+        interruptedOnScreen = !document.hidden;
+      }
       playbackIntent = false;
       clearPlayRetries();
       stopBridge();
@@ -443,6 +470,23 @@
     schedulePlayRetries();
   }
 
+  function continueOnReturn() {
+    clearTimeout(returnTimer);
+    // The owner saw the paused player and left it so: the next screen unlock must not start
+    // it. (Leaving within 3 s is opening the other app, whose sound came a moment earlier.)
+    if (document.hidden && interruptedOnScreen && Date.now() - interruptedAt > 3000) interruptedAt = 0;
+    if (!interruptedAt || document.hidden || !/Android/i.test(navigator.userAgent || '')) return;
+    returnTimer = setTimeout(function () {
+      if (!interruptedAt || document.hidden || !audio.paused) return;
+      const age = Date.now() - interruptedAt;
+      interruptedAt = 0;
+      if (age > RETURN_LIMIT_MS || MPUtils.storageGet(LAST_COPY_KEY, COPY_ID) !== COPY_ID) return;
+      log('continue-on-return', 'after ' + Math.round(age / 1000) + 's');
+      continuedAt = Date.now();
+      play();
+    }, RETURN_DELAY_MS);
+  }
+
   function bindLifecycleResume() {
     if (lifecycleBound) return;
     lifecycleBound = true;
@@ -454,6 +498,7 @@
 
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) onFg();
+      continueOnReturn();
     });
     window.addEventListener('pageshow', onFg);
     window.addEventListener('focus', onFg);
@@ -1387,6 +1432,7 @@
     playbackIntent = false;
     pendingPlayRetry = false;
     advancing = false;
+    interruptedAt = 0;
     clearPlayRetries();
     stopBridge();
     if (audio) audio.pause();
@@ -1394,7 +1440,8 @@
 
   function togglePlay() {
     if (!audio) return;
-    if (audio.paused) play();
+    // A tap just after the automatic start was still meant as "play"
+    if (audio.paused || Date.now() - continuedAt < 700) play();
     else pause();
   }
 
