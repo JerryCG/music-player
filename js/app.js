@@ -289,8 +289,6 @@
   }
 
   function bindPlayerEvents() {
-    let lastPosEmit = 0;
-
     MPPlayer.on('trackchange', (track) => {
       MPLyrics.loadForTrack(track);
       // Disc art first: pushes procedural (then iTunes) artwork into Media Session
@@ -317,6 +315,7 @@
     });
     MPPlayer.on('pause', () => {
       updatePlayPauseUI(false);
+      MPMediaSession.updatePosition(MPPlayer.getProgress());
       MPMediaSession.updatePlaybackState(false);
     });
     MPPlayer.on('timeupdate', (p) => {
@@ -334,11 +333,7 @@
         }
       }
       MPLyrics.sync(p.current);
-      const now = performance.now();
-      if (now - lastPosEmit > 1000) {
-        MPMediaSession.updatePosition(p);
-        lastPosEmit = now;
-      }
+      MPMediaSession.updatePosition(p);
     });
     MPPlayer.on('status', () => {
       updatePlayPauseUI(MPPlayer.isPlaying());

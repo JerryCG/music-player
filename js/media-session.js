@@ -5,9 +5,20 @@
  *  - Target size is ~512×512; tiny images are often ignored → falls back to app icon.
  *  - Prefer same-origin blob: JPEG URLs materialized from covers / procedural art.
  *  - When song art exists, do NOT also list the app logo (Android may pick the logo).
+ *
+ * Keep updates rare (Android). Chrome rebuilds the whole media notification for every
+ * metadata, position or state update and creates a new PendingIntent for each of its
+ * buttons (FLAG_CANCEL_CURRENT). ColorOS counts them and kills Chrome when they pile up
+ * ("too many art pendingintentrecord"): one position update per second plus one per lyric
+ * line stopped the music after about 43 minutes. So send only what really changed.
  */
 (function () {
+  const IS_ANDROID = /Android/i.test(navigator.userAgent || '');
   let currentLyric = '';
+  /** Last metadata sent, to skip repeats */
+  let sentMetadata = '';
+  /** Last position sent; the system moves it forward by itself while playing */
+  let sentPosition = null;
   let logoArtwork = [];
   /** @type {Record<string, string>} raw source (https / data) preferred for a track */
   let coverSourceByTrack = {};
@@ -98,6 +109,7 @@
       installHandlers();
       try {
         var t = window.MPPlayer && MPPlayer.getCurrentTrack && MPPlayer.getCurrentTrack();
+        sentMetadata = '';
         if (t) updateMetadata(t);
       } catch (_) {}
     });
@@ -234,12 +246,16 @@
     try {
       const albumParts = [track.genre || '果子狸のMusic Player'];
       if (currentLyric) albumParts.push(currentLyric);
-      navigator.mediaSession.metadata = new MediaMetadata({
+      const data = {
         title: track.name,
         artist: track.artist,
         album: albumParts.join(' · '),
         artwork: artEntries && artEntries.length ? artEntries : logoArtwork,
-      });
+      };
+      const key = JSON.stringify(data);
+      if (key === sentMetadata) return;
+      navigator.mediaSession.metadata = new MediaMetadata(data);
+      sentMetadata = key;
     } catch (e) {
       console.warn('MediaMetadata failed', e);
     }
@@ -328,14 +344,28 @@
 
   function updatePlaybackState(playing) {
     if (!('mediaSession' in navigator)) return;
+    const state = playing ? 'playing' : 'paused';
     try {
-      navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+      if (navigator.mediaSession.playbackState !== state) {
+        navigator.mediaSession.playbackState = state;
+      }
     } catch (_) {}
   }
 
+  /**
+   * Called on every timeupdate. Sends the position only when the system's own clock would
+   * show the wrong time: new song, play / pause, seek, stall.
+   */
   function updatePosition(progress) {
     if (!('mediaSession' in navigator)) return;
     if (!progress || !progress.duration || !Number.isFinite(progress.duration)) return;
+    const now = performance.now();
+    const paused = !!progress.paused;
+    if (sentPosition && sentPosition.duration === progress.duration && sentPosition.paused === paused) {
+      const expected = sentPosition.position + (paused ? 0 : (now - sentPosition.at) / 1000);
+      if (Math.abs(expected - progress.current) < 1.5) return;
+    }
+    sentPosition = { at: now, position: progress.current, duration: progress.duration, paused: paused };
     try {
       navigator.mediaSession.setPositionState({
         duration: progress.duration,
@@ -348,6 +378,8 @@
   }
 
   function setLyricLine(text) {
+    // Not on Android: each line would rebuild the notification (see the top of this file)
+    if (IS_ANDROID) return;
     currentLyric = text || '';
     const track = MPPlayer.getCurrentTrack();
     if (track) updateMetadata(track);

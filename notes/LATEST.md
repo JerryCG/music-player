@@ -9,7 +9,7 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 ## Start here (next session)
 
 1. Read `AGENTS.md`, then this file. `git status` and `git log --oneline -5` should match the snapshot below.
-2. Ask the owner how Android background playback has been since **v176** (silent bridge, open item 1). If anything still stops or stutters, ask them to open `https://jerrycg.github.io/music-player/?log` in Chrome, tap **Copy** and paste it.
+2. Ask the owner whether **v181** plays for over an hour with the screen locked (open item 1). Long logs cannot be pasted through WeChat / QQ: read `?log` over USB instead, or ask for the last lines.
 3. Then carry on with whatever the owner asks; usually song adds (checklist in `AGENTS.md`).
 
 ## Snapshot
@@ -18,18 +18,23 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
 | Catalog | 889 entries, ids 1–890, gap at 676. Last id **890** (神のまにまに / ワンダーランズ×ショウタイム). Next **891** |
-| Service worker | `mp-shell-v180` (next bump v181) |
+| Service worker | `mp-shell-v181` (next bump v182) |
 | Lyrics | `_report.json`: total 881, ok 829, miss 52. `lyrics-map.js`: 837 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
 | Last song work | 2026-12-24: 神のまにまに (890) |
 
 ## Open items (most important first)
 
-1. **Android PWA background playback — waiting for the owner's phone test of v176.**
-   - History: v173 visualizer moved to `captureStream` (owner: fine) → v174 gentler stall recovery, whole next track prefetched into memory, idle UI while hidden → v175 accept pauses from outside the page instead of fighting them (that loop caused stutter and a flashing lock-screen card), plus the `?log` playback log → v176 an Android-only silent looping WAV "bridge" from 2 s before a song ends until 1 s after the next one plays.
-   - Cause behind v176 (read in Chromium source): Chrome hides its media notification 500 ms after the last player stops and drops its foreground service; Android 15+ then refuses audio focus to a background app, so Chrome paused the next song after about a second. Files: `MediaSessionHelper.java` (`HIDE_NOTIFICATION_DELAY_MILLIS`), `MediaNotificationController.java` (`shouldBeForeground`), `AudioFocusDelegate.java`, `media_session_impl.cc`.
-   - If problems remain, the next thing to try is dropping the lyric line from the lock-screen card's album field: every lyric change makes Chrome rebuild the whole notification.
-2. **Known limitation, no fix from the page:** after a pause, the lock-screen play button can be refused (Chrome leaves the foreground as soon as media pauses and asks Android for focus before the page sees the tap). Resuming inside the app always works. The owner has been told.
+1. **Android PWA stops after ~43 minutes — cause found, v181 waiting for the owner's phone test.**
+   - Phone: OPPO, ColorOS 17.0 (Android 17), Chrome 159. Stops on 2026-12-24 at 21:45:05 (43.0 min of playing) and between 17:46:41 and 17:51 (39–44 min).
+   - Proof, read over USB with `adb logcat -b events`: `am_kill: [0,23575,com.android.chrome,200,stop com.android.chrome due to too many art pendingintentrecord,310276]`. On the phone itself, `chrome://histograms/Stability.Android.SystemExitReason.Browser2` showed 8 ("other kill by system"). Android 17's memory limiter is disabled on this phone.
+   - Mechanism (Chromium 159 source): `MediaSessionHelper.mediaSessionPositionChanged` → `showNotification` → `MediaNotificationController.createPendingIntent` with `FLAG_CANCEL_CURRENT`, one new PendingIntent per button for every update. The page sent about 2,800–3,000 updates in those 43 minutes (one position per second, one per lyric line).
+   - v181: metadata, position and playback state go out only when they change (about 4 updates per song change in headless Chrome, 54 → 8 in a 44 s test with two changes); no lyric line on Android. The owner never saw that line anyway: ColorOS does not show the album field.
+   - Test: reopen the app, play with the screen locked for over an hour. If it still stops, read the reason again within a few minutes (`adb shell "logcat -b events -d | grep am_kill | grep com.android.chrome"`); `dumpsys activity exit-info com.android.chrome` keeps only 16 entries and closing tabs flushes it.
+   - Earlier history: v173 visualizer moved to `captureStream` → v174 gentler stall recovery, next track prefetched into memory → v175 accept outside pauses, `?log` → v176 silent bridge between songs (Chrome drops its foreground service when no player is left).
+2. **Network-drop fix — built and under review, not in the repo.** Reproduced in desktop Chrome with Android's page freezing switched on: if the network fails at a song change while hidden, the player skips through songs, then Chrome freezes the page about 90 s after the last sound and it stays silent. (The phone's log shows the same 90 s freeze after a pause.) Planned: retry the same song with growing delays, a very quiet (not silent) bridge while hidden, prefetch back-off, download timeouts, a sturdier log with a "last alive" record.
+   - Correction to older notes: lock-screen and headset PLAY reach the page's handler first; Chrome asks Android for audio focus after the page's `play()`. On this phone Chrome may restart its foreground service from the background (`SYSTEM_ALLOW_LISTED`), so 完全允许后台行为 works.
+   - Owner's wish: lyrics visible on the lock screen, if it causes no other problem. Any line sent through Media Session costs a notification rebuild, see item 1.
 3. **`scripts/download_lyrics.py` bugs (fix offered, owner has not decided):**
    - `clean_title` cuts the title at 电影 / OST / 主题曲 / 片头曲 / 片尾曲 / 插曲 / 推广曲 / 电视剧 / 网剧 / 原声 anywhere, even inside the real title (给电影人的情书 → 给, so every source missed). Proposed fix: strip those words only inside brackets or after a dash.
    - NetEase search (`/api/search/get/web`) fails with `'str' object has no attribute 'get'`; `/api/cloudsearch/pc` works (used by `scripts/tools/lyric_candidates.py`).
@@ -43,6 +48,7 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 
 ## Closed / decided
 
+- **Earbud double-tap played next on both sides:** the earbuds' own setting (seven `nexttrack`, no `previoustrack` in the log). The owner changed it on 2026-12-24.
 - **Lock-screen card corner icon** is Chrome's and hard-coded by Chrome. Owner: "leave it this way." Do not pursue a native wrapper. (Also in Claude's project memory.)
 - **Python:** 3.12 (installed by uv from old docs) removed on 2026-11-25; docs say `--python 3.14`.
 - **Housekeeping 2026-12-24:** old lyrics batch log → `archive/lyrics-batch-2026-08/`; Android APK → `archive/android-wrap/`; session notes now live in `notes/`; version-matching tools saved in `scripts/tools/`.
@@ -63,4 +69,4 @@ Last updated: 2026-12-24 (end of the session that started 2026-11-25; memo: [`se
 
 - Fix the two `download_lyrics.py` bugs and add optional duration matching (mp3 length vs candidate length).
 - Split the Pages workflow into build and deploy jobs.
-- Drop the lock-screen lyric line if background playback still misbehaves on Android.
+- "Previous" based on play history: in Random mode, previous on the first shuffle slot jumps to an unheard song.
