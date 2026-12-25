@@ -15,6 +15,18 @@ Files removed in the cleanup commit so the repo root stays focused on the curren
 | `plan.txt` | Old session notes |
 | `static-vs-dynamic.png` | Unreferenced diagram |
 
+## `lyrics-batch-2026-08/`
+
+| Path | Notes |
+|------|--------|
+| `download_lyrics.log` | Console log (UTF-16) of the first full lyrics batch run, 2026-08-03, 849 tracks. Moved from `scripts/` on 2026-12-24; the script does not write it. |
+
+## `android-wrap/`
+
+| Path | Notes |
+|------|--------|
+| `果子狸のMusic Player.apk` | Old Android wrapper of the site (about 23 MB). Not how the app ships: the owner installs the PWA from the live site. Moved from the repo root on 2026-12-24. Everything in the repo, `archive/` included, is still uploaded by the Pages workflow. |
+
 ## `legacy-catalog/`
 
 Full pre-migration data files from git `01ce83a` (original page structure):

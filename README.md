@@ -4,7 +4,7 @@ Personal music collection player for [JerryCG](https://github.com/JerryCG). Audi
 
 **Live site:** https://jerrycg.github.io/music-player/
 
-**Agent / takeover notes:** [`AGENTS.md`](AGENTS.md) — architecture, add-track checklist, lyrics, SW cache, current catalog id. Read that before changing the app.
+**Agent / takeover notes:** [`AGENTS.md`](AGENTS.md) — architecture, add-track checklist, lyrics, SW cache, current catalog id. Read that before changing the app. Current status, open items and session handoffs: [`notes/LATEST.md`](notes/LATEST.md).
 
 ## Features
 
@@ -75,10 +75,16 @@ js/
   audio-enhance.js         # visualizer
   theme.js
   utils.js
+  playback-log.js          # on-device playback log (open the site with ?log)
 manifest.webmanifest
+icons/                     # manifest icons (any + maskable, 192/512)
 sw.js                      # app-shell cache only
 logo-web.png
 logo-web-removebg.png
+lyrics/                    # one .lrc per track + _report.json / _misses.txt
+scripts/                   # lyrics download / map build / shift (stdlib Python)
+  tools/                   # version matching: candidates with durations, offset check
+notes/                     # LATEST.md (current status) + sessions/ (one memo per session)
 archive/                   # historical files only (not loaded by the site)
 ```
 

@@ -2,6 +2,8 @@
 
 Read this before changing the app. Prefer live git/repo state over any chat memory if they disagree.
 
+**Next:** read [`notes/LATEST.md`](notes/LATEST.md) — current status, open items, decisions and the handoff from the last session. Session memos live in `notes/sessions/`.
+
 Personal static GitHub Pages PWA for [JerryCG](https://github.com/JerryCG). **Push to `main` is the live site.** Audio files live in a separate repo.
 
 | | |
@@ -21,7 +23,7 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Change 和田薫 半妖 犬夜叉 genre to Epic.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Add session handoff notes and lyric version-matching tools; archive old files.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **889** (南男北女 / 朴基英). Next new track = **890**.
 - **Track count:** 888 entries. IDs 1–889 with a **gap at id 676** (never reuse 676).
 - **SW cache:** `mp-shell-v179` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
@@ -163,6 +165,15 @@ Sources in order: **NetEase → QQ → Kugou → LRCLIB**. Player reads the **em
 
 `lyrics/README.md` has extra command examples. Kugou can return a **wrong** instrumental (`June` / arkady sevidov). If `[ar:]` / `[ti:]` are not this song, replace with a placeholder.
 
+**Picking the right version** (owner says “find the most suitable lyrics”, or names a live / OST / specific-length version):
+
+1. Get the mp3 length (`uv run --no-project --python 3.14 --with mutagen python -c "import mutagen,sys;print(mutagen.File(sys.argv[1]).info.length)" file.mp3`).
+2. `uv run --python 3.14 python -X utf8 scripts/tools/lyric_candidates.py search "<title> <artist>"` lists NetEase / QQ / Kugou / LRCLIB versions with durations. Prefer the official sheet of the version whose length matches. Many LRCLIB entries copy another version's timing.
+3. `... lyric_candidates.py fetch qq:<songid> --out <scratch dir>`, copy to `lyrics/<mp3-basename>.lrc` (CRLF in the working tree like the others), then check timing against the audio: `uv run --no-project --python 3.14 --with numpy --with soundfile python -X utf8 scripts/tools/lrc_offset.py <mp3-basename>`. Shift with `shift_lrc.py --delta <offset>` when it is beyond ±0.1 s.
+4. Log the item in `_report.json` by hand (`"source": "qq"`, meta says it was picked by hand and any shift).
+
+Known script gaps (open, see `notes/LATEST.md`): `download_lyrics.py`'s `clean_title` cuts a title at 电影 / OST / 主题曲 / 片尾曲 / 推广曲 / 插曲 / 原声 even inside the real title (给电影人的情书 → 给), and its NetEase search (`/api/search/get/web`) fails, so QQ usually supplies lyrics.
+
 ---
 
 ## Do / don’t
@@ -175,15 +186,18 @@ Sources in order: **NetEase → QQ → Kugou → LRCLIB**. Player reads the **em
 - **Do not** cache MP3s in the service worker.
 - **Do not** add a bundler, framework, or backend.
 - **Do not** reuse id **676**.
-- `果子狸のMusic Player.apk` in the repo root is a leftover Android wrap — not how the live app ships.
+- `archive/android-wrap/果子狸のMusic Player.apk` is a leftover Android wrap — not how the live app ships.
 
 ---
 
 ## Open items
 
+Full list with history and decisions: [`notes/LATEST.md`](notes/LATEST.md). Short form:
+
 1. **Android background playback / media card** — v173 moved the visualizer off the audio path (`captureStream`), fixed manifest icon sizes, and stopped lyric-line updates restarting artwork conversion. Owner retested v173: fine. v174 then fixed background glitches: stall recovery no longer seeks healthy playback, next track prefetched into memory, lyrics/UI do no DOM or layout work while hidden (lock-screen lyric still updates). The small app badge on Android's media card is Chrome's (Chrome posts the notification); the page controls only artwork, title, artist and album. Owner then saw the lock-screen card appearing and disappearing with stutter: `player.js` was calling `play()` again after *any* pause, fighting Android's audio-focus pauses in a loop. v175 accepts outside pauses and adds the `?log` playback log. Owner then saw the next song play ~1 s and stop, and the lock-screen play button sometimes failing. Cause (Chromium source): Chrome hides its media notification 500 ms after the last player stops and drops its foreground service; Android 15+ refuses audio focus to an app that is neither on screen nor running a foreground service, so Chrome pauses the next song. Chrome also leaves foreground as soon as media is paused, so the lock-screen play button can be refused after a pause; the page cannot change that (Chrome requests focus before the page sees the action). v176 adds the silent bridge for song changes. If problems remain, ask the owner to open `?log`, tap Copy and paste it.
 2. Optional: Lady Marmalade English lines in 饿狼传说 gap ~02:54–03:21.
-3. README track count and archive “IDs 1–849” are stale; **this file** is the live checklist.
+3. `download_lyrics.py` title-cleaner and NetEase-search bugs (above). The owner has not decided on a fix.
+4. Pages deploy can fail with “No artifacts named github-pages” (actions/deploy-pages #458); re-running the run fixes it.
 
 ---
 
