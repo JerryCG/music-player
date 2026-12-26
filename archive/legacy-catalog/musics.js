@@ -6145,6 +6145,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/haiyang_alin.mp3?raw=true",
             name:"海洋",
             artist:"A-lin 黄丽玲"
+        },
+        {
+            id:893,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/ruhe_tia.mp3?raw=true",
+            name:"如河 (RIVER FLOW)",
+            artist:"袁娅维"
         }
     ]
 }

@@ -892,7 +892,8 @@ function getMusics() {
     {id:889,name:"南男北女（《不朽的名曲2》Live）",artist:"朴基英",genre:"Korean Pop",file:"nannanbeinv_piaojiying.mp3"},
     {id:890,name:"神のまにまに (神的随波逐流) (feat. 天馬司&鳳えむ&草薙寧々&神代類&初音ミク)",artist:"ワンダーランズ×ショウタイム",genre:"Japanese Pop",file:"shendesuibozhuliu_qunxing.mp3"},
     {id:891,name:"后来的我们",artist:"五月天",genre:"Chinese Pop",file:"houlaidewomen_wuyuetian.mp3"},
-    {id:892,name:"海洋",artist:"A-lin 黄丽玲",genre:"Chinese Pop",file:"haiyang_alin.mp3"}
+    {id:892,name:"海洋",artist:"A-lin 黄丽玲",genre:"Chinese Pop",file:"haiyang_alin.mp3"},
+    {id:893,name:"如河 (RIVER FLOW)",artist:"袁娅维",genre:"Chinese Pop",file:"ruhe_tia.mp3"}
   ];
 }
 

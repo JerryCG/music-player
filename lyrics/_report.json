@@ -1,13 +1,13 @@
 {
-    "total":  883,
-    "ok":  831,
+    "total":  884,
+    "ok":  832,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  472
+                      "qq":  473
                   },
     "items":  [
                   {
@@ -7899,8 +7899,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:756399350:picked by hand (你, 3:57), timing checked against the mp3"
+                  },
+                  {
+                      "id":  893,
+                      "name":  "如河 (RIVER FLOW)",
+                      "artist":  "袁娅维",
+                      "file":  "ruhe_tia.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:448617344:picked by hand (ALLURE, 3:56), timing checked against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-26T09:23:00"
+    "updated_at":  "2026-12-26T09:29:00"
 }
 
