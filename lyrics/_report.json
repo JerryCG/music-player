@@ -1,13 +1,13 @@
 {
-    "total":  881,
-    "ok":  829,
+    "total":  882,
+    "ok":  830,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  470
+                      "qq":  471
                   },
     "items":  [
                   {
@@ -7881,8 +7881,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:459855184:picked by hand (SEKAI ALBUM vol.2, 4:15), timing checked against the mp3"
+                  },
+                  {
+                      "id":  891,
+                      "name":  "后来的我们",
+                      "artist":  "五月天",
+                      "file":  "houlaidewomen_wuyuetian.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:107709592:picked by hand (自传, 5:46), timing checked against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-24T21:20:00"
+    "updated_at":  "2026-12-26T09:18:00"
 }
 

@@ -6131,6 +6131,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/shendesuibozhuliu_qunxing.mp3?raw=true",
             name:"神のまにまに (神的随波逐流) (feat. 天馬司&鳳えむ&草薙寧々&神代類&初音ミク)",
             artist:"ワンダーランズ×ショウタイム"
+        },
+        {
+            id:891,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/houlaidewomen_wuyuetian.mp3?raw=true",
+            name:"后来的我们",
+            artist:"五月天"
         }
     ]
 }
