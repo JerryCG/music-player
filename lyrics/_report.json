@@ -1,13 +1,13 @@
 {
-    "total":  882,
-    "ok":  830,
+    "total":  883,
+    "ok":  831,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  471
+                      "qq":  472
                   },
     "items":  [
                   {
@@ -7890,8 +7890,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:107709592:picked by hand (自传, 5:46), timing checked against the mp3"
+                  },
+                  {
+                      "id":  892,
+                      "name":  "海洋",
+                      "artist":  "A-lin 黄丽玲",
+                      "file":  "haiyang_alin.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:756399350:picked by hand (你, 3:57), timing checked against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-26T09:18:00"
+    "updated_at":  "2026-12-26T09:23:00"
 }
 

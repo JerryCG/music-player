@@ -23,15 +23,15 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add 五月天 后来的我们 with timed lyrics.* (confirm the hash with `git log --oneline -1`)
-- **Catalog:** last id **891** (后来的我们 / 五月天). Next new track = **892**.
-- **Track count:** 890 entries. IDs 1–891 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v186` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **HEAD:** *Add A-Lin 海洋 with timed lyrics.* (confirm the hash with `git log --oneline -1`)
+- **Catalog:** last id **892** (海洋 / A-lin 黄丽玲). Next new track = **893**.
+- **Track count:** 891 entries. IDs 1–892 with a **gap at id 676** (never reuse 676).
+- **SW cache:** `mp-shell-v187` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
   ```bash
-  uv run --python 3.14 python scripts/download_lyrics.py --ids 892
+  uv run --python 3.14 python scripts/download_lyrics.py --ids 893
   uv run --python 3.14 python scripts/build_lyrics_map.py
   uv run --python 3.14 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
   ```
@@ -98,7 +98,7 @@ Audio URL order (`js/utils.js`): `raw.githubusercontent.com` (path + refs) → j
 
 ## Adding a track
 
-Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit/push until asked.
+Owner typically sends: **title, artist, genre, mp3 filename**. Commit and push right after the song is added and checked (standing permission from the owner, 2026-12-26; song adds only).
 
 1. **CDN check** (do this first):
 
@@ -118,9 +118,9 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Do **not** commit
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v186** → next **v187**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v187** → next **v188**).
 
-6. Commit/push **only when asked**. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
+6. Commit and push, then confirm the live site. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
 ### Genres (use these strings)
 
@@ -186,7 +186,7 @@ Known script gaps (open, see `notes/LATEST.md`): `download_lyrics.py`'s `clean_t
 - Verify CDN HEAD before calling a new track playable.
 - Bump SW whenever `musics.js`, `lyrics-map.js`, or shell assets change.
 - After UI/layout/state changes, verify in the browser if tools exist; otherwise say you could not.
-- **Do not** commit unless asked. **Do not** rewrite `_report.json` with `json.dump`.
+- **Do not** commit unless asked (song adds are pre-approved, see above). **Do not** rewrite `_report.json` with `json.dump`.
 - **Do not** cache MP3s in the service worker.
 - **Do not** add a bundler, framework, or backend.
 - **Do not** reuse id **676**.

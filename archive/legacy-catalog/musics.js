@@ -6138,6 +6138,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/houlaidewomen_wuyuetian.mp3?raw=true",
             name:"后来的我们",
             artist:"五月天"
+        },
+        {
+            id:892,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/haiyang_alin.mp3?raw=true",
+            name:"海洋",
+            artist:"A-lin 黄丽玲"
         }
     ]
 }
