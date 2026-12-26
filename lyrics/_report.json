@@ -1,13 +1,13 @@
 {
-    "total":  884,
-    "ok":  832,
+    "total":  885,
+    "ok":  833,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  473
+                      "qq":  474
                   },
     "items":  [
                   {
@@ -7908,8 +7908,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:448617344:picked by hand (ALLURE, 3:56), timing checked against the mp3"
+                  },
+                  {
+                      "id":  894,
+                      "name":  "问情",
+                      "artist":  "袁娅维",
+                      "file":  "wenqing_tia.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:203349371:picked by hand (single, 4:36), timing checked against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-26T09:29:00"
+    "updated_at":  "2026-12-26T09:36:00"
 }
 
