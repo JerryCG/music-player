@@ -45,6 +45,24 @@
    */
   const RETURN_DELAY_MS = 800;
   const RETURN_LIMIT_MS = 60 * 60 * 1000;
+  /**
+   * Android: Chrome freezes a hidden page about 90 s after its last sound; a play command
+   * from the card, the earphones or another app then waits until the player is opened. While
+   * another app has the sound, a constant signal far below hearing (-66 dBFS; Chrome counts
+   * anything above -72 as sound) keeps the page awake. It asks for no audio focus and sends
+   * nothing to the card. It starts AWAKE_DELAY_MS after the pause, inside the 30 s in which
+   * Chrome still counts the page as playing.
+   */
+  const AWAKE_DELAY_MS = 25000;
+  const AWAKE_LIMIT_MS = 60 * 60 * 1000;
+  const AWAKE_LEVEL = 0.0005;
+  /**
+   * How long Chrome may still resume by itself. Unplugged earphones look like any other
+   * interruption: after them a short sound of another app would start the music aloud on the
+   * phone's speaker, even much later. Later than this only a Play command or opening the
+   * player continues.
+   */
+  const SYSTEM_RESUME_LIMIT_MS = 10 * 60 * 1000;
   /** Which open copy of the player played last: only that one may go on by itself */
   const LAST_COPY_KEY = 'mp-last-copy';
   const COPY_ID = Math.random().toString(36).slice(2);
@@ -57,6 +75,11 @@
   let bridge = null;
   let bridgeMaxTimer = null;
   let bridgeHoldTimer = null;
+  /** @type {AudioContext|null} keeps the hidden page awake (see AWAKE_DELAY_MS) */
+  let awakeCtx = null;
+  let awakeTimer = null;
+  /** pause() came from the page (owner, sleep timer): Chrome must not resume on its own */
+  let stoppedHere = false;
 
   let queue = [];
   let queueIndex = -1;
@@ -235,13 +258,27 @@
     });
     el.addEventListener('play', () => {
       log('play', playbackIntent ? '' : 'resumed-by-system');
+      if (!playbackIntent && !el.paused) {
+        const late = awakeCtx && Date.now() - interruptedAt > SYSTEM_RESUME_LIMIT_MS;
+        if (stoppedHere || late) {
+          log('system-resume-refused', stoppedHere ? 'stopped' : 'late');
+          el.pause();
+          return;
+        }
+      }
       audioUnlocked = true;
-      // This event may arrive after pause() was called: the owner's stop stays a stop
-      if (!el.paused) playbackIntent = true;
+      // This event may arrive when the song is paused again: after the owner's pause(), or as
+      // an old play and pause that Chrome held back while the page was frozen. Then the
+      // owner's stop stays a stop, and an interruption stays one (continueOnReturn).
+      if (!el.paused) {
+        playbackIntent = true;
+        interruptedAt = 0;
+        stoppedHere = false;
+        stopAwake('play');
+        MPUtils.storageSet(LAST_COPY_KEY, COPY_ID);
+      }
       pendingPlayRetry = false;
       advancing = false;
-      interruptedAt = 0;
-      MPUtils.storageSet(LAST_COPY_KEY, COPY_ID);
       clearPlayRetries();
       if (window.MPAudioEnhance) {
         if (MPAudioEnhance.ensureGraph) MPAudioEnhance.ensureGraph();
@@ -280,7 +317,9 @@
       log('pause', playbackIntent ? 'external' : 'user');
       if (playbackIntent) {
         interruptedAt = Date.now();
+        stoppedHere = false;
         interruptedOnScreen = !document.hidden;
+        armAwake();
       }
       playbackIntent = false;
       clearPlayRetries();
@@ -422,6 +461,57 @@
     }, BRIDGE_HOLD_MS);
   }
 
+  /** Hidden and interrupted: keep the page awake, so a play command still reaches it. */
+  function armAwake() {
+    if (awakeCtx) return; // awakeTimer is its time limit now
+    clearTimeout(awakeTimer);
+    if (!interruptedAt || !document.hidden || !/Android/i.test(navigator.userAgent || '')) return;
+    const age = Date.now() - interruptedAt;
+    if (age > AWAKE_LIMIT_MS) return;
+    awakeTimer = setTimeout(startAwake, Math.max(0, AWAKE_DELAY_MS - age));
+  }
+
+  function startAwake() {
+    if (awakeCtx || !interruptedAt || !document.hidden || !audio.paused) return;
+    if (MPUtils.storageGet(LAST_COPY_KEY, COPY_ID) !== COPY_ID) return;
+    try {
+      const ctx = new AudioContext({ latencyHint: 'playback' });
+      const signal = new ConstantSourceNode(ctx, { offset: AWAKE_LEVEL });
+      signal.connect(ctx.destination);
+      signal.start();
+      awakeCtx = ctx;
+      // A new sound output (earphones, a call) can suspend it: start it again
+      let restarts = 0;
+      ctx.onstatechange = function () {
+        if (ctx !== awakeCtx || ctx.state === 'running') return;
+        if (++restarts > 30) {
+          stopAwake('restarts');
+          return;
+        }
+        setTimeout(function () {
+          if (ctx === awakeCtx) ctx.resume().catch(function () {});
+        }, 1000);
+      };
+      log('awake-on');
+      awakeTimer = setTimeout(function () {
+        stopAwake('limit');
+      }, Math.max(0, interruptedAt + AWAKE_LIMIT_MS - Date.now()));
+    } catch (e) {
+      log('awake-failed', (e && e.name) || '');
+    }
+  }
+
+  function stopAwake(reason) {
+    clearTimeout(awakeTimer);
+    if (!awakeCtx) return;
+    const ctx = awakeCtx;
+    awakeCtx = null;
+    log('awake-off', reason);
+    try {
+      ctx.close().catch(function () {});
+    } catch (_) {}
+  }
+
   function keepMediaSessionPlaying() {
     if (window.MPMediaSession && MPMediaSession.updatePlaybackState) {
       try {
@@ -499,12 +589,19 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) onFg();
       continueOnReturn();
+      if (document.hidden) armAwake();
+      else stopAwake('visible');
+    });
+    // Another open copy of the player started: this one need not wait any longer
+    window.addEventListener('storage', function (e) {
+      if (e.key === LAST_COPY_KEY) stopAwake('other-copy');
     });
     window.addEventListener('pageshow', onFg);
     window.addEventListener('focus', onFg);
     // Page Lifecycle API (Chrome)
     document.addEventListener('resume', onFg);
     document.addEventListener('freeze', function () {
+      stopAwake('freeze');
       // Persist intent; play will be retried on resume
       if (playbackIntent) persist();
     });
@@ -1433,6 +1530,8 @@
     pendingPlayRetry = false;
     advancing = false;
     interruptedAt = 0;
+    stoppedHere = true;
+    stopAwake('pause');
     clearPlayRetries();
     stopBridge();
     if (audio) audio.pause();
