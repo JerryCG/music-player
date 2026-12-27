@@ -894,7 +894,8 @@ function getMusics() {
     {id:891,name:"后来的我们",artist:"五月天",genre:"Chinese Pop",file:"houlaidewomen_wuyuetian.mp3"},
     {id:892,name:"海洋",artist:"A-lin 黄丽玲",genre:"Chinese Pop",file:"haiyang_alin.mp3"},
     {id:893,name:"如河 (RIVER FLOW)",artist:"袁娅维",genre:"Chinese Pop",file:"ruhe_tia.mp3"},
-    {id:894,name:"问情",artist:"袁娅维",genre:"Chinese Pop",file:"wenqing_tia.mp3"}
+    {id:894,name:"问情",artist:"袁娅维",genre:"Chinese Pop",file:"wenqing_tia.mp3"},
+    {id:895,name:"Unethical",artist:"Faouzia",genre:"Western Pop",file:"unethical_faouzia.mp3"}
   ];
 }
 

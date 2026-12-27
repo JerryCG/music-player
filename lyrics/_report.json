@@ -1,13 +1,13 @@
 {
-    "total":  885,
-    "ok":  833,
+    "total":  886,
+    "ok":  834,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  474
+                      "qq":  475
                   },
     "items":  [
                   {
@@ -7917,8 +7917,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:203349371:picked by hand (single, 4:36), timing checked against the mp3"
+                  },
+                  {
+                      "id":  895,
+                      "name":  "Unethical",
+                      "artist":  "Faouzia",
+                      "file":  "unethical_faouzia.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:589463619:picked by hand (single, 3:40), four late lines moved to the voice in the mp3: 0:14.77 to 0:14.20, 1:43.17 to 1:42.87, 1:46.08 to 1:45.83, 2:40.68 to 2:39.78"
                   }
               ],
-    "updated_at":  "2026-12-26T09:36:00"
+    "updated_at":  "2026-12-27T09:38:00"
 }
 

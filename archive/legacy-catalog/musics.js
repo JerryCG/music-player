@@ -6159,6 +6159,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/wenqing_tia.mp3?raw=true",
             name:"问情",
             artist:"袁娅维"
+        },
+        {
+            id:895,
+            genre:"Western Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/unethical_faouzia.mp3?raw=true",
+            name:"Unethical",
+            artist:"Faouzia"
         }
     ]
 }
