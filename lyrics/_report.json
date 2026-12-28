@@ -1,13 +1,13 @@
 {
-    "total":  887,
-    "ok":  835,
+    "total":  888,
+    "ok":  836,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  476
+                      "qq":  477
                   },
     "items":  [
                   {
@@ -7935,8 +7935,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:293847939:picked by hand (studio single 2021, 4:03), timing checked against the mp3"
+                  },
+                  {
+                      "id":  897,
+                      "name":  "珠玉",
+                      "artist":  "单依纯",
+                      "file":  "zhuyu_shanyichun.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:578828657:picked by hand (single, 3:22), two late lines moved to the voice in the mp3: 0:08.76 to 0:08.35, 2:58.66 to 2:58.22"
                   }
               ],
-    "updated_at":  "2026-12-27T23:22:00"
+    "updated_at":  "2026-12-27T23:32:00"
 }
 
