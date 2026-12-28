@@ -6166,6 +6166,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/unethical_faouzia.mp3?raw=true",
             name:"Unethical",
             artist:"Faouzia"
+        },
+        {
+            id:896,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/zaiyelitiaowu_shanyichun.mp3?raw=true",
+            name:"在夜里跳舞",
+            artist:"单依纯"
         }
     ]
 }

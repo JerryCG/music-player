@@ -1,13 +1,13 @@
 {
-    "total":  886,
-    "ok":  834,
+    "total":  887,
+    "ok":  835,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  475
+                      "qq":  476
                   },
     "items":  [
                   {
@@ -7926,8 +7926,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:589463619:picked by hand (single, 3:40), four late lines moved to the voice in the mp3: 0:14.77 to 0:14.20, 1:43.17 to 1:42.87, 1:46.08 to 1:45.83, 2:40.68 to 2:39.78"
+                  },
+                  {
+                      "id":  896,
+                      "name":  "在夜里跳舞",
+                      "artist":  "单依纯",
+                      "file":  "zaiyelitiaowu_shanyichun.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:756776614:picked by hand (纯妹妹2.0巡回演唱会LIVE专辑, live, 4:06), timing checked against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-27T09:38:00"
+    "updated_at":  "2026-12-27T23:19:00"
 }
 
