@@ -1,13 +1,13 @@
 {
-    "total":  888,
-    "ok":  836,
+    "total":  889,
+    "ok":  837,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  477
+                      "qq":  478
                   },
     "items":  [
                   {
@@ -7944,8 +7944,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:578828657:picked by hand (single, 3:22), two late lines moved to the voice in the mp3: 0:08.76 to 0:08.35, 2:58.66 to 2:58.22"
+                  },
+                  {
+                      "id":  898,
+                      "name":  "过活",
+                      "artist":  "单依纯",
+                      "file":  "guohuo_shanyichun.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:758066093:picked by hand (album version, 4:55), 19 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-27T23:32:00"
+    "updated_at":  "2026-12-28T17:17:00"
 }
 
