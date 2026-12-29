@@ -901,7 +901,8 @@ function getMusics() {
     {id:898,name:"过活",artist:"单依纯",genre:"Chinese Pop",file:"guohuo_shanyichun.mp3"},
     {id:899,name:"还你茉莉",artist:"单依纯",genre:"Chinese Pop",file:"huannimoli_shanyichun.mp3"},
     {id:900,name:"向日葵朝着夜",artist:"单依纯",genre:"Chinese Pop",file:"xiangrikuichaozheye_shanyichun.mp3"},
-    {id:901,name:"MEMORIA (Fate/Zero ED)",artist:"蓝井艾露",genre:"Japanese Pop",file:"memoria_lanjingailu.mp3"}
+    {id:901,name:"MEMORIA (Fate/Zero ED)",artist:"蓝井艾露",genre:"Japanese Pop",file:"memoria_lanjingailu.mp3"},
+    {id:902,name:"To the Beginning (Fate/Zero OP)",artist:"Kalafina",genre:"Japanese Pop",file:"tothebeginning_kalafina.mp3"}
   ];
 }
 

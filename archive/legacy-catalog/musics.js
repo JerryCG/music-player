@@ -6208,6 +6208,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/memoria_lanjingailu.mp3?raw=true",
             name:"MEMORIA (Fate/Zero ED)",
             artist:"蓝井艾露"
+        },
+        {
+            id:902,
+            genre:"Japanese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/tothebeginning_kalafina.mp3?raw=true",
+            name:"To the Beginning (Fate/Zero OP)",
+            artist:"Kalafina"
         }
     ]
 }

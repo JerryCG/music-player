@@ -1,13 +1,13 @@
 {
-    "total":  892,
-    "ok":  840,
+    "total":  893,
+    "ok":  841,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  481
+                      "qq":  482
                   },
     "items":  [
                   {
@@ -7980,8 +7980,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:1018473:picked by hand (original version, 4:52), 9 lines retimed by hand against the mp3"
+                  },
+                  {
+                      "id":  902,
+                      "name":  "To the Beginning (Fate/Zero OP)",
+                      "artist":  "Kalafina",
+                      "file":  "tothebeginning_kalafina.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:7409962:picked by hand (original version, 4:16), 17 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-28T18:32:00"
+    "updated_at":  "2026-12-28T18:38:00"
 }
 
