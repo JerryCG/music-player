@@ -898,7 +898,8 @@ function getMusics() {
     {id:895,name:"Unethical",artist:"Faouzia",genre:"Western Pop",file:"unethical_faouzia.mp3"},
     {id:896,name:"在夜里跳舞",artist:"单依纯",genre:"Chinese Pop",file:"zaiyelitiaowu_shanyichun.mp3"},
     {id:897,name:"珠玉",artist:"单依纯",genre:"Chinese Pop",file:"zhuyu_shanyichun.mp3"},
-    {id:898,name:"过活",artist:"单依纯",genre:"Chinese Pop",file:"guohuo_shanyichun.mp3"}
+    {id:898,name:"过活",artist:"单依纯",genre:"Chinese Pop",file:"guohuo_shanyichun.mp3"},
+    {id:899,name:"还你茉莉",artist:"单依纯",genre:"Chinese Pop",file:"huannimoli_shanyichun.mp3"}
   ];
 }
 

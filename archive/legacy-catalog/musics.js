@@ -6187,6 +6187,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/guohuo_shanyichun.mp3?raw=true",
             name:"过活",
             artist:"单依纯"
+        },
+        {
+            id:899,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/huannimoli_shanyichun.mp3?raw=true",
+            name:"还你茉莉",
+            artist:"单依纯"
         }
     ]
 }

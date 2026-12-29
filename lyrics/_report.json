@@ -1,13 +1,13 @@
 {
-    "total":  889,
-    "ok":  837,
+    "total":  890,
+    "ok":  838,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  478
+                      "qq":  479
                   },
     "items":  [
                   {
@@ -7953,8 +7953,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:758066093:picked by hand (album version, 4:55), 19 lines retimed by hand against the mp3"
+                  },
+                  {
+                      "id":  899,
+                      "name":  "还你茉莉",
+                      "artist":  "单依纯",
+                      "file":  "huannimoli_shanyichun.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:629445591:picked by hand (studio version, 4:09), 8 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-28T17:17:00"
+    "updated_at":  "2026-12-28T17:51:00"
 }
 
