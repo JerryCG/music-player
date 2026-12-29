@@ -1,13 +1,13 @@
 {
-    "total":  891,
-    "ok":  839,
+    "total":  892,
+    "ok":  840,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  480
+                      "qq":  481
                   },
     "items":  [
                   {
@@ -7971,8 +7971,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:629444508:picked by hand (studio version, 3:18), 10 lines retimed by hand against the mp3"
+                  },
+                  {
+                      "id":  901,
+                      "name":  "MEMORIA (Fate/Zero ED)",
+                      "artist":  "蓝井艾露",
+                      "file":  "memoria_lanjingailu.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:1018473:picked by hand (original version, 4:52), 9 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-28T17:55:00"
+    "updated_at":  "2026-12-28T18:32:00"
 }
 

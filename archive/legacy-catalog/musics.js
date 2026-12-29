@@ -6201,6 +6201,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/xiangrikuichaozheye_shanyichun.mp3?raw=true",
             name:"向日葵朝着夜",
             artist:"单依纯"
+        },
+        {
+            id:901,
+            genre:"Japanese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/memoria_lanjingailu.mp3?raw=true",
+            name:"MEMORIA (Fate/Zero ED)",
+            artist:"蓝井艾露"
         }
     ]
 }

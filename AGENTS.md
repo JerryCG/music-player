@@ -23,15 +23,15 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add 单依纯 向日葵朝着夜 with timed lyrics.* (confirm the hash with `git log --oneline -1`)
-- **Catalog:** last id **900** (向日葵朝着夜 / 单依纯). Next new track = **901**.
-- **Track count:** 899 entries. IDs 1–900 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v196` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **HEAD:** *Add 蓝井艾露 MEMORIA with timed lyrics.* (confirm the hash with `git log --oneline -1`)
+- **Catalog:** last id **901** (MEMORIA (Fate/Zero ED) / 蓝井艾露). Next new track = **902**.
+- **Track count:** 900 entries. IDs 1–901 with a **gap at id 676** (never reuse 676).
+- **SW cache:** `mp-shell-v197` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
   ```bash
-  uv run --python 3.14 python scripts/download_lyrics.py --ids 901
+  uv run --python 3.14 python scripts/download_lyrics.py --ids 902
   uv run --python 3.14 python scripts/build_lyrics_map.py
   uv run --python 3.14 python scripts/shift_lrc.py lyrics/foo.lrc --delta -0.2 --rebuild-map
   ```
@@ -118,7 +118,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Commit and push r
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v196** → next **v197**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v197** → next **v198**).
 
 6. Commit and push, then confirm the live site. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
