@@ -1,13 +1,13 @@
 {
-    "total":  893,
-    "ok":  841,
+    "total":  894,
+    "ok":  842,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  482
+                      "qq":  483
                   },
     "items":  [
                   {
@@ -7989,8 +7989,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:7409962:picked by hand (original version, 4:16), 17 lines retimed by hand against the mp3"
+                  },
+                  {
+                      "id":  903,
+                      "name":  "空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED)",
+                      "artist":  "春奈るな",
+                      "file":  "tiangaoyunkuofengyuruge_lunaharuna.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:233024132:picked by hand (original version, 4:30), 9 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-28T18:38:00"
+    "updated_at":  "2026-12-28T18:44:00"
 }
 
