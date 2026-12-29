@@ -20,11 +20,13 @@
 272	康美心语	HAYA	netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match
 314	仰世而来	群星	removed 2026-12-28: words of another recording
 328	姻缘	李善姬	removed 2026-12-28: words of another recording
+346	Speak Softly Love	Shelly	removed 2026-12-29: words of another recording; title-only file stops the online lookup
 392	你在哪里	Sohyang	netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match
 393	梦	Sohyang	removed 2026-12-28: words of another recording
 394	活着	Sohyang	removed 2026-12-28: words of another recording
 395	姻缘	Sohyang	netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match
 396	Lean On Me	Sohyang	removed 2026-12-28: words of another recording
+398	Never Ending Story	Sohyang	removed 2026-12-29: words of another recording; title-only file stops the online lookup
 413	细雨微风	邓丽君	removed 2026-12-28: words of another recording
 420	就是现在	王力宏	removed 2026-12-28: words of another recording
 439	空	大黒摩季 (おおぐろ まき)	netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match

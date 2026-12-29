@@ -1,11 +1,11 @@
 {
     "total":  895,
-    "ok":  848,
+    "ok":  846,
     "skip_existing":  6,
-    "miss":  47,
+    "miss":  49,
     "by_source":  {
                       "netease":  50,
-                      "lrclib":  10,
+                      "lrclib":  8,
                       "kugou":  232,
                       "qq":  454
                   },
@@ -290,7 +290,7 @@
                       "file":  "icanonlyimagine_sohyang.lrc",
                       "status":  "ok",
                       "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:search:10790472:score=82"
+                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:search:10790472:score=82 | timed against the mp3 2026-12-29"
                   },
                   {
                       "id":  33,
@@ -3093,9 +3093,8 @@
                       "name":  "Speak Softly Love",
                       "artist":  "Shelly",
                       "file":  "speaksoftlylove_shelly.lrc",
-                      "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-match | lrclib:search:36298004:score=75"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-29: words of another recording; title-only file stops the online lookup"
                   },
                   {
                       "id":  347,
@@ -3556,9 +3555,8 @@
                       "name":  "Never Ending Story",
                       "artist":  "Sohyang",
                       "file":  "neverendingstory_sohyang.lrc",
-                      "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:get:15463314:score=116"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-29: words of another recording; title-only file stops the online lookup"
                   },
                   {
                       "id":  399,
@@ -8014,6 +8012,6 @@
                       "meta":  "no lyric file; no match on LRCLIB 2026-12-29"
                   }
               ],
-    "updated_at":  "2026-12-29T15:25:00"
+    "updated_at":  "2026-12-29T16:30:00"
 }
 
