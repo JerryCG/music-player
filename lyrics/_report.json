@@ -1,13 +1,13 @@
 {
-    "total":  890,
-    "ok":  838,
+    "total":  891,
+    "ok":  839,
     "skip_existing":  6,
     "miss":  52,
     "by_source":  {
                       "netease":  53,
                       "lrclib":  27,
                       "kugou":  253,
-                      "qq":  479
+                      "qq":  480
                   },
     "items":  [
                   {
@@ -7962,8 +7962,17 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:629445591:picked by hand (studio version, 4:09), 8 lines retimed by hand against the mp3"
+                  },
+                  {
+                      "id":  900,
+                      "name":  "向日葵朝着夜",
+                      "artist":  "单依纯",
+                      "file":  "xiangrikuichaozheye_shanyichun.lrc",
+                      "status":  "ok",
+                      "source":  "qq",
+                      "meta":  "qq:629444508:picked by hand (studio version, 3:18), 10 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-28T17:51:00"
+    "updated_at":  "2026-12-28T17:55:00"
 }
 

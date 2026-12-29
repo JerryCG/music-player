@@ -6194,6 +6194,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/huannimoli_shanyichun.mp3?raw=true",
             name:"还你茉莉",
             artist:"单依纯"
+        },
+        {
+            id:900,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/xiangrikuichaozheye_shanyichun.mp3?raw=true",
+            name:"向日葵朝着夜",
+            artist:"单依纯"
         }
     ]
 }

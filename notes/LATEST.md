@@ -2,7 +2,7 @@
 
 The single, always-current summary across all sessions. **Overwrite it at the end of every session**; do not add dates or session names to this file's name. Per-session history goes in `notes/sessions/` (one memo per session, never rewritten). The operating manual is [`AGENTS.md`](../AGENTS.md); where the two disagree on a fact, check git and the live site.
 
-Last updated: 2026-12-28 (过活, 还你茉莉 added, v195; player behaviour as in v185). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
+Last updated: 2026-12-28 (过活, 还你茉莉, 向日葵朝着夜 added, v196; player behaviour as in v185). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
 
 ---
 
@@ -17,11 +17,11 @@ Last updated: 2026-12-28 (过活, 还你茉莉 added, v195; player behaviour as 
 | | |
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
-| Catalog | 898 entries, ids 1–899, gap at 676. Last id **899** (还你茉莉 / 单依纯). Next **900** |
-| Service worker | `mp-shell-v195` (next bump v196) |
-| Lyrics | `_report.json`: total 890, ok 838, miss 52. `lyrics-map.js`: 846 tracks |
+| Catalog | 899 entries, ids 1–900, gap at 676. Last id **900** (向日葵朝着夜 / 单依纯). Next **901** |
+| Service worker | `mp-shell-v196` (next bump v197) |
+| Lyrics | `_report.json`: total 891, ok 839, miss 52. `lyrics-map.js`: 847 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
-| Last song work | 2026-12-26: 后来的我们 (891), 海洋 (892), 如河 (RIVER FLOW) (893), 问情 (894); 2026-12-27: Unethical (895), 在夜里跳舞 (896), 珠玉 (897); 2026-12-28: 过活 (898), 还你茉莉 (899) |
+| Last song work | 2026-12-26: 后来的我们 (891), 海洋 (892), 如河 (RIVER FLOW) (893), 问情 (894); 2026-12-27: Unethical (895), 在夜里跳舞 (896), 珠玉 (897); 2026-12-28: 过活 (898), 还你茉莉 (899), 向日葵朝着夜 (900) |
 
 ## Open items (most important first)
 
