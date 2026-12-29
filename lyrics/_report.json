@@ -1,8 +1,8 @@
 {
-    "total":  894,
+    "total":  895,
     "ok":  848,
     "skip_existing":  6,
-    "miss":  46,
+    "miss":  47,
     "by_source":  {
                       "netease":  50,
                       "lrclib":  10,
@@ -8004,8 +8004,16 @@
                       "status":  "ok",
                       "source":  "qq",
                       "meta":  "qq:233024132:picked by hand (original version, 4:30), 9 lines retimed by hand against the mp3"
+                  },
+                  {
+                      "id":  904,
+                      "name":  "主角",
+                      "artist":  "那英",
+                      "file":  "zhujue_naying.lrc",
+                      "status":  "miss",
+                      "meta":  "no lyric file; no match on LRCLIB 2026-12-29"
                   }
               ],
-    "updated_at":  "2026-12-28T21:30:00"
+    "updated_at":  "2026-12-29T15:25:00"
 }
 

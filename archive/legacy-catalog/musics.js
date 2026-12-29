@@ -6222,6 +6222,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/tiangaoyunkuofengyuruge_lunaharuna.mp3?raw=true",
             name:"空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED)",
             artist:"春奈るな"
+        },
+        {
+            id:904,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/zhujue_naying.mp3?raw=true",
+            name:"主角",
+            artist:"那英"
         }
     ]
 }

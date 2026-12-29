@@ -903,7 +903,8 @@ function getMusics() {
     {id:900,name:"向日葵朝着夜",artist:"单依纯",genre:"Chinese Pop",file:"xiangrikuichaozheye_shanyichun.mp3"},
     {id:901,name:"MEMORIA (Fate/Zero ED)",artist:"蓝井艾露",genre:"Japanese Pop",file:"memoria_lanjingailu.mp3"},
     {id:902,name:"To the Beginning (Fate/Zero OP)",artist:"Kalafina",genre:"Japanese Pop",file:"tothebeginning_kalafina.mp3"},
-    {id:903,name:"空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED)",artist:"春奈るな",genre:"Japanese Pop",file:"tiangaoyunkuofengyuruge_lunaharuna.mp3"}
+    {id:903,name:"空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED)",artist:"春奈るな",genre:"Japanese Pop",file:"tiangaoyunkuofengyuruge_lunaharuna.mp3"},
+    {id:904,name:"主角",artist:"那英",genre:"Chinese Pop",file:"zhujue_naying.mp3"}
   ];
 }
 
