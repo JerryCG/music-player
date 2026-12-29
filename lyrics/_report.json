@@ -1,13 +1,13 @@
 {
     "total":  894,
-    "ok":  842,
+    "ok":  848,
     "skip_existing":  6,
-    "miss":  52,
+    "miss":  46,
     "by_source":  {
-                      "netease":  53,
-                      "lrclib":  27,
-                      "kugou":  253,
-                      "qq":  483
+                      "netease":  50,
+                      "lrclib":  10,
+                      "kugou":  232,
+                      "qq":  454
                   },
     "items":  [
                   {
@@ -25,7 +25,7 @@
                       "file":  "fengdejiyi_xiongmuxingli.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:26018418:score=116"
+                      "meta":  "netease:26018418:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  3,
@@ -34,7 +34,7 @@
                       "file":  "qingniao_wanwuguzhang.lrc",
                       "status":  "ok",
                       "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:search:16770865:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:search:16770865:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  4,
@@ -43,7 +43,7 @@
                       "file":  "bridgeovertroubledwater_sohyang.lrc",
                       "status":  "ok",
                       "source":  "manual",
-                      "meta":  "Sohyang Immortal Songs 2 arrangement from Genius/published lyrics; ends with lay me down outro (not studio ease your mind); times adapted, may need shift"
+                      "meta":  "Sohyang Immortal Songs 2 arrangement from Genius/published lyrics; ends with lay me down outro (not studio ease your mind); times adapted, may need shift | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  5,
@@ -77,7 +77,7 @@
                       "file":  "yiyangdeyueguang_dingdanghuangxiaoyun.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:864648715:score=101"
+                      "meta":  "netease:864648715:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  9,
@@ -86,16 +86,15 @@
                       "file":  "chilechuan_tanweiwei.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:1389071330:score=75"
+                      "meta":  "netease:1389071330:score=75 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  10,
                       "name":  "当Fade遇见这些旋律",
                       "artist":  "Nightcore",
                       "file":  "dangfadeyujianzhexiexuanlv_nightcore.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:4eec77c2:score=70"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  11,
@@ -122,7 +121,7 @@
                       "file":  "wodeshijieyizhuiruaihe_chicowithhoneyworks.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:28891491:score=116"
+                      "meta":  "netease:28891491:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  14,
@@ -228,7 +227,7 @@
                       "file":  "luguorenjian_yukewei.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:1888915574:score=116"
+                      "meta":  "netease:1888915574:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  26,
@@ -307,9 +306,8 @@
                       "name":  "Speechless",
                       "artist":  "Ailee",
                       "file":  "speechless_ailee.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:0c820bec:score=52"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  35,
@@ -334,8 +332,8 @@
                       "artist":  "MoreanP",
                       "file":  "jixiayuni_moreanp.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:250678241:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  38,
@@ -362,7 +360,7 @@
                       "file":  "dielianhuadalishuyi_tanweiwei.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:292158530:score=116"
+                      "meta":  "netease:no-match | qq:292158530:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  41,
@@ -371,7 +369,7 @@
                       "file":  "zhilan_rongzuer.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:297298460:score=116"
+                      "meta":  "netease:no-match | qq:297298460:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  42,
@@ -389,7 +387,7 @@
                       "file":  "fenghuanghuakaidelukou_xuruyun.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:337073966:score=116"
+                      "meta":  "netease:no-match | qq:337073966:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  44,
@@ -398,7 +396,7 @@
                       "file":  "sheideyanleizaifei_zhangjie.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:335348473:score=116"
+                      "meta":  "netease:no-match | qq:335348473:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  45,
@@ -416,7 +414,7 @@
                       "file":  "wenjie_xujiaying.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:317256858:score=116"
+                      "meta":  "netease:no-match | qq:317256858:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  47,
@@ -442,7 +440,7 @@
                       "file":  "fanxingzhongdeni_uru.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:212604927:score=116"
+                      "meta":  "netease:no-match | qq:212604927:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  50,
@@ -495,7 +493,7 @@
                       "file":  "iridescent_linkinpark.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:721170:score=116"
+                      "meta":  "netease:no-match | qq:721170:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  56,
@@ -539,8 +537,8 @@
                       "artist":  "Shirfine",
                       "file":  "illusionarydaytime_shirfine.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:search:37342254:score=100"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  61,
@@ -594,7 +592,7 @@
                       "file":  "freesia_uru.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:ab3b705d:score=70"
+                      "meta":  "netease:no-match | qq:no-match | kugou:3fd6af73:score=60 | file moved here from id 121 on 2026-12-28"
                   },
                   {
                       "id":  67,
@@ -666,15 +664,16 @@
                       "file":  "zaihui_lisauru.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:f67e379c:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:f67e379c:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  75,
                       "name":  "Nihilumbra OST Track 3 - Living Forest",
                       "artist":  "unknown",
                       "file":  "nihilumbraosttrack3livingforest.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  76,
@@ -690,9 +689,8 @@
                       "name":  "『あなたがいることで』TBS系 日曜劇場「テセウスの船」主題歌",
                       "artist":  "Uru",
                       "file":  "youni_uru.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:e85518a9:score=62"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  78,
@@ -710,15 +708,16 @@
                       "file":  "courage_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:280799050:score=76"
+                      "meta":  "netease:no-match | qq:280799050:score=76 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  80,
                       "name":  "上弦之三BGM",
                       "artist":  "Unknown",
                       "file":  "shangxianzhisanbgm.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  81,
@@ -727,7 +726,7 @@
                       "file":  "xinjingtingchuiyan_tanjing.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:109835685:score=116"
+                      "meta":  "netease:no-match | qq:109835685:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  82,
@@ -736,7 +735,7 @@
                       "file":  "qiuxirufeng_xujiaying.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:107663961:score=116"
+                      "meta":  "netease:no-match | qq:107663961:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  83,
@@ -753,8 +752,8 @@
                       "artist":  "矶村由纪子",
                       "file":  "fengjuzhudejiedao_jicunyoujizi.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:4958714:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  85,
@@ -772,7 +771,7 @@
                       "file":  "jiuer_tanjing.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:200558015:score=116"
+                      "meta":  "netease:no-match | qq:200558015:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  87,
@@ -798,8 +797,8 @@
                       "artist":  "Clifford White",
                       "file":  "theanswer_cliffordwhite.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:275438614:score=78"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  90,
@@ -835,7 +834,7 @@
                       "file":  "meiliercankudeshijie_riliyangzi.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:0f055355:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:0f055355:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  94,
@@ -887,9 +886,8 @@
                       "name":  "Home",
                       "artist":  "Sohyang",
                       "file":  "home_sohyang.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:06cc0c68:score=74"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  100,
@@ -898,7 +896,7 @@
                       "file":  "yongbaowo_sohyang.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:251380329:score=81"
+                      "meta":  "netease:no-match | qq:251380329:score=81 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  101,
@@ -914,9 +912,8 @@
                       "name":  "깨어나 Starting Now",
                       "artist":  "Ailee",
                       "file":  "startingnow_ailee.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:24a87944:score=54"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  103,
@@ -925,7 +922,7 @@
                       "file":  "symphonia_zhongdaomeijia.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:326997672:score=116"
+                      "meta":  "netease:no-match | qq:326997672:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  104,
@@ -943,7 +940,7 @@
                       "file":  "timeaftertime_cangmumayi.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:119518:score=116"
+                      "meta":  "netease:no-match | qq:119518:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  106,
@@ -952,7 +949,7 @@
                       "file":  "geimingridexinjian_shoudaokui.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105816212:score=116"
+                      "meta":  "netease:no-match | qq:105816212:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  107,
@@ -1032,7 +1029,7 @@
                       "file":  "shattermefeaturinglzzyhale_lindseystirling.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:28852640:score=85"
+                      "meta":  "netease:28852640:score=85 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  116,
@@ -1084,18 +1081,16 @@
                       "name":  "『ファーストラヴ』初恋 映画「ファーストラヴ」主題歌",
                       "artist":  "Uru",
                       "file":  "chulian_uru.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:3fd6af73:score=60"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  122,
                       "name":  "蛍　サザンオールスターズ 萤火虫南方全明星 (永遠の０主題歌)",
                       "artist":  "Uru",
                       "file":  "yinghuochongnanfangquanmingxing_uru.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:e4a8f6ef:score=62"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  123,
@@ -1122,25 +1117,23 @@
                       "file":  "zainideshuangyanyujian_gaorui.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:277949200:score=116"
+                      "meta":  "netease:no-match | qq:277949200:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  126,
                       "name":  "Wherever You Are",
                       "artist":  "Uru",
                       "file":  "whereveryouare_uru.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:785171:score=83"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  127,
                       "name":  "『Love Song』フジテレビ系 木曜劇場「推しの王子様」主題歌",
                       "artist":  "Uru",
                       "file":  "lovesong_uru.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:e85518a9:score=62"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  128,
@@ -1148,8 +1141,8 @@
                       "artist":  "Rags To Rings",
                       "file":  "killertracks_ragstorings.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:search:24608732:score=47"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  129,
@@ -1174,25 +1167,26 @@
                       "name":  "INTRO: Stellar",
                       "artist":  "North Light",
                       "file":  "introstellar_northlight.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  132,
                       "name":  "Vexento",
                       "artist":  "Lovely Dance",
                       "file":  "vexento_lovelydance.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  133,
                       "name":  "PDD洪荒之力",
                       "artist":  "Nightcore",
                       "file":  "pddhonghuangzhili_nightcore.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:0b3a22f5:score=47"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  134,
@@ -1201,7 +1195,7 @@
                       "file":  "akanesasu_aimer.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:3a019542:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:3a019542:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  135,
@@ -1210,7 +1204,7 @@
                       "file":  "xuyuannashideni_dangshanzhenling.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:1454057008:score=85"
+                      "meta":  "netease:1454057008:score=85 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  136,
@@ -1219,7 +1213,7 @@
                       "file":  "thelastrain_uru.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:212604925:score=116"
+                      "meta":  "netease:no-match | qq:212604925:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  137,
@@ -1228,7 +1222,7 @@
                       "file":  "safeandsound_taylorswift.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1213739:score=116"
+                      "meta":  "netease:no-match | qq:1213739:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  138,
@@ -1237,7 +1231,7 @@
                       "file":  "bantu_caijianya.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:1334659053:score=116"
+                      "meta":  "netease:1334659053:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  139,
@@ -1255,7 +1249,7 @@
                       "file":  "yunian_alanhuangxiaoyun.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:302257998:score=101"
+                      "meta":  "netease:no-match | qq:302257998:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  141,
@@ -1264,7 +1258,7 @@
                       "file":  "ringringring_she.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:7117083:score=116"
+                      "meta":  "netease:no-match | qq:7117083:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  142,
@@ -1291,7 +1285,7 @@
                       "file":  "nightglow_caijianya.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:225097579:score=116"
+                      "meta":  "netease:no-match | qq:225097579:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  145,
@@ -1300,7 +1294,7 @@
                       "file":  "lightthatfire_ohthelarceny.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:217711906:score=116"
+                      "meta":  "netease:no-match | qq:217711906:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  146,
@@ -1327,7 +1321,7 @@
                       "file":  "monody_thefatrat.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:109396941:score=116"
+                      "meta":  "netease:no-match | qq:109396941:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  149,
@@ -1336,7 +1330,7 @@
                       "file":  "closetothesun_thefatrat.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:270302222:score=116"
+                      "meta":  "netease:no-match | qq:270302222:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  150,
@@ -1352,9 +1346,8 @@
                       "name":  "Rule The World",
                       "artist":  "The Fat Rat",
                       "file":  "ruletheworld_thefatrat.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:102299255:score=82"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  152,
@@ -1399,7 +1392,7 @@
                       "file":  "roar_katyperry.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:5119742:score=116"
+                      "meta":  "netease:no-match | qq:5119742:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  157,
@@ -1408,7 +1401,7 @@
                       "file":  "chainedtotherhythm_katyperry.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:200666758:score=116"
+                      "meta":  "netease:no-match | qq:200666758:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  158,
@@ -1417,7 +1410,7 @@
                       "file":  "nottheendoftheworld_katyperry.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:275225842:score=116"
+                      "meta":  "netease:no-match | qq:275225842:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  159,
@@ -1462,7 +1455,7 @@
                       "file":  "shouledianshang_asang.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:97885:score=116"
+                      "meta":  "netease:no-match | qq:97885:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  164,
@@ -1480,7 +1473,7 @@
                       "file":  "woliuxiadeyigeshenghuo_xuruyun.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:5220408:score=116"
+                      "meta":  "netease:no-match | qq:5220408:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  166,
@@ -1525,7 +1518,7 @@
                       "file":  "cunbucunzai_tia.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:213389219:score=101"
+                      "meta":  "netease:no-match | qq:213389219:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  171,
@@ -1534,7 +1527,7 @@
                       "file":  "iwillloveagain_larafabian.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:476554:score=116"
+                      "meta":  "netease:no-match | qq:476554:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  172,
@@ -1579,7 +1572,7 @@
                       "file":  "riverdeepmountainhigh_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1683389:score=112"
+                      "meta":  "netease:no-match | qq:1683389:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  177,
@@ -1597,7 +1590,7 @@
                       "file":  "itsallcomingbacktomenow_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1678640:score=112"
+                      "meta":  "netease:no-match | qq:1678640:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  179,
@@ -1714,7 +1707,7 @@
                       "file":  "greatestloveofall_whitneyhouston.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:5084482:score=116"
+                      "meta":  "netease:no-match | qq:5084482:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  192,
@@ -1723,7 +1716,7 @@
                       "file":  "openarms_mariahcarey.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1631230:score=116"
+                      "meta":  "netease:no-match | qq:1631230:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  193,
@@ -1740,8 +1733,8 @@
                       "artist":  "松任谷由实",
                       "file":  "chuntianlaiba_songrenguyoushi.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:7260484:score=99"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  195,
@@ -1777,7 +1770,7 @@
                       "file":  "yourbody_christinaaguilera.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1879119:score=116"
+                      "meta":  "netease:no-match | qq:1879119:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  199,
@@ -1804,7 +1797,7 @@
                       "file":  "yuanwang_uru.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:c597d92a:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:c597d92a:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  202,
@@ -1831,7 +1824,7 @@
                       "file":  "whoyouare_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:268254630:score=116"
+                      "meta":  "netease:no-match | qq:268254630:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  205,
@@ -1840,7 +1833,7 @@
                       "file":  "nobodysperfect_jessiej.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:empty | kugou:2936e38a:score=116"
+                      "meta":  "netease:no-match | qq:empty | kugou:2936e38a:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  206,
@@ -1849,7 +1842,7 @@
                       "file":  "thatsthewayitis_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:315232:score=112"
+                      "meta":  "netease:no-match | qq:315232:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  207,
@@ -1874,9 +1867,8 @@
                       "name":  "云朵",
                       "artist":  "云朵",
                       "file":  "yunduo_yunduo.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:246464108:score=100"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  210,
@@ -1885,7 +1877,7 @@
                       "file":  "madworld_jasminetompson.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:228442741:score=82"
+                      "meta":  "netease:no-match | qq:228442741:score=82 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  211,
@@ -1992,7 +1984,7 @@
                       "file":  "adagio_larafabian.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:221055837:score=116"
+                      "meta":  "netease:no-match | qq:221055837:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  223,
@@ -2019,7 +2011,7 @@
                       "file":  "justonelastdance_sarahconnormarcterenzi.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:21674656:score=101"
+                      "meta":  "netease:21674656:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  226,
@@ -2028,7 +2020,7 @@
                       "file":  "mengtian_qiqinqiyu.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:106695141:score=116"
+                      "meta":  "netease:no-match | qq:106695141:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  227,
@@ -2037,7 +2029,7 @@
                       "file":  "tengchanshu_qiqinqiyu.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:333955857:score=116"
+                      "meta":  "netease:no-match | qq:333955857:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  228,
@@ -2055,7 +2047,7 @@
                       "file":  "aiqinga_sohyang.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:7162229:score=77"
+                      "meta":  "netease:no-match | qq:7162229:score=77 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  230,
@@ -2145,7 +2137,7 @@
                       "file":  "qiuyinong_dimaxi.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:200669708:score=116"
+                      "meta":  "netease:no-match | qq:200669708:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  240,
@@ -2154,7 +2146,7 @@
                       "file":  "lovewarrior_shangwenjie.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:3503279:score=100"
+                      "meta":  "netease:no-match | qq:3503279:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  241,
@@ -2163,7 +2155,7 @@
                       "file":  "manburenshenglu_denglijun.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1040772:score=116"
+                      "meta":  "netease:no-match | qq:1040772:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  242,
@@ -2190,7 +2182,7 @@
                       "file":  "xuezhihua_zhongdaomeijia.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1458838:score=116"
+                      "meta":  "netease:no-match | qq:1458838:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  245,
@@ -2208,7 +2200,7 @@
                       "file":  "dontcryformeargentina_sarahbrightman.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:4838038:score=116"
+                      "meta":  "netease:no-match | qq:4838038:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  247,
@@ -2226,15 +2218,16 @@
                       "file":  "sosdunterrienendetresse_dimash.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:240502400:score=74"
+                      "meta":  "netease:no-match | qq:240502400:score=74 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  249,
                       "name":  "天际",
                       "artist":  "Mickey Huang",
                       "file":  "tianji_mickeyhuang.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  250,
@@ -2279,7 +2272,7 @@
                       "file":  "thereyoullbe_faithhill.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:333049:score=116"
+                      "meta":  "netease:no-match | qq:333049:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  255,
@@ -2306,7 +2299,7 @@
                       "file":  "makingloveoutofnothingatall_linzhixuan.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:4776062:score=116"
+                      "meta":  "netease:no-match | qq:4776062:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  258,
@@ -2322,9 +2315,8 @@
                       "name":  "At Last",
                       "artist":  "Celine Dion",
                       "file":  "atlast_celinedion.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:408539862:score=86"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  260,
@@ -2340,9 +2332,8 @@
                       "name":  "Ave Maria",
                       "artist":  "Celine Dion",
                       "file":  "avemaria_celinedion.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:856322:score=79"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  262,
@@ -2360,7 +2351,7 @@
                       "file":  "fallingintoyou_celinedion.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:2309996:score=112"
+                      "meta":  "netease:2309996:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  264,
@@ -2396,7 +2387,7 @@
                       "file":  "becauseyoulovedme_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1683382:score=112"
+                      "meta":  "netease:no-match | qq:1683382:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  268,
@@ -2414,7 +2405,7 @@
                       "file":  "anewdayhascome_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:315194:score=112"
+                      "meta":  "netease:no-match | qq:315194:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  270,
@@ -2483,8 +2474,9 @@
                       "name":  "The Piano 钢琴",
                       "artist":  "Dancing Line",
                       "file":  "thepiano_dancingline.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  278,
@@ -2617,8 +2609,9 @@
                       "name":  "戈薇和犬夜叉",
                       "artist":  "和田薫 (わだかおる)",
                       "file":  "geweihequanyecha_hetianxun.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  293,
@@ -2663,7 +2656,7 @@
                       "file":  "dakaixinfei_anza.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1876747:score=101"
+                      "meta":  "netease:no-match | qq:1876747:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  298,
@@ -2699,7 +2692,7 @@
                       "file":  "somethingbeneath_douglasholmquist.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:109108431:score=116"
+                      "meta":  "netease:no-match | qq:109108431:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  302,
@@ -2726,7 +2719,7 @@
                       "file":  "ihavenothing_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:212892372:score=116"
+                      "meta":  "netease:no-match | qq:212892372:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  305,
@@ -2735,7 +2728,7 @@
                       "file":  "killingmesoftlywithhissong_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:212970666:score=116"
+                      "meta":  "netease:no-match | qq:212970666:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  306,
@@ -2744,7 +2737,7 @@
                       "file":  "purplerain_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:213143164:score=116"
+                      "meta":  "netease:no-match | qq:213143164:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  307,
@@ -2753,7 +2746,7 @@
                       "file":  "aintnobody_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:213077510:score=116"
+                      "meta":  "netease:no-match | qq:213077510:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  308,
@@ -2780,7 +2773,7 @@
                       "file":  "aintnomountainhighenough_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:213418666:score=116"
+                      "meta":  "netease:no-match | qq:213418666:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  311,
@@ -2807,16 +2800,15 @@
                       "file":  "run_leonalewis.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:454328:score=116"
+                      "meta":  "netease:no-match | qq:454328:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  314,
                       "name":  "仰世而来",
                       "artist":  "群星",
                       "file":  "yangshierlai_qunxing.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:99d791a5:score=53"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  315,
@@ -2843,7 +2835,7 @@
                       "file":  "imalive_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:389938:score=95"
+                      "meta":  "netease:no-match | qq:389938:score=95 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  318,
@@ -2870,7 +2862,7 @@
                       "file":  "hello_adele.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105738437:score=116"
+                      "meta":  "netease:no-match | qq:105738437:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  321,
@@ -2879,7 +2871,7 @@
                       "file":  "amillionvoices_polina.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:228806803:score=101"
+                      "meta":  "netease:no-match | qq:228806803:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  322,
@@ -2897,7 +2889,7 @@
                       "file":  "yupiaoluozaishenbianyaolanqu_polina.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:230797250:score=101"
+                      "meta":  "netease:no-match | qq:230797250:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  324,
@@ -2933,16 +2925,15 @@
                       "file":  "jiaruaiyoutianyi_lijian.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:33248189:score=116"
+                      "meta":  "netease:33248189:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  328,
                       "name":  "姻缘",
                       "artist":  "李善姬",
                       "file":  "yinyuan_lishanji.lrc",
-                      "status":  "ok",
-                      "source":  "netease",
-                      "meta":  "netease:3382852920:score=78"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  329,
@@ -2951,7 +2942,7 @@
                       "file":  "zi_caijianya.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:1408586555:score=85"
+                      "meta":  "netease:1408586555:score=85 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  330,
@@ -3005,7 +2996,7 @@
                       "file":  "mayitbe_enya.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:103062127:score=116"
+                      "meta":  "netease:no-match | qq:103062127:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  336,
@@ -3031,8 +3022,8 @@
                       "artist":  "Secret Garden",
                       "file":  "songsfromasecretgarden_secretgarden.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:empty | kugou:aa75683e:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  339,
@@ -3068,7 +3059,7 @@
                       "file":  "cankudewenrou_pengjiahui.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:4781085:score=116"
+                      "meta":  "netease:no-match | qq:4781085:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  343,
@@ -3095,7 +3086,7 @@
                       "file":  "scarboroughfair_sarahbrightman.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:2244095:score=116"
+                      "meta":  "netease:no-match | qq:2244095:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  346,
@@ -3176,7 +3167,7 @@
                       "file":  "geiwoyigeliyouwangji_alin.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:777554:score=101"
+                      "meta":  "netease:no-match | qq:777554:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  355,
@@ -3194,7 +3185,7 @@
                       "file":  "shijianyoulei_chenyingen.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:203649565:score=116"
+                      "meta":  "netease:no-match | qq:203649565:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  357,
@@ -3257,7 +3248,7 @@
                       "file":  "adagioitalian_larafabian.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:221055837:score=116"
+                      "meta":  "netease:no-match | qq:221055837:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  364,
@@ -3283,8 +3274,8 @@
                       "artist":  "Ennio Morricone",
                       "file":  "theecstasyofgold_enniomorricone.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:search:34226251:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  367,
@@ -3293,7 +3284,7 @@
                       "file":  "dearfriend_yaobeina.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:c5914020:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:c5914020:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  368,
@@ -3302,7 +3293,7 @@
                       "file":  "footprintsinthesand_leonalewis.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:286792197:score=116"
+                      "meta":  "netease:no-match | qq:286792197:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  369,
@@ -3338,7 +3329,7 @@
                       "file":  "againstallodds_westlifemariahcarey.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:3027420:score=116"
+                      "meta":  "netease:3027420:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  373,
@@ -3401,7 +3392,7 @@
                       "file":  "yilei_huachenyu.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105398206:score=116"
+                      "meta":  "netease:no-match | qq:105398206:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  380,
@@ -3410,7 +3401,7 @@
                       "file":  "listen_beyonce.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:200391710:score=80"
+                      "meta":  "netease:no-match | qq:200391710:score=80 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  381,
@@ -3419,7 +3410,7 @@
                       "file":  "die_tanweiwei.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:231593895:score=116"
+                      "meta":  "netease:no-match | qq:231593895:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  382,
@@ -3446,7 +3437,7 @@
                       "file":  "troubleisafriend_lenka.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:232359281:score=116"
+                      "meta":  "netease:no-match | qq:232359281:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  385,
@@ -3455,7 +3446,7 @@
                       "file":  "canglangdadi_haya.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105522004:score=101"
+                      "meta":  "netease:no-match | qq:105522004:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  386,
@@ -3524,18 +3515,16 @@
                       "name":  "梦",
                       "artist":  "Sohyang",
                       "file":  "meng_sohyang.lrc",
-                      "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:17348531:score=78"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  394,
                       "name":  "活着",
                       "artist":  "Sohyang",
                       "file":  "huozhe_sohyang.lrc",
-                      "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:search:14031076:score=84"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  395,
@@ -3550,9 +3539,8 @@
                       "name":  "Lean On Me",
                       "artist":  "Sohyang",
                       "file":  "leanonme_sohyang.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:214040240:score=74"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  397,
@@ -3561,7 +3549,7 @@
                       "file":  "ohholynight_sohyang.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:4742829:score=81"
+                      "meta":  "netease:no-match | qq:4742829:score=81 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  398,
@@ -3678,7 +3666,7 @@
                       "file":  "mingrizange_alan.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:774cc18c:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:774cc18c:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  411,
@@ -3703,9 +3691,8 @@
                       "name":  "细雨微风",
                       "artist":  "邓丽君",
                       "file":  "xiyuweifeng_denglijun.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:71be31f9:score=53"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  414,
@@ -3766,9 +3753,8 @@
                       "name":  "就是现在",
                       "artist":  "王力宏",
                       "file":  "jiushixianzai_wanglihong.lrc",
-                      "status":  "ok",
-                      "source":  "netease",
-                      "meta":  "netease:1899989255:score=53"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  421,
@@ -3795,7 +3781,7 @@
                       "file":  "yizhihenanjing_asang.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:448593:score=116"
+                      "meta":  "netease:no-match | qq:448593:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  424,
@@ -3858,7 +3844,7 @@
                       "file":  "xiangfengyiyangziyou_yudejingzi.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1174174:score=89"
+                      "meta":  "netease:no-match | qq:1174174:score=89 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  431,
@@ -3884,8 +3870,8 @@
                       "artist":  "鞠婧祎",
                       "file":  "yishuangchibang_jujingyi.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:233615802:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  434,
@@ -3912,7 +3898,7 @@
                       "file":  "zhuandongmingyunzhilun_zard.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:125540703:score=101"
+                      "meta":  "netease:no-match | qq:125540703:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  437,
@@ -3930,7 +3916,7 @@
                       "file":  "xiangyuzailantianxia_shiweiyousha.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:245585134:score=101"
+                      "meta":  "netease:no-match | qq:245585134:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  439,
@@ -4172,7 +4158,7 @@
                       "file":  "somethingjustlikethis_coldplay.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:224551480:score=116"
+                      "meta":  "netease:no-match | qq:224551480:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  466,
@@ -4190,7 +4176,7 @@
                       "file":  "colors_nicolasedda.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:7015945:score=116"
+                      "meta":  "netease:no-match | qq:7015945:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  468,
@@ -4225,8 +4211,8 @@
                       "artist":  "ラムジ",
                       "file":  "riverflowsinyou_lirunmin.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:a3711b7e:score=58"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  472,
@@ -4261,8 +4247,8 @@
                       "artist":  "相声瓦舍",
                       "file":  "huanyinbaohe_xiangshengwashe.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:af55ac48:score=53"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  476,
@@ -4305,18 +4291,16 @@
                       "name":  "Ievan Polkka 甩葱歌",
                       "artist":  "初音未来",
                       "file":  "ievanpolkka_chuyinweilai.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:1b171bee:score=69"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  481,
                       "name":  "ピカチュウのうた 皮卡丘之歌",
                       "artist":  "皮卡丘",
                       "file":  "pikaqiuzhige_pikaqiu.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:370e304a:score=53"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  482,
@@ -4377,7 +4361,7 @@
                       "file":  "mengnalisha_sohyang.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:632e6a6a:score=73"
+                      "meta":  "netease:no-match | qq:no-match | kugou:632e6a6a:score=73 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  489,
@@ -4386,7 +4370,7 @@
                       "file":  "withoutyou_mariahcarey.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1637486:score=116"
+                      "meta":  "netease:no-match | qq:1637486:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  490,
@@ -4448,7 +4432,7 @@
                       "file":  "shizi_linyilian.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1906067:score=116"
+                      "meta":  "netease:no-match | qq:1906067:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  497,
@@ -4474,8 +4458,8 @@
                       "artist":  "unknown",
                       "file":  "shimianmaifu.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:4907821:score=98"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  500,
@@ -4484,7 +4468,7 @@
                       "file":  "meili_caofujia.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:703357:score=116"
+                      "meta":  "netease:no-match | qq:703357:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  501,
@@ -4529,7 +4513,7 @@
                       "file":  "woyaowomenzaiyiqi_dengziqi.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:5167490:score=101"
+                      "meta":  "netease:no-match | qq:5167490:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  506,
@@ -4554,8 +4538,9 @@
                       "name":  "めぐる季節 变化的四季",
                       "artist":  "宫崎骏",
                       "file":  "bianhuandesiji_gongqijun.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  509,
@@ -4573,7 +4558,7 @@
                       "file":  "wakawaka_shakila.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:672232:score=102"
+                      "meta":  "netease:no-match | qq:672232:score=102 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  511,
@@ -4582,7 +4567,7 @@
                       "file":  "mulanxing_zhangliangying.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:643382:score=116"
+                      "meta":  "netease:no-match | qq:643382:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  512,
@@ -4627,7 +4612,7 @@
                       "file":  "hello_lionelrichie.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:331647:score=116"
+                      "meta":  "netease:no-match | qq:331647:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  517,
@@ -4663,7 +4648,7 @@
                       "file":  "houniao_shangwenjie.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:744693:score=116"
+                      "meta":  "netease:no-match | qq:744693:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  521,
@@ -4672,7 +4657,7 @@
                       "file":  "bigup_shangwenjie.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:104252610:score=116"
+                      "meta":  "netease:no-match | qq:104252610:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  522,
@@ -4708,7 +4693,7 @@
                       "file":  "xiazhixue_enya.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:19bdb527:score=116"
+                      "meta":  "netease:no-match | qq:no-match | kugou:19bdb527:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  526,
@@ -4726,7 +4711,7 @@
                       "file":  "zuichudemengxiang_fanweiqi.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:99247:score=116"
+                      "meta":  "netease:no-match | qq:99247:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  528,
@@ -4868,8 +4853,9 @@
                       "name":  "月光奏鸣曲",
                       "artist":  "贝多芬",
                       "file":  "yueguangzoumingqu_beiduofen.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  544,
@@ -4905,7 +4891,7 @@
                       "file":  "yezi_suyunying.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:101803167:score=116"
+                      "meta":  "netease:no-match | qq:101803167:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  548,
@@ -4932,7 +4918,7 @@
                       "file":  "sanlimi_tanweiwei.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105280874:score=116"
+                      "meta":  "netease:no-match | qq:105280874:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  551,
@@ -4986,15 +4972,16 @@
                       "file":  "vincent_dulisha.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:200576205:score=116"
+                      "meta":  "netease:no-match | qq:200576205:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  557,
                       "name":  "エマの悲しみ 艾玛的悲伤",
                       "artist":  "小畑貴裕 (おばた たかひろ)",
                       "file":  "aimadebeishang.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  558,
@@ -5003,7 +4990,7 @@
                       "file":  "yebanxiaoyequ_hehenaibaozi.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:c0c7fccc:score=88"
+                      "meta":  "netease:no-match | qq:no-match | kugou:c0c7fccc:score=88 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  559,
@@ -5066,7 +5053,7 @@
                       "file":  "wuwangxinan_zhangjie.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:273032696:score=116"
+                      "meta":  "netease:no-match | qq:273032696:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  566,
@@ -5174,7 +5161,7 @@
                       "file":  "theprayer_celinedionandreabocelli.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:284170629:score=116"
+                      "meta":  "netease:no-match | qq:284170629:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  578,
@@ -5306,18 +5293,16 @@
                       "name":  "定风波",
                       "artist":  "谭晶",
                       "file":  "dingfengbo_tanjing.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:292158533:score=81"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  593,
                       "name":  "欲水",
                       "artist":  "齐豫",
                       "file":  "yushui_qiyu.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:65e2be45:score=53"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  594,
@@ -5326,7 +5311,7 @@
                       "file":  "tianshenji_xila.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:7049403:score=101"
+                      "meta":  "netease:no-match | qq:7049403:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  595,
@@ -5368,7 +5353,7 @@
                       "file":  "dida_kankan.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1113312:score=116"
+                      "meta":  "netease:no-match | qq:1113312:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  600,
@@ -5377,7 +5362,7 @@
                       "file":  "xingxing_tanweiwei.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105577451:score=116"
+                      "meta":  "netease:no-match | qq:105577451:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  601,
@@ -5413,7 +5398,7 @@
                       "file":  "feiniaoyuyu_qiyu.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1125553:score=116"
+                      "meta":  "netease:no-match | qq:1125553:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  605,
@@ -5422,7 +5407,7 @@
                       "file":  "jinshi_qiyu.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:228471068:score=116"
+                      "meta":  "netease:no-match | qq:228471068:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  606,
@@ -5449,7 +5434,7 @@
                       "file":  "iwillalwaysloveyou_whitneyhouston.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:959749:score=116"
+                      "meta":  "netease:no-match | qq:959749:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  609,
@@ -5483,17 +5468,17 @@
                       "name":  "Waves Of Time",
                       "artist":  "unknown",
                       "file":  "wavesoftime.lrc",
-                      "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:662240155:score=98"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  613,
                       "name":  "Cuchulainn",
                       "artist":  "雷恩寇伯",
                       "file":  "cuchulainn_leienkoubo.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  614,
@@ -5546,8 +5531,8 @@
                       "artist":  "unknown",
                       "file":  "orlando.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:216161868:score=98"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  620,
@@ -5600,8 +5585,8 @@
                       "artist":  "The Daydream",
                       "file":  "imissyou_thedaydream.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:220608338:score=78"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  626,
@@ -5627,16 +5612,17 @@
                       "artist":  "Clifford White",
                       "file":  "sanctuary_cliffordwhite.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:269879150:score=80"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  629,
                       "name":  "Reawakening",
                       "artist":  "Clifford White",
                       "file":  "reawakening_cliffordwhite.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  630,
@@ -5653,8 +5639,8 @@
                       "artist":  "Clifford White",
                       "file":  "equatorial_cliffordwhite.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:36758385:score=80"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  632,
@@ -5726,7 +5712,7 @@
                       "file":  "chiling_tanjing.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:297785701:score=116"
+                      "meta":  "netease:no-match | qq:297785701:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  640,
@@ -5744,7 +5730,7 @@
                       "file":  "ruyuan_wangfei.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:326584182:score=116"
+                      "meta":  "netease:no-match | qq:326584182:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  642,
@@ -5798,7 +5784,7 @@
                       "file":  "xinzhisuoxiang_xiongmuxingli.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:591486:score=116"
+                      "meta":  "netease:591486:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  648,
@@ -5816,7 +5802,7 @@
                       "file":  "yurendeguodu_sunyanzi.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:9062036:score=116"
+                      "meta":  "netease:no-match | qq:9062036:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  650,
@@ -5825,7 +5811,7 @@
                       "file":  "weiliao_wuqingfeng.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:228471069:score=116"
+                      "meta":  "netease:no-match | qq:228471069:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  651,
@@ -5851,8 +5837,8 @@
                       "artist":  "dylanf",
                       "file":  "yedegangqinqu_dylanf.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:275338695:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  654,
@@ -5904,8 +5890,9 @@
                       "name":  "歴史を紡ぐ者 (编造历史的人)",
                       "artist":  "mamomo (まももP)",
                       "file":  "bianzaolishideren_mamomo.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  660,
@@ -5922,8 +5909,8 @@
                       "artist":  "Catch丶秋",
                       "file":  "xinghefumeng_catchqiu.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:nolyric | qq:287081860:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  662,
@@ -6030,8 +6017,8 @@
                       "artist":  "Peder B. Helland",
                       "file":  "alongtimeago_pederbhelland.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:empty | kugou:83fd162f:score=116"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  674,
@@ -6119,8 +6106,9 @@
                       "name":  "Simply Be",
                       "artist":  "Myristica",
                       "file":  "simplybe_myristica.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  684,
@@ -6209,16 +6197,17 @@
                       "artist":  "Mayrain",
                       "file":  "doyou_mayrain.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:7311930:score=67"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  694,
                       "name":  "君の筆は世界を奏でる 你用笔演奏这个世界",
                       "artist":  "松本文紀 (まつもと ふみのり)",
                       "file":  "niyongbiyanzouzhegeshijie_songbenwenji.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  695,
@@ -6234,9 +6223,8 @@
                       "name":  "新しい私になって 成为新的自己",
                       "artist":  "熊木杏里",
                       "file":  "chengweixindeziji_xiongmuxingli.lrc",
-                      "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:811eea17:score=59"
+                      "status":  "miss",
+                      "meta":  "removed 2026-12-28: words of another recording"
                   },
                   {
                       "id":  697,
@@ -6245,15 +6233,16 @@
                       "file":  "guangzhiliming_huangxiaoyun.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:337290102:score=93"
+                      "meta":  "netease:no-match | qq:337290102:score=93 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  698,
                       "name":  "騎士王の誇り 骑士王的荣耀",
                       "artist":  "川井宪次 (かわい けんじ)",
                       "file":  "qishiwangderongyao_chuanjingxianci.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  699,
@@ -6270,8 +6259,8 @@
                       "artist":  "Mayrain",
                       "file":  "missyou_mayrain.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:425067628:score=79"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  701,
@@ -6424,7 +6413,7 @@
                       "file":  "endlesswar_withintemptation.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:228442735:score=101"
+                      "meta":  "netease:no-match | qq:228442735:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  718,
@@ -6458,8 +6447,9 @@
                       "name":  "Emotional Cinematic",
                       "artist":  "AShamaluevMusic",
                       "file":  "emotionalcinematic_ashamaluevmusic.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  722,
@@ -6521,8 +6511,8 @@
                       "artist":  "Lindsay Stirling",
                       "file":  "senbonzakura_lindseystirling.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:empty | kugou:9f3a8d71:score=113"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  729,
@@ -6531,7 +6521,7 @@
                       "file":  "sweetdreamsmydear_sohyang.lrc",
                       "status":  "ok",
                       "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:33285860:score=101"
+                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:33285860:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  730,
@@ -6547,8 +6537,9 @@
                       "name":  "Memory of the Flow",
                       "artist":  "致不灭的你OST",
                       "file":  "memoryoftheflow_zhibumiedeniost.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  732,
@@ -6565,7 +6556,7 @@
                       "file":  "trustfall_pink.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:392745228:score=116"
+                      "meta":  "netease:no-match | qq:392745228:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  734,
@@ -6581,8 +6572,9 @@
                       "name":  "Stars at Dawn",
                       "artist":  "致不灭的你OST",
                       "file":  "starsatdawn_zhibumiedeni.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  736,
@@ -6600,7 +6592,7 @@
                       "file":  "sakura_shengwuguzhang.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:1475250:score=97"
+                      "meta":  "netease:no-match | qq:1475250:score=97 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  738,
@@ -6618,7 +6610,7 @@
                       "file":  "farawayfromhome.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:4083399:score=116"
+                      "meta":  "netease:4083399:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  740,
@@ -6627,7 +6619,7 @@
                       "file":  "chunqiudongxia_tanjing.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:338708277:score=116"
+                      "meta":  "netease:no-match | qq:338708277:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  741,
@@ -6636,7 +6628,7 @@
                       "file":  "feifei_chenxiyi.lrc",
                       "status":  "ok",
                       "source":  "netease",
-                      "meta":  "netease:26353080:score=78"
+                      "meta":  "netease:26353080:score=78 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  742,
@@ -6645,7 +6637,7 @@
                       "file":  "jiejie_huangqishan.lrc",
                       "status":  "ok",
                       "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:60ffe616:score=100"
+                      "meta":  "netease:no-match | qq:no-match | kugou:60ffe616:score=100 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  743,
@@ -6680,7 +6672,7 @@
                       "file":  "thehardway_celinedion.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:244874326:score=112"
+                      "meta":  "netease:no-match | qq:244874326:score=112 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  747,
@@ -6707,7 +6699,7 @@
                       "file":  "rangwoliuzainishenbian_eason.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:109121348:score=101"
+                      "meta":  "netease:no-match | qq:109121348:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  750,
@@ -6725,7 +6717,7 @@
                       "file":  "qiannianzhilian_zhima.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:317344007:score=101"
+                      "meta":  "netease:no-match | qq:317344007:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  752,
@@ -6743,7 +6735,7 @@
                       "file":  "whatarewords_chrismedina.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:4995520:score=116"
+                      "meta":  "netease:no-match | qq:4995520:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  754,
@@ -6824,7 +6816,7 @@
                       "file":  "zuihouyiye_jiangyuchen.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:721636:score=116"
+                      "meta":  "netease:no-match | qq:721636:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  763,
@@ -6842,7 +6834,7 @@
                       "file":  "yinggema_haya.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105795664:score=101"
+                      "meta":  "netease:no-match | qq:105795664:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  765,
@@ -6851,7 +6843,7 @@
                       "file":  "alwaysrememberusthisway_ladygaga.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:217874665:score=116"
+                      "meta":  "netease:no-match | qq:217874665:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  766,
@@ -6878,7 +6870,7 @@
                       "file":  "whereisthelove_theblackeyedpeas.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:233631482:score=101"
+                      "meta":  "netease:no-match | qq:233631482:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  769,
@@ -6887,7 +6879,7 @@
                       "file":  "tianruoyouqing_alin.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:109009325:score=116"
+                      "meta":  "netease:no-match | qq:109009325:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  770,
@@ -6904,7 +6896,7 @@
                       "file":  "desertrose_sting.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:4873475:score=116"
+                      "meta":  "netease:no-match | qq:4873475:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  772,
@@ -6966,8 +6958,8 @@
                       "artist":  "The Daydream",
                       "file":  "crystalrainbow_thedaydream.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-match | lrclib:search:12297302:score=52"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  779,
@@ -6975,8 +6967,8 @@
                       "artist":  "The Daydream",
                       "file":  "littlecomfort_thedaydream.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:empty | kugou:aacc05be:score=70"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  780,
@@ -7011,8 +7003,8 @@
                       "artist":  "The Daydream",
                       "file":  "fresh_thedaydream.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:109578198:score=65"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  784,
@@ -7029,8 +7021,8 @@
                       "artist":  "Dave Villano",
                       "file":  "exhortation_davevillanodreammassage.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:30263253:score=83"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  786,
@@ -7038,40 +7030,44 @@
                       "artist":  "Dave Villano",
                       "file":  "exhortation_davevillanorelax.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:30263253:score=83"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  787,
                       "name":  "Oasis (Dream Massage)",
                       "artist":  "Dave Villano",
                       "file":  "oasis_davevillanodreammassage.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  788,
                       "name":  "Oasis (Relax)",
                       "artist":  "Dave Villano",
                       "file":  "oasis_davevillanorelax.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  789,
                       "name":  "Beyond the Mist (Dream Massage)",
                       "artist":  "Dave Villano",
                       "file":  "beyondthemist_davevillanodreammassage.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  790,
                       "name":  "Beyond the Mist (Relax)",
                       "artist":  "Dave Villano",
                       "file":  "beyondthemist_davevillanorelax.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  791,
@@ -7079,8 +7075,8 @@
                       "artist":  "Dave Villano",
                       "file":  "highroad_davevillanodreammassage.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:empty | qq:416897062:score=82"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  792,
@@ -7088,8 +7084,8 @@
                       "artist":  "Dave Villano",
                       "file":  "highroad_davevillanorelax.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:empty | qq:416897062:score=82"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  793,
@@ -7097,8 +7093,8 @@
                       "artist":  "Dave Villano",
                       "file":  "peacefulbells_davevillanodreammassage.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:search:37538055:score=47"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  794,
@@ -7106,8 +7102,8 @@
                       "artist":  "Dave Villano",
                       "file":  "peacefulbells_davevillanorelax.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:search:37538055:score=43"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  795,
@@ -7115,8 +7111,8 @@
                       "artist":  "Dave Villano",
                       "file":  "angels_davevillanodreammassage.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:empty | qq:107585686:score=77"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  796,
@@ -7124,8 +7120,8 @@
                       "artist":  "Dave Villano",
                       "file":  "angels_davevillanorelax.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:empty | qq:107585686:score=77"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  797,
@@ -7133,8 +7129,8 @@
                       "artist":  "Dave Villano",
                       "file":  "abovetheclouds_davevillanodreammassage.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:empty | qq:211978034:score=76"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  798,
@@ -7142,40 +7138,44 @@
                       "artist":  "Dave Villano",
                       "file":  "abovetheclouds_davevillanorelax.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:empty | qq:211978034:score=76"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  799,
                       "name":  "Quiet Guitar (Dream Massage)",
                       "artist":  "Dave Villano",
                       "file":  "quietguitar_davevillanodreammassage.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  800,
                       "name":  "Quiet Guitar (Relax)",
                       "artist":  "Dave Villano",
                       "file":  "quietguitar_davevillanorelax.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  801,
                       "name":  "Majestic Piano (Dream Massage)",
                       "artist":  "Dave Villano",
                       "file":  "majesticpiano_davevillanodreammassage.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  802,
                       "name":  "Majestic Piano (Relax)",
                       "artist":  "Dave Villano",
                       "file":  "majesticpiano_davevillanorelax.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  803,
@@ -7183,8 +7183,8 @@
                       "artist":  "Dave Villano",
                       "file":  "riveroflife_davevillanodreammassage.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:empty | qq:no-match | kugou:no-candidate | lrclib:search:14482574:score=81"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  804,
@@ -7192,8 +7192,8 @@
                       "artist":  "Dave Villano",
                       "file":  "riveroflife_davevillanorelax.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:14482574:score=81"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  805,
@@ -7254,8 +7254,9 @@
                       "name":  "Breathe (Onyria)",
                       "artist":  "Ivan Torrent",
                       "file":  "breathe_ivantorrent.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  812,
@@ -7272,8 +7273,8 @@
                       "artist":  "Ivan Torrent",
                       "file":  "deusexmachina_ivantorrent.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:search:14122110:score=81"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  814,
@@ -7290,8 +7291,8 @@
                       "artist":  "Ivan Torrent",
                       "file":  "lovehurts_ivantorrent.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:search:8890507:score=82"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  816,
@@ -7299,16 +7300,17 @@
                       "artist":  "Ivan Torrent",
                       "file":  "grief_ivantorrent.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:126701493:score=81"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  817,
                       "name":  "In Absentia (Onyria)",
                       "artist":  "Ivan Torrent",
                       "file":  "inabsentia_ivantorrent.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  818,
@@ -7324,8 +7326,9 @@
                       "name":  "The Crimson Flight (Onyria)",
                       "artist":  "Ivan Torrent",
                       "file":  "thecrimsonflight_ivantorrent.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  820,
@@ -7342,8 +7345,8 @@
                       "artist":  "Ivan Torrent",
                       "file":  "bloodbonds_ivantorrent.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:search:21896955:score=75"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  822,
@@ -7369,8 +7372,8 @@
                       "artist":  "Ivan Torrent",
                       "file":  "intoeternity_ivantorrent.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:search:12112324:score=90"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  825,
@@ -7395,24 +7398,27 @@
                       "name":  "Melantropie (Onyria)",
                       "artist":  "Ivan Torrent",
                       "file":  "melantropie_ivantorrent.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  828,
                       "name":  "Hypervellion (Onyria)",
                       "artist":  "Ivan Torrent",
                       "file":  "hypervellion_ivantorrent.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  829,
                       "name":  "Plenilune (Onyria)",
                       "artist":  "Ivan Torrent",
                       "file":  "plenilune_ivantorrent.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  830,
@@ -7438,8 +7444,8 @@
                       "artist":  "Ivan Torrent",
                       "file":  "resilience_ivantorrent.lrc",
                       "status":  "ok",
-                      "source":  "lrclib",
-                      "meta":  "netease:no-match | qq:empty | kugou:no-candidate | lrclib:search:9305726:score=80"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  833,
@@ -7492,8 +7498,8 @@
                       "artist":  "Frederik Wiedmann \u0026 Sasha Sibley",
                       "file":  "thecurse_fw.lrc",
                       "status":  "ok",
-                      "source":  "qq",
-                      "meta":  "netease:no-match | qq:214790242:score=76"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  839,
@@ -7502,7 +7508,7 @@
                       "file":  "buyaorenshu_zard.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:245586614:score=101"
+                      "meta":  "netease:no-match | qq:245586614:score=101 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  840,
@@ -7511,7 +7517,7 @@
                       "file":  "conglinfaze_tanweiweibaixiaobai.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:637768247:score=116"
+                      "meta":  "netease:no-match | qq:637768247:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  841,
@@ -7574,7 +7580,7 @@
                       "file":  "lang_weilian.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:5211947:score=116"
+                      "meta":  "netease:no-match | qq:5211947:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  848,
@@ -7592,7 +7598,7 @@
                       "file":  "theawardgoesto_jessiej.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:693206296:score=116"
+                      "meta":  "netease:no-match | qq:693206296:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  850,
@@ -7763,7 +7769,7 @@
                       "file":  "xiaoyu_zhangzhenyue.lrc",
                       "status":  "ok",
                       "source":  "lrclib",
-                      "meta":  "lrclib:17221"
+                      "meta":  "lrclib:17221 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  878,
@@ -7772,7 +7778,7 @@
                       "file":  "aishangzhangwuji_maoamin.lrc",
                       "status":  "ok",
                       "source":  "manual",
-                      "meta":  "yymp3-timed"
+                      "meta":  "yymp3-timed | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  879,
@@ -7790,7 +7796,7 @@
                       "file":  "duju_zhuiminglinqin.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:194397:score=116"
+                      "meta":  "netease:no-match | qq:194397:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  881,
@@ -7799,7 +7805,7 @@
                       "file":  "hongshanguo_anyuqibing.lrc",
                       "status":  "ok",
                       "source":  "qq",
-                      "meta":  "netease:no-match | qq:105588269:score=116"
+                      "meta":  "netease:no-match | qq:105588269:score=116 | retimed against the mp3 2026-12-28"
                   },
                   {
                       "id":  882,
@@ -8000,6 +8006,6 @@
                       "meta":  "qq:233024132:picked by hand (original version, 4:30), 9 lines retimed by hand against the mp3"
                   }
               ],
-    "updated_at":  "2026-12-28T18:44:00"
+    "updated_at":  "2026-12-28T21:30:00"
 }
 
