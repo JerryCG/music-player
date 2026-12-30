@@ -67,13 +67,19 @@
    * Soft stop and start. A pause fades out first and then really pauses; going on rises
    * again. When another app takes the sound, Chrome has stopped the song before the page
    * hears of it, so there only the return can be soft, and it takes longer.
-   * The element's volume is the owner's volume times `gain`. The lowest gain is not 0:
+   * The element's volume is the owner's volume times `gain` times `level` (even loudness).
+   * The lowest gain is not 0:
    * Chrome gives a song that has never been audible no media session.
    */
   const FADE_OUT_MS = 800;
   const FADE_IN_MS = 1400;
   const FADE_RETURN_MS = 2800;
   const FADE_LOW = 0.02;
+  /**
+   * Even loudness: songs louder than this are turned down to it, quieter ones stay as they
+   * are. Each song's own loudness is `lufs` in musics.js (scripts/tools/loudness.py).
+   */
+  const TARGET_LUFS = -14;
   /** While a song plays, its place is saved this often (opening the player again goes on there) */
   const SAVE_PLACE_MS = 10000;
   /**
@@ -188,6 +194,8 @@
   /** Volume chosen by the owner (or the sleep timer), without the soft stop and start */
   let userVolume = 0.9;
   let gain = 1;
+  /** The current song is turned down by this, so that all songs sound equally loud */
+  let level = 1;
   /** @type {{from: number, to: number, start: number, ms: number, done: Function|null}|null} */
   let ramp = null;
   let rampTimer = null;
@@ -715,7 +723,12 @@
 
   function setGain(g) {
     gain = g;
-    if (audio) audio.volume = Math.max(0, Math.min(1, userVolume * gain));
+    if (audio) audio.volume = Math.max(0, Math.min(1, userVolume * gain * level));
+  }
+
+  /** A song that has not been measured plays as it is */
+  function levelOf(track) {
+    return track.lufs > TARGET_LUFS ? Math.pow(10, (TARGET_LUFS - track.lufs) / 20) : 1;
   }
 
   function endRamp() {
@@ -1379,6 +1392,7 @@
     revokeObjectUrl();
     suppressEnded = true;
     dropStop();
+    level = levelOf(track);
     setGain(1); // a song starts at its full volume
     clearLoadTimer();
     clearStallTimer();
@@ -2024,7 +2038,10 @@
     audio.muted = false;
     if (!passing) MPUtils.storageSet('mp-volume', userVolume);
     const slider = document.getElementById('volume-slider');
-    if (slider && Number(slider.value) !== userVolume) slider.value = userVolume;
+    if (slider) {
+      if (Number(slider.value) !== userVolume) slider.value = userVolume;
+      MPUtils.paintSlider(slider);
+    }
   }
 
   function getVolume() {

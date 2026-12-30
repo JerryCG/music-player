@@ -61,6 +61,11 @@ function debounce(fn, wait = 150) {
   };
 }
 
+/** The gold part of a slider ends at its handle (css: --fill) */
+function paintSlider(el) {
+  el.style.setProperty('--fill', el.value);
+}
+
 function normalizeText(s) {
   return String(s || '')
     .toLowerCase()
@@ -109,24 +114,6 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function highlightMatch(text, query) {
-  const raw = String(text);
-  const q = String(query || '').trim();
-  if (!q) return escapeHtml(raw);
-  const tokens = q.split(/\s+/).filter(Boolean);
-  if (!tokens.length) return escapeHtml(raw);
-
-  // Build case-insensitive regex of tokens (longest first)
-  const sorted = tokens.slice().sort((a, b) => b.length - a.length);
-  const pattern = sorted.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  try {
-    const re = new RegExp('(' + pattern + ')', 'ig');
-    return escapeHtml(raw).replace(re, '<mark>$1</mark>');
-  } catch {
-    return escapeHtml(raw);
-  }
 }
 
 function groupBy(items, key) {
@@ -193,12 +180,12 @@ window.MPUtils = {
   extractFileFromLegacySrc,
   debounce,
   normalizeText,
+  paintSlider,
   matchesQuery,
   findExactTrackLabel,
   formatTime,
   canvasToBlobUrl,
   escapeHtml,
-  highlightMatch,
   groupBy,
   $,
   toast,

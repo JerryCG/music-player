@@ -43,6 +43,7 @@
         MPLibrary.setFilters('All', 'All');
         MPPlayer.setMode('Random');
         MPPlayer.setQueue(musics.slice(), id, 'Random');
+        MPLibrary.showPlayingRow();
       },
     });
 
@@ -88,6 +89,7 @@
       const mode = MPLibrary.getModePreference();
       MPPlayer.setQueue(startList, null, mode);
     }
+    MPLibrary.showPlayingRow();
 
     if (sessionStorage.getItem(STAY_PAUSED)) {
       // Reloaded for a new version while the song was paused: it stays paused
@@ -287,6 +289,7 @@
         var p = MPPlayer.getProgress();
         if (p.duration > 0) {
           progress.value = String(p.current / p.duration);
+          MPUtils.paintSlider(progress);
         }
       };
 
@@ -296,6 +299,7 @@
 
       progress.addEventListener('input', function () {
         userSeekingProgress = true;
+        MPUtils.paintSlider(progress);
         MPPlayer.seek(Number(progress.value), true);
         var cur = document.getElementById('time-current');
         var p = MPPlayer.getProgress();
@@ -375,6 +379,7 @@
         // Only freeze the thumb while actively dragging — not merely because it has focus
         if (bar && p.duration && !userSeekingProgress) {
           bar.value = String(p.current / p.duration);
+          MPUtils.paintSlider(bar);
         }
       }
       MPLyrics.sync(p.current);

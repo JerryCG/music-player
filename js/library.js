@@ -153,6 +153,17 @@
     listOpen = !!open;
     writeListOpenPref(listOpen);
     applyListOpenUI();
+    showPlayingRow();
+  }
+
+  /** Puts the playing song in the middle of the list. Moves only the list, never the page */
+  function showPlayingRow() {
+    var row = listOpen && document.querySelector('.track-table tr.playing');
+    var box = row && row.closest('.track-table-wrap');
+    if (!box) return;
+    var r = row.getBoundingClientRect();
+    var b = box.getBoundingClientRect();
+    box.scrollTop += r.top + r.height / 2 - (b.top + box.clientHeight / 2);
   }
 
   function init(musics, handlers) {
@@ -1529,6 +1540,7 @@
       '<tr><th scope="col" class="col-name">Music Name</th><th scope="col" class="col-artist">Artist</th></tr>';
     table.appendChild(thead);
 
+    var current = MPPlayer.getCurrentTrack();
     var tbody = document.createElement('tbody');
     var frag = document.createDocumentFragment();
     for (var i = 0; i < list.length; i++) {
@@ -1536,6 +1548,7 @@
         var tr = document.createElement('tr');
         tr.tabIndex = 0;
         tr.dataset.id = String(m.id);
+        if (current && current.id === m.id) tr.className = 'playing';
         tr.innerHTML =
           '<td class="col-name">' +
           MPUtils.escapeHtml(m.name) +
@@ -1549,6 +1562,7 @@
         tr.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
+            e.stopPropagation(); // the space bar is also the player's own key
             play();
           }
         });
@@ -1561,6 +1575,7 @@
     container.innerHTML = '';
     container.appendChild(wrap);
     applyListOpenUI();
+    showPlayingRow();
   }
 
   function getSelectedTracks() {
@@ -1646,6 +1661,7 @@
     formatArtistRulesLabel: formatArtistRulesLabel,
     getGenre: getGenre,
     renderTable: renderTable,
+    showPlayingRow: showPlayingRow,
     get byId() {
       return byId;
     },
