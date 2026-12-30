@@ -1,5 +1,5 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v208';
+const CACHE = 'mp-shell-v209';
 const SHELL = [
   './',
   './index.html',
@@ -23,18 +23,20 @@ const SHELL = [
   './js/app.js',
   './js/data/musics.js',
   './js/data/lyrics-map.js',
-  './logo-web-removebg.png',
-  './logo-web.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/maskable-192.png',
-  './icons/maskable-512.png',
+  './icons/logo.svg',
+  './icons/logo-small.svg',
+  './icons/favicon-48.png',
+  './icons/app-touch-180.png',
+  './icons/app-192.png',
+  './icons/app-512.png',
+  './icons/app-maskable-192.png',
+  './icons/app-maskable-512.png',
   './manifest.webmanifest',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((path) => new Request(path, { cache: 'no-cache' })))).then(() => self.skipWaiting())
   );
 });
 

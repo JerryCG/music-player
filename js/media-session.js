@@ -36,8 +36,8 @@
     if (!path.endsWith('/')) path = path.replace(/\/[^/]*$/, '/');
     const base = window.location.origin + path;
     logoArtwork = [
-      { src: new URL('icons/icon-192.png', base).href, sizes: '192x192', type: 'image/png' },
-      { src: new URL('icons/icon-512.png', base).href, sizes: '512x512', type: 'image/png' },
+      { src: new URL('icons/app-maskable-192.png', base).href, sizes: '192x192', type: 'image/png' },
+      { src: new URL('icons/app-maskable-512.png', base).href, sizes: '512x512', type: 'image/png' },
     ];
 
     const handlers = {

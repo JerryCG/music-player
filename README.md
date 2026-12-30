@@ -77,10 +77,9 @@ js/
   utils.js
   playback-log.js          # on-device playback log (open the site with ?log)
 manifest.webmanifest
-icons/                     # manifest icons (any + maskable, 192/512)
+icons/                     # the logo: logo.svg, logo-small.svg, and the app icons made from them
 sw.js                      # app-shell cache only
-logo-web.png
-logo-web-removebg.png
+logo-web*.png              # the first logo, kept but not loaded
 lyrics/                    # one .lrc per track + _report.json / _misses.txt
 scripts/                   # lyrics download / map build / shift (stdlib Python)
   tools/                   # version matching: candidates with durations, offset check
