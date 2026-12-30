@@ -23,10 +23,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Go on inside the song, wait for the network, and tell when a new version is ready.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Leave the stored files of the other sites on jerrycg.github.io alone.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **904** (主角 / 那英). Next new track = **905**.
 - **Track count:** 903 entries. IDs 1–904 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v210` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v211` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -62,7 +62,7 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 | `js/audio-enhance.js` | Beat visualizer. Chrome/Edge: analyser taps `audio.captureStream()` so sound stays on the native `<audio>` output (background / lock screen); context suspended while hidden. Never route playback through `createMediaElementSource` on phones |
 | `js/utils.js` | Audio URL candidates + localStorage helpers |
 | `js/playback-log.js` | On-device playback log (`MPLog.add`): media events, pauses with their cause, source switches, page hide/freeze/reload. View, copy or clear it by opening the site with `?log` (Chrome tabs and the installed app share storage) |
-| `sw.js` | App-shell cache **only** — never MP3s. A new version is fetched past Chrome's own file cache (GitHub Pages allows 10 minutes there), and one version is served as one set of files, whatever `?id=` or `?log` says |
+| `sw.js` | App-shell cache **only** — never MP3s. A new version is fetched past Chrome's own file cache (GitHub Pages allows 10 minutes there), and one version is served as one set of files, whatever `?id=` or `?log` says. All sites on `jerrycg.github.io` share one storage, so it deletes only stores named `mp-shell-…` (Contemporary Art Hub: `art-hub-…`); keep that prefix |
 | `fonts/` | Outfit, Cormorant Garamond (Latin, Cyrillic) and the four characters 果子狸の, all under the SIL OFL (`fonts/LICENCES.txt`). `@font-face` is at the top of `css/styles.css`; nothing comes from Google. Chinese, Japanese and Korean text uses the device's fonts |
 | `icons/` | The logo, chosen by the owner on 2026-12-29: `logo.svg` (header) and `logo-small.svg` (32 px and below, no grooves). Made from them: `app-192/512.png` (rounded), `app-maskable-192/512.png` (full square, the mark inside the safe zone; also the media card without a cover), `app-touch-180.png`, `favicon-48.png`. Chrome changes the icon of an installed app only when the file **name** changes, so give a new drawing new names. The first logo is kept as `logo-web*.png`, `icon-*.png` and `maskable-*.png`; nothing loads them any more |
 | `archive/` | Historical; **not** loaded by the site. Still append `archive/legacy-catalog/musics.js` when adding tracks. |
@@ -120,7 +120,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Commit and push r
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v210** → next **v211**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v211** → next **v212**).
 
 6. Commit and push, then confirm the live site. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 
