@@ -2401,6 +2401,60 @@ button:focus-visible,
   opacity: 1;
 }
 
+/* A new version is ready (js/app.js, offerUpdate) */
+#update-note {
+  position: fixed;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  background: var(--bg-solid);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+#update-note[hidden] {
+  display: none;
+}
+
+/* An open panel or list goes first */
+body:has(#sleep-timer-panel:not([hidden]), #search-results:not([hidden]), .combobox-list:not([hidden])) #update-note {
+  visibility: hidden;
+}
+
+#update-note button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 0.88rem/1 var(--font-ui);
+  cursor: pointer;
+}
+
+#update-load {
+  padding: 0 0.35rem 0 1.25rem;
+}
+
+#update-load span {
+  margin-left: 0.4rem;
+  color: var(--gold-hot);
+}
+
+#update-later {
+  width: 44px;
+  border-radius: 999px;
+  color: var(--text-muted) !important;
+  font-size: 1.15rem !important;
+}
+
+.has-update-note #toast {
+  bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px));
+}
+
 /* Hidden audio */
 #audio-el {
   position: absolute;

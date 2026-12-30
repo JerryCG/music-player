@@ -74,6 +74,16 @@
   const FADE_IN_MS = 1400;
   const FADE_RETURN_MS = 2800;
   const FADE_LOW = 0.02;
+  /** While a song plays, its place is saved this often (opening the player again goes on there) */
+  const SAVE_PLACE_MS = 10000;
+  /**
+   * No network: keep the same song and try again, 1 s to 30 s apart and at once when the
+   * network is back. After WAIT_LIMIT_MS it counts as paused: music must not start by itself
+   * hours later. An address that never answers is given up after ANSWER_LIMIT_MS.
+   */
+  const RETRY_MAX_MS = 30000;
+  const WAIT_LIMIT_MS = 60 * 60 * 1000;
+  const ANSWER_LIMIT_MS = 20000;
   /** Which open copy of the player played last: only that one may go on by itself */
   const LAST_COPY_KEY = 'mp-last-copy';
   const COPY_ID = Math.random().toString(36).slice(2);
@@ -155,6 +165,25 @@
   let returnTimer = null;
   /** When continueOnReturn() started the music (Date.now()) */
   let continuedAt = 0;
+
+  /**
+   * Place to go to once the song is loaded: the player was opened again, or the same song
+   * gets another address. It stays until the song is really there.
+   * @type {{id: number, pos: number, quiet: boolean}|null}
+   */
+  let resumePoint = null;
+  let savedAt = 0;
+  /** Since when the song has been waiting for the network (Date.now()), else 0 */
+  let offlineSince = 0;
+  let waitTimer = null;
+  let waitDelay = 0;
+  /** Counts up whenever the waiting ends, so that a late answer changes nothing */
+  let waitToken = 0;
+  /** Rounds in which every address failed although the network works */
+  let deadRounds = 0;
+  /** After a failed prefetch, not before this time again */
+  let prefetchNotBefore = 0;
+  let prefetchDelay = 0;
 
   /** Volume chosen by the owner (or the sleep timer), without the soft stop and start */
   let userVolume = 0.9;
@@ -256,6 +285,10 @@
     el.addEventListener('error', onAudioError);
     el.addEventListener('timeupdate', () => {
       emit('timeupdate', getProgress());
+      if (resumePoint && !el.seeking && el.readyState >= 2 && el.currentTime >= resumePoint.pos - 1) {
+        resumePoint = null; // arrived
+      }
+      if (!el.paused && !stopping && Date.now() - savedAt > SAVE_PLACE_MS) persist();
       // Hidden pages may get slow timers; this event keeps coming. It also makes sure that
       // no song stays quiet.
       if (ramp) stepRamp();
@@ -276,6 +309,7 @@
       }
     });
     el.addEventListener('loadedmetadata', () => {
+      goToResumePoint();
       emit('timeupdate', getProgress());
       maybeResumePlayback();
     });
@@ -331,12 +365,17 @@
     });
     el.addEventListener('pause', () => {
       clearStallTimer();
-      if (stopping) dropStop(); // Chrome stopped the song during the fade
       // Natural end: the 'ended' handler advances (or the sleep timer stops)
       if (el.ended) {
         log('pause', 'ended');
         return;
       }
+      if (el.error && playbackIntent) {
+        // Chrome also pauses a song that broke off: the full download goes on with it
+        log('pause', 'error');
+        return;
+      }
+      if (stopping) dropStop(); // Chrome stopped the song during the fade
       // Track handoff / loading next / CDN switch: do NOT treat as user pause (Android
       // fires pause when src changes; clearing intent here breaks background autoplay).
       if (suppressEnded || advancing || pendingPlayRetry) {
@@ -367,6 +406,7 @@
         armAwake();
       }
       playbackIntent = false;
+      endWait();
       clearPlayRetries();
       stopBridge();
       document.body.classList.remove('is-playing');
@@ -387,6 +427,13 @@
     el.addEventListener('playing', () => {
       log('playing', srcLabel(el.currentSrc || el.getAttribute('src')));
       if (stopping) return;
+      endWait();
+      if (el.getAttribute('src') !== objectUrl) {
+        // An address has answered after all: the full download is not needed
+        if (blobAbort) blobAbort.abort();
+        blobAbort = null;
+        blobMode = false;
+      }
       if (gain < 1 && !ramp && !el.paused) rise();
       scheduleBridgeStop();
       clearStallTimer();
@@ -599,6 +646,10 @@
 
   function resumeIfIntended() {
     if (!playbackIntent || !audio || !currentTrack) return;
+    if (offlineSince && (waitTimer || audio.readyState < PRELOAD_MIN_READY)) {
+      if (waitTimer) retryLoad(); // the owner is back: do not wait for the next try
+      return;
+    }
     if (window.MPAudioEnhance && MPAudioEnhance.resume) MPAudioEnhance.resume();
     if (!audio.paused && !audio.ended) return;
     pendingPlayRetry = true;
@@ -637,8 +688,15 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) onFg();
       continueOnReturn();
-      if (document.hidden) armAwake();
-      else stopAwake('visible');
+      if (document.hidden) {
+        savePlace();
+        armAwake();
+      } else stopAwake('visible');
+    });
+    window.addEventListener('pagehide', savePlace);
+    window.addEventListener('online', function () {
+      prefetchNotBefore = 0;
+      if (offlineSince) retryLoad();
     });
     // Another open copy of the player started: this one need not wait any longer
     window.addEventListener('storage', function (e) {
@@ -783,6 +841,7 @@
   function armLoadTimer(track, generation, autoplay) {
     clearLoadTimer();
     loadTimer = setTimeout(function () {
+      loadTimer = null;
       if (generation !== loadGeneration) return;
       if (!audio || currentTrack !== track) return;
       // Still no usable media → try next CDN / path
@@ -790,7 +849,9 @@
         log('load-timeout', 'rs=' + audio.readyState);
         console.warn('Load timeout, trying alternate source for', track.name);
         urlAttempt += 1;
-        applyUrl(track, autoplay, generation);
+        keepPlace();
+        // Paused from outside meanwhile: load it, but do not play over the other app
+        applyUrl(track, autoplay && playbackIntent, generation);
       }
     }, document.hidden ? LOAD_TIMEOUT_HIDDEN_MS : LOAD_TIMEOUT_MS);
   }
@@ -803,7 +864,7 @@
     stallTimer = setTimeout(function () {
       stallTimer = null;
       if (!audio || !currentTrack || currentTrack !== armedTrack) return;
-      if (audio.paused || audio.ended) return;
+      if (audio.paused || audio.ended || loadTimer || blobAbort || offlineSince) return;
       // Playback kept moving (e.g. 'stalled' fired while data was still buffered):
       // leave it alone — the seek below would itself cause an audible glitch.
       if (audio.currentTime > armedAt + 0.5) return;
@@ -823,7 +884,8 @@
 
       // 2) if still starved shortly after, flip CDN while preserving position
       setTimeout(function () {
-        if (!audio || currentTrack !== track) return;
+        if (!audio || currentTrack !== track || !playbackIntent) return;
+        if (loadTimer || blobAbort || offlineSince) return;
         if (audio.currentTime > t + 0.5) return;
         if (audio.readyState >= 3 && !audio.paused) return;
         recoverWithAlternateUrl(track, t);
@@ -841,19 +903,15 @@
     startBridge('switch-source');
     suppressEnded = true;
     setStatus('loading');
+    if (!resumePoint && resumeAt > 1) resumePoint = { id: track.id, pos: resumeAt, quiet: false };
     audio.crossOrigin = 'anonymous';
     audio.src = url;
     audio.load();
     const onMeta = function () {
       audio.removeEventListener('loadedmetadata', onMeta);
       if (gen !== loadGeneration) return;
-      try {
-        if (Number.isFinite(resumeAt) && resumeAt > 0 && Number.isFinite(audio.duration)) {
-          audio.currentTime = Math.min(resumeAt, Math.max(0, audio.duration - 0.5));
-        }
-      } catch (_) {}
       suppressEnded = false;
-      tryPlay(track);
+      if (playbackIntent) tryPlay(track);
     };
     audio.addEventListener('loadedmetadata', onMeta);
     armLoadTimer(track, gen, true);
@@ -1189,7 +1247,7 @@
   /** Download the whole upcoming track into memory (one at a time, CDN fallbacks in order). */
   function prefetchTrack(track) {
     if (!track || typeof fetch !== 'function' || typeof AbortController === 'undefined') return;
-    if (prefetchState.id === track.id) return;
+    if (prefetchState.id === track.id || Date.now() < prefetchNotBefore) return;
     if (currentTrack && currentTrack.id === track.id) return;
     clearPrefetch();
     const urls = MPUtils.getAudioUrlCandidates(track);
@@ -1213,10 +1271,14 @@
           return;
         }
         prefetchState.url = blobUrl;
+        prefetchDelay = 0;
       })
       .catch(function () {
-        // Streaming still works; just no in-memory copy for this track
-        if (prefetchState.ctrl === ctrl) prefetchState = { id: null, url: null, ctrl: null };
+        // Streaming still works; just no in-memory copy for this track (yet)
+        if (prefetchState.ctrl !== ctrl) return;
+        prefetchState = { id: null, url: null, ctrl: null };
+        prefetchDelay = Math.min(120000, prefetchDelay ? prefetchDelay * 2 : 15000);
+        prefetchNotBefore = Date.now() + prefetchDelay;
       });
   }
 
@@ -1309,6 +1371,9 @@
     if (!track || !audio) return;
     const gen = ++loadGeneration;
     currentTrack = track;
+    endWait();
+    // Only a reopened player goes on inside the song; a song that is chosen starts at 0
+    if (resumePoint && (resumePoint.id !== track.id || !resumePoint.quiet)) resumePoint = null;
     urlAttempt = 0;
     blobMode = false;
     revokeObjectUrl();
@@ -1413,21 +1478,16 @@
         loadViaBlob(track, autoplay, generation);
         return;
       }
-      setStatus('error');
-      MPUtils.toast('Failed to load: ' + track.name);
-      emit('loaderror', track);
-      setTimeout(function () {
-        next(true);
-      }, 600);
+      skipBroken(track, generation);
       return;
     }
 
-    setStatus('loading');
+    setStatus(autoplay ? 'loading' : 'paused');
     const url = forcedUrl && urlAttempt === 0 ? forcedUrl : urls[urlAttempt];
     audio.crossOrigin = 'anonymous';
     // Prefer network stream (range requests); avoid long-lived full-file copies
     const prev = audio.getAttribute('src') || '';
-    if (prev !== url) {
+    if (prev !== url || audio.error) {
       log('load', srcLabel(url) + ' attempt=' + urlAttempt);
       // Replacing the source removes the current player from Chrome's media session
       if (autoplay) startBridge('load');
@@ -1446,7 +1506,7 @@
    * @param {boolean} [isRetry] silent retry from canplay
    */
   function tryPlay(track, isRetry) {
-    if (!audio || !track) return;
+    if (!audio || !track || audio.error) return;
     if (window.MPAudioEnhance && MPAudioEnhance.resume) MPAudioEnhance.resume();
 
     // Keep OS media session alive during background transitions
@@ -1515,56 +1575,187 @@
       setStatus('error');
       return;
     }
-    setStatus('loading');
+    setStatus(autoplay ? 'loading' : 'paused');
+    clearLoadTimer();
+    clearStallTimer();
     revokeObjectUrl();
-    blobAbort = new AbortController();
+    const ctrl = new AbortController();
+    blobAbort = ctrl;
     blobMode = true;
+    let noAnswer = false;
+    let answerTimer = null;
+    const waitForMore = function () {
+      clearTimeout(answerTimer);
+      answerTimer = setTimeout(function () {
+        noAnswer = true;
+        ctrl.abort();
+      }, ANSWER_LIMIT_MS);
+    };
+    waitForMore();
     log('load', 'full-download ' + srcLabel(url));
     if (autoplay) startBridge('full-download');
 
-    MPUtils.fetchAsMpegObjectUrl(url, blobAbort.signal)
+    MPUtils.fetchAsMpegObjectUrl(url, ctrl.signal, waitForMore)
       .then(function (blobUrl) {
-        if (generation != null && generation !== loadGeneration) return;
+        clearTimeout(answerTimer);
+        if (blobAbort !== ctrl) {
+          URL.revokeObjectURL(blobUrl);
+          return;
+        }
+        keepPlace();
         objectUrl = blobUrl;
         suppressEnded = false;
         audio.crossOrigin = 'anonymous';
         audio.src = objectUrl;
         audio.load();
-        if (autoplay) tryPlay(track);
+        if (autoplay && playbackIntent) tryPlay(track);
+        else setStatus('paused');
       })
       .catch(function (e) {
-        if (e && e.name === 'AbortError') return;
+        clearTimeout(answerTimer);
+        if (blobAbort !== ctrl) return; // another song or source meanwhile
+        blobAbort = null;
         console.warn('Blob load failed', e);
-        setStatus('error');
-        MPUtils.toast('Could not play: ' + track.name);
-        emit('loaderror', track);
-        setTimeout(function () {
-          next(true);
-        }, 800);
+        if (!playbackIntent) {
+          setStatus('paused'); // play() tries again
+        } else if (!noAnswer && /^HTTP 4(04|10)$/.test((e && e.message) || '')) {
+          skipBroken(track, generation);
+        } else {
+          waitForNetwork(track, generation);
+        }
       });
+  }
+
+  /** This song cannot be played at all: go on with the next one, if music is still wanted */
+  function skipBroken(track, generation) {
+    endWait();
+    setStatus('error');
+    MPUtils.toast('Could not play: ' + track.name);
+    emit('loaderror', track);
+    setTimeout(function () {
+      if (playbackIntent && generation === loadGeneration) next(true);
+    }, 800);
+  }
+
+  /**
+   * Every address failed. Without network the song stays and is tried again. If the network
+   * does work, it is tried once more and then skipped.
+   */
+  function waitForNetwork(track, generation) {
+    clearLoadTimer();
+    clearStallTimer();
+    clearPlayRetries();
+    if (!offlineSince) {
+      offlineSince = Date.now();
+      MPUtils.toast('No connection — waiting for the network');
+    }
+    document.body.classList.remove('is-playing');
+    setStatus('loading');
+    const token = ++waitToken;
+    networkAnswers(track).then(function (answers) {
+      if (token !== waitToken || generation !== loadGeneration) return;
+      deadRounds = answers ? deadRounds + 1 : 0;
+      if (deadRounds >= 2) {
+        skipBroken(track, generation);
+        return;
+      }
+      waitDelay = answers ? 1000 : Math.min(RETRY_MAX_MS, waitDelay ? waitDelay * 2 : 1000);
+      log('no-network', (answers ? 'answers, ' : '') + 'again in ' + waitDelay / 1000 + 's');
+      waitTimer = setTimeout(retryLoad, waitDelay);
+    });
+  }
+
+  /** Does any of the song's servers answer at all, whatever it says? */
+  function networkAnswers(track) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () {
+      ctrl.abort();
+    }, 5000);
+    const asked = MPUtils.getAudioUrlCandidates(track).map(function (url) {
+      return fetch(url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+    });
+    return Promise.any(asked).then(
+      function () {
+        clearTimeout(timer);
+        return true;
+      },
+      function () {
+        clearTimeout(timer);
+        return false;
+      }
+    );
+  }
+
+  function retryLoad() {
+    clearTimeout(waitTimer);
+    waitTimer = null;
+    waitToken += 1;
+    if (!currentTrack || !playbackIntent) return;
+    if (offlineSince && Date.now() - offlineSince > WAIT_LIMIT_MS) {
+      log('no-network', 'given up');
+      pause(true);
+      return;
+    }
+    keepPlace();
+    urlAttempt = 0;
+    blobMode = false;
+    applyUrl(currentTrack, true, loadGeneration);
+  }
+
+  /** The song plays, was paused, or another one was chosen */
+  function endWait() {
+    clearTimeout(waitTimer);
+    waitTimer = null;
+    waitToken += 1;
+    waitDelay = 0;
+    deadRounds = 0;
+    offlineSince = 0;
+  }
+
+  /** The same song is about to get another address: go on from where it is */
+  function keepPlace() {
+    if (resumePoint || !audio || !currentTrack || !(audio.currentTime > 1)) return;
+    resumePoint = { id: currentTrack.id, pos: audio.currentTime, quiet: false };
+  }
+
+  function goToResumePoint() {
+    if (!resumePoint || !currentTrack) return;
+    // Another address in the last seconds: play the end, not the whole song again
+    if (!resumePoint.quiet) resumePoint.pos = Math.min(resumePoint.pos, audio.duration - 0.5);
+    else if (!(resumePoint.pos < audio.duration - 2)) resumePoint.pos = 0;
+    if (resumePoint.id !== currentTrack.id || !(resumePoint.pos > 0)) {
+      resumePoint = null;
+      return;
+    }
+    if (resumePoint.quiet && canFade && !ramp) setGain(FADE_LOW); // 'playing' lets it rise
+    audio.currentTime = resumePoint.pos;
+  }
+
+  /** The next load of this song starts there (the player was opened again) */
+  function startAt(id, pos) {
+    if (pos > 1) resumePoint = { id: id, pos: pos, quiet: true };
+  }
+
+  /** Leaving the page. Only the copy that played last: another one may be playing by now */
+  function savePlace() {
+    if (MPUtils.storageGet(LAST_COPY_KEY, COPY_ID) === COPY_ID) persist();
   }
 
   function onAudioError() {
     if (!currentTrack) return;
     log('error', 'code=' + (audio && audio.error ? audio.error.code : '-') + ' attempt=' + urlAttempt);
+    if (blobMode && audio.getAttribute('src') !== objectUrl) return; // the last address, too late
     if (blobMode) {
-      setStatus('error');
-      MPUtils.toast('Could not play: ' + currentTrack.name);
-      emit('loaderror', currentTrack);
-      setTimeout(function () {
-        next(true);
-      }, 800);
+      skipBroken(currentTrack, loadGeneration);
       return;
     }
+    keepPlace();
     const urls = MPUtils.getAudioUrlCandidates(currentTrack);
     console.warn('Audio error on attempt', urlAttempt, urls[urlAttempt], audio && audio.error);
     urlAttempt += 1;
     const gen = loadGeneration;
-    if (urlAttempt < urls.length) {
-      applyUrl(currentTrack, true, gen);
-    } else {
-      applyUrl(currentTrack, true, gen); // blob branch
-    }
+    // After the last address applyUrl() turns to the blob. Paused meanwhile: load, but stay silent
+    applyUrl(currentTrack, playbackIntent, gen);
   }
 
   function markPlayed(id) {
@@ -1649,6 +1840,10 @@
       if (MPAudioEnhance.resume) MPAudioEnhance.resume();
     }
     keepMediaSessionPlaying();
+    if (currentTrack && (audio.error || (blobMode && !objectUrl && !blobAbort))) {
+      retryLoad(); // it could not be loaded before
+      return;
+    }
     tryPlay(currentTrack || { name: '' }, false);
     schedulePlayRetries();
   }
@@ -1664,7 +1859,14 @@
     stopAwake('pause');
     clearPlayRetries();
     stopBridge();
+    endWait();
     if (!audio) return;
+    if (audio.paused) {
+      // Nothing is sounding (still loading, no network), so no 'pause' event will come
+      document.body.classList.remove('is-playing');
+      setStatus('paused');
+      emit('pause', currentTrack);
+    }
     if (atOnce || !worthFading()) {
       finishStop();
       return;
@@ -1680,12 +1882,17 @@
   /** Pause and go back to the beginning */
   function stop() {
     pause();
+    resumePoint = null;
     if (stopping) rewindAfterStop = true;
     else if (audio) audio.currentTime = 0;
   }
 
   function togglePlay() {
     if (!audio) return;
+    if (offlineSince) {
+      pause(true); // waiting for the network, nothing is sounding
+      return;
+    }
     // A tap just after the automatic start was still meant as "play"
     if (audio.paused || stopping || Date.now() - continuedAt < 700) play();
     else pause();
@@ -1693,6 +1900,7 @@
 
   function replay() {
     if (!audio) return;
+    resumePoint = null;
     try {
       audio.currentTime = 0;
     } catch (_) {}
@@ -1804,6 +2012,7 @@
     } else {
       audio.currentTime = Math.max(0, Math.min(audio.duration, ratioOrTime));
     }
+    if (resumePoint) resumePoint.pos = audio.currentTime;
     emit('timeupdate', getProgress());
   }
 
@@ -1890,7 +2099,9 @@
     return Math.max(0, queue.length - idx);
   }
 
+  /** Also while a song waits for the network: the button then offers Pause */
   function isPlaying() {
+    if (offlineSince) return true;
     return audio && !audio.paused && !audio.ended && !stopping;
   }
 
@@ -1920,10 +2131,11 @@
     } else {
       artistMode = 'multi';
     }
+    savedAt = Date.now();
     MPUtils.storageSet(STORAGE_KEY, {
       id: currentTrack.id,
       mode,
-      position: audio ? audio.currentTime : 0,
+      position: resumePoint ? resumePoint.pos : audio ? audio.currentTime : 0,
       // Persist *session* scope (what is playing), not pending dropdown filters
       genre: sessionScope.genre || 'All',
       artist: artist,
@@ -1985,6 +2197,7 @@
 
   window.MPPlayer = {
     init,
+    startAt,
     on,
     setQueue,
     setMode,

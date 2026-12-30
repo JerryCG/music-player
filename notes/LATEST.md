@@ -2,7 +2,7 @@
 
 The single, always-current summary across all sessions. **Overwrite it at the end of every session**; do not add dates or session names to this file's name. Per-session history goes in `notes/sessions/` (one memo per session, never rewritten). The operating manual is [`AGENTS.md`](../AGENTS.md); where the two disagree on a fact, check git and the live site.
 
-Last updated: 2026-12-29 (new logo, v209; artist of Endeavors corrected to MitiS, v208; slower fades, 0.8 s out, 1.4 s in, 2.8 s after an interruption, v207; the name on two lines and built-in fonts, v206; soft pause and resume, spotlight for day and night, better search, v205; nine songs have timed lyrics from files the owner saved: 10, 14, 19, 20, 34, 35, 77, 99, 102, v204; 主角 has timed lyrics from a file the owner saved, v203; clearer disclaimer, I Can Only Imagine timed, two mismatched lyric files removed, v202; 主角 added without a lyric file, v201; before that: 过活, 还你茉莉, 向日葵朝着夜, MEMORIA (Fate/Zero ED), To the Beginning (Fate/Zero OP), 空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED) added, v199; then the lyrics audit of all 902 songs, v200; player behaviour as in v185). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
+Last updated: 2026-12-30 (five fixes from the full check, v210: place in the song, waiting for the network, new-version line, sleep timer, covers; new logo, v209; artist of Endeavors corrected to MitiS, v208; slower fades, 0.8 s out, 1.4 s in, 2.8 s after an interruption, v207; the name on two lines and built-in fonts, v206; soft pause and resume, spotlight for day and night, better search, v205; nine songs have timed lyrics from files the owner saved: 10, 14, 19, 20, 34, 35, 77, 99, 102, v204; 主角 has timed lyrics from a file the owner saved, v203; clearer disclaimer, I Can Only Imagine timed, two mismatched lyric files removed, v202; 主角 added without a lyric file, v201; before that: 过活, 还你茉莉, 向日葵朝着夜, MEMORIA (Fate/Zero ED), To the Beginning (Fate/Zero OP), 空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED) added, v199; then the lyrics audit of all 902 songs, v200; player behaviour as in v185). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
 
 ---
 
@@ -18,7 +18,7 @@ Last updated: 2026-12-29 (new logo, v209; artist of Endeavors corrected to MitiS
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
 | Catalog | 903 entries, ids 1–904, gap at 676. Last id **904** (主角 / 那英). Next **905** |
-| Service worker | `mp-shell-v209` (next bump v210) |
+| Service worker | `mp-shell-v210` (next bump v211) |
 | Lyrics | `_report.json`: total 895, ok 855, miss 40. `lyrics-map.js`: 865 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
 | Last song work | 2026-12-26: 后来的我们 (891), 海洋 (892), 如河 (RIVER FLOW) (893), 问情 (894); 2026-12-27: Unethical (895), 在夜里跳舞 (896), 珠玉 (897); 2026-12-28: 过活 (898), 还你茉莉 (899), 向日葵朝着夜 (900), MEMORIA (Fate/Zero ED) (901), To the Beginning (Fate/Zero OP) (902), 空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED) (903); 2026-12-29: 主角 (904) |
@@ -39,9 +39,9 @@ Last updated: 2026-12-29 (new logo, v209; artist of Endeavors corrected to MitiS
    - After a call or another app's sound of more than 10 minutes the music waits for Play or for the player to be opened (otherwise it could start aloud on the speaker long after the earphones were unplugged). Log line `system-resume-refused`.
    - Accepted: opening the player within an hour also continues after the earphones disconnected or during a call; an earphone tap during a stream may start the music over it.
    - Android notes "background playback would be muted" for Chrome on this phone: noted only, not muted (`mutedState` none). The silent playback suspected on 2026-12-24 was most likely not real.
-   - Launching the installed player by its icon while it is already open reloads the page, and a reload always starts playing.
-   - Seen in review, older than v184, not fixed: a pause on the lock screen while the player is switching to another address after a network stall is undone about 4 s later (`recoverWithAlternateUrl` and the load timeout call play without checking `playbackIntent`). Handle it together with the network-drop fix.
-3. **Network-drop fix — built and under review, not in the repo.** Reproduced in desktop Chrome with Android's page freezing switched on: if the network fails at a song change while hidden, the player skips through songs, then Chrome freezes the page about 90 s after the last sound and it stays silent. (The phone's log shows the same 90 s freeze after a pause.) Planned: retry the same song with growing delays, a very quiet (not silent) bridge while hidden, prefetch back-off, download timeouts, a sturdier log with a "last alive" record.
+   - Launching the installed player by its icon while it is already open reloads the page, and a reload always starts playing (since v210 inside the song, not at its beginning).
+   - Fixed in v210: music that was paused from outside during a stall no longer starts by itself when the player switches to another address.
+3. **No network — the core is in v210, long outages with the screen off are still open.** v210 keeps the song, tries again and lets Pause hold (tested on a computer: refused, hanging and cut connections). Not tried on the phone yet: one flight-mode test. Still open: with the screen off Chrome freezes the page about 90 s after the last sound, so after a longer outage the music goes on when the player is opened. History: reproduced in desktop Chrome with Android's page freezing switched on: if the network fails at a song change while hidden, the player skips through songs, then Chrome freezes the page about 90 s after the last sound and it stays silent. (The phone's log shows the same 90 s freeze after a pause.) Planned: retry the same song with growing delays, a very quiet (not silent) bridge while hidden, prefetch back-off, download timeouts, a sturdier log with a "last alive" record.
    - Correction to older notes: lock-screen and headset PLAY reach the page's handler first; Chrome asks Android for audio focus after the page's `play()`. On this phone Chrome may restart its foreground service from the background (`SYSTEM_ALLOW_LISTED`), so 完全允许后台行为 works.
    - Saved outside the repo as a patch against `2c6e394` (path in Claude's project memory, `lock-screen-lyrics-status`). It touches `media-session.js`, `player.js` and `sw.js`, so merge it with v182 by hand.
 4. **`scripts/download_lyrics.py` bugs (fix offered, owner has not decided):**
@@ -79,7 +79,7 @@ Last updated: 2026-12-29 (new logo, v209; artist of Endeavors corrected to MitiS
 - Light Music → instrumental placeholder. Genres are sometimes corrected right after an add.
 - The owner may ask before the mp3 is uploaded; check the CDN, prepare the add, push once it returns 200.
 - When asked for "the most suitable lyrics", match the version by length and check the timing against the audio (method in `AGENTS.md`). Report the first sung line's time.
-- After every push: wait for the deploy, confirm the live `sw.js` cache name, remind the owner to hard-refresh.
+- After every push: wait for the deploy, confirm the live `sw.js` cache name, remind the owner to tap “New version” in the player or to open it again.
 - Plain, affirmative wording; no contrasts with options they did not mention.
 
 ## Ideas for later (only if the owner asks)

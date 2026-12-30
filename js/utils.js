@@ -31,12 +31,19 @@ function getAudioUrlCandidates(track) {
 /**
  * Last-resort: fetch full file as audio/mpeg blob URL.
  * Prefer streaming; this holds the whole file in memory — revoke ASAP after use.
+ * `onAnswer` is called when the server answers, before the file itself arrives.
  */
-async function fetchAsMpegObjectUrl(url, signal) {
+async function fetchAsMpegObjectUrl(url, signal, onAnswer) {
   const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal, cache: 'no-store' });
+  if (onAnswer) onAnswer();
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  const buf = await res.arrayBuffer();
-  const blob = new Blob([buf], { type: 'audio/mpeg' });
+  const parts = [];
+  const reader = res.body.getReader();
+  for (let r = await reader.read(); !r.done; r = await reader.read()) {
+    parts.push(r.value);
+    if (onAnswer) onAnswer();
+  }
+  const blob = new Blob(parts, { type: 'audio/mpeg' });
   return URL.createObjectURL(blob);
 }
 

@@ -58,7 +58,7 @@
       },
       nexttrack: () => {
         try {
-          MPPlayer.next(true);
+          MPPlayer.next(false); // as in the app, so the sleep timer counts it
         } catch (_) {}
       },
       seekbackward: (details) => {

@@ -1,5 +1,5 @@
 /**
- * Sleep timer — session-only auto-stop (not persisted).
+ * Sleep timer — auto-stop. It survives a reload of the page (sessionStorage), not more.
  * Modes: time | songs | end of queue
  * Fades volume before stop; restores user volume after pause.
  */
@@ -7,6 +7,9 @@
   var TIME_FADE_MS = 45000;
   var LAST_SONG_FADE_MS = 20000;
   var TICK_MS = 500;
+  var SAVE_KEY = 'mp-sleep-timer';
+  /** A song count from longer ago belongs to another evening */
+  var SONGS_LIMIT_MS = 30 * 60 * 1000;
 
   /** @type {null | 'time' | 'songs' | 'queue'} */
   var activeMode = null;
@@ -54,6 +57,39 @@
     }
   }
 
+  /** Remember the running timer for a reload, or forget it */
+  function save() {
+    try {
+      if (!isActive()) sessionStorage.removeItem(SAVE_KEY);
+      else {
+        sessionStorage.setItem(
+          SAVE_KEY,
+          JSON.stringify({ mode: activeMode, deadline: deadlineMs, songs: Math.max(1, songsLeft), at: Date.now() })
+        );
+      }
+    } catch (_) {}
+  }
+
+  /** After the player has set up its queue: go on with the timer of the page before */
+  function restore() {
+    var old = null;
+    try {
+      old = JSON.parse(sessionStorage.getItem(SAVE_KEY));
+    } catch (_) {}
+    if (!old || isActive()) return;
+    if (old.mode === 'time') {
+      if (!(old.deadline > Date.now())) return save();
+      deadlineMs = old.deadline;
+    } else if (old.mode === 'songs' || old.mode === 'queue') {
+      if (!(old.songs > 0) || Date.now() - old.at > SONGS_LIMIT_MS) return save();
+      songsLeft = old.songs;
+    } else return;
+    activeMode = old.mode;
+    clearTick();
+    tickTimer = setInterval(onTick, TICK_MS);
+    updateUI();
+  }
+
   function clearTick() {
     if (tickTimer != null) {
       clearInterval(tickTimer);
@@ -84,6 +120,7 @@
     // When idle, leave status blank — title + Start already explain the panel.
     // "session only" is an implementation detail users do not need.
     if (!isActive()) return '';
+    if (activeMode !== 'time' && songsLeft < 1) return 'Fading out';
     // Always show remaining time/songs (including during volume fade)
     if (activeMode === 'time') return formatCountdown(remainingMs()) + ' left';
     if (activeMode === 'songs') {
@@ -107,7 +144,7 @@
       if (m > 0) return m + 'm';
       return totalSec + 's';
     }
-    return String(songsLeft);
+    return String(Math.max(1, songsLeft));
   }
 
   function updateUI() {
@@ -215,7 +252,6 @@
     fadeDurationMs = Math.max(5000, durationMs || TIME_FADE_MS);
     fadeStartedAt = Date.now();
     volumeBeforeFade = getUserVolume();
-    if (volumeBeforeFade < 0.05) volumeBeforeFade = 0.9;
     updateUI();
   }
 
@@ -238,13 +274,13 @@
     activeMode = null;
     deadlineMs = 0;
     songsLeft = 0;
+    save();
 
     if (window.MPPlayer && typeof MPPlayer.pause === 'function') {
       MPPlayer.pause(true); // the timer has faded already
     }
 
-    restoreUserVolume();
-    fading = false;
+    if (fading) restoreUserVolume(); // stopped without a fade: the volume is still the owner's
     finishing = false;
     updateUI();
     MPUtils.toast('Sleep timer ended');
@@ -351,6 +387,7 @@
     finishing = false;
     clearTick();
     tickTimer = setInterval(onTick, TICK_MS);
+    save();
     updateUI();
     showPanel(false);
   }
@@ -362,6 +399,7 @@
     activeMode = null;
     deadlineMs = 0;
     songsLeft = 0;
+    save();
     if (fading) {
       restoreUserVolume();
     }
@@ -389,6 +427,7 @@
     songsLeft -= 1;
     if (songsLeft <= 0) {
       songsLeft = 0;
+      save();
       updateUI();
       if (fromEnded) {
         // Track already finished naturally — stop without a pointless fade on silence
@@ -399,13 +438,22 @@
       }
       return true;
     }
+    save();
     updateUI();
     return false;
   }
 
+  /** Another selection was started: only "end of selection" depends on it */
   function onQueueChange() {
-    if (!isActive() && !fading) return;
-    cancelTimer({ message: 'Sleep timer cancelled (queue changed)' });
+    if (activeMode === 'songs' && fading) {
+      // Picked while the last song was fading: the new one is now the last
+      restoreUserVolume();
+      songsLeft = 1;
+      save();
+      updateUI();
+    }
+    if (activeMode !== 'queue') return;
+    cancelTimer({ message: 'Sleep timer off — it belonged to the last selection' });
   }
 
   function onVisibility() {
@@ -531,5 +579,6 @@
     onQueueChange: onQueueChange,
     cancel: cancelTimer,
     start: startTimer,
+    restore: restore,
   };
 })();

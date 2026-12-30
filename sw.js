@@ -1,5 +1,5 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v209';
+const CACHE = 'mp-shell-v210';
 const SHELL = [
   './',
   './index.html',
@@ -36,7 +36,12 @@ const SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((path) => new Request(path, { cache: 'no-cache' })))).then(() => self.skipWaiting())
+    // 'no-cache': ask the site. GitHub Pages lets the browser reuse files for 10 minutes, so a
+    // new version could be filled with the files of the old one.
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(SHELL.map((path) => new Request(path, { cache: 'no-cache' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -81,31 +86,30 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Never cache audio, lyrics APIs, or cover lookups via SW
+  // Only the player's own files: never audio, lyrics APIs or cover lookups
   if (
-    url.hostname.includes('jsdelivr') ||
-    url.hostname.includes('githubusercontent') ||
-    url.hostname.includes('lrclib') ||
-    url.hostname.includes('lyrics.ovh') ||
-    url.hostname.includes('itunes.apple.com') ||
+    url.origin !== self.location.origin ||
     url.pathname.endsWith('.mp3') ||
     url.pathname.endsWith('.lrc')
   ) {
     return;
   }
+  // The player's page is one file, whatever ?id= or ?log its address carries
+  const home = new URL('./', self.location).pathname;
+  const isPlayer =
+    req.mode === 'navigate' && (url.pathname === home || url.pathname === home + 'index.html');
 
+  // One version is one set of files: they change together, with the next CACHE name
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
-        .then((res) => {
-          if (res && res.ok && url.origin === self.location.origin) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    caches.open(CACHE).then((cache) =>
+      cache.match(isPlayer ? './index.html' : req).then(
+        (stored) =>
+          stored ||
+          fetch(req).then((res) => {
+            if (res.ok && req.mode !== 'navigate') cache.put(req, res.clone()).catch(() => {});
+            return res;
+          })
+      )
+    )
   );
 });

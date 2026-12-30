@@ -7,14 +7,22 @@
  *  3) Logo stays as a tiny corner watermark only (not the whole label).
  */
 (function () {
-  const CACHE_KEY = 'mp-disc-covers-v1';
-  const CACHE_MAX = 80;
+  /** Song id → cover address, or the time (ms) when no cover was found */
+  const CACHE_KEY = 'mp-disc-covers-v2';
+  const CACHE_MAX = 2000;
+  /** Look again for a missing cover after a month */
+  const MISS_LIMIT_MS = 30 * 24 * 60 * 60 * 1000;
+  /** The same recording: lengths of the song and of the cover's song differ by less */
+  const SAME_LENGTH_S = 2.5;
+  const OTHER_SCRIPT = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 
   let canvas = null;
   let coverImg = null;
   let watermark = null;
   let labelEl = null;
   let loadToken = 0;
+  /** @type {AbortController|null} the cover search under way */
+  let lookup = null;
   /** @type {object|null} track currently shown on the disc */
   let activeTrack = null;
 
@@ -63,6 +71,9 @@
 
   function init() {
     labelEl = document.querySelector('.disc-label');
+    try {
+      localStorage.removeItem('mp-disc-covers-v1'); // it held some covers of other records
+    } catch (_) {}
     canvas = document.getElementById('disc-art');
     coverImg = document.getElementById('disc-cover');
     watermark = document.getElementById('disc-watermark');
@@ -310,15 +321,27 @@
     }
   }
 
-  function writeCache(map) {
+  /** Read again just before writing: two lookups may be under way at once */
+  function remember(key, value) {
+    var map = readCache();
+    map[key] = value;
     var keys = Object.keys(map);
-    if (keys.length > CACHE_MAX) {
-      // Drop oldest-ish arbitrary keys
-      keys.slice(0, keys.length - CACHE_MAX).forEach(function (k) {
-        delete map[k];
-      });
-    }
+    if (keys.length > CACHE_MAX) delete map[keys[0] === key ? keys[1] : keys[0]];
     MPUtils.storageSet(CACHE_KEY, map);
+  }
+
+  /** Length of the song in seconds as soon as the player knows it (it may still be loading) */
+  function songLength(track, signal) {
+    return new Promise(function (resolve, reject) {
+      var tries = 0;
+      (function look() {
+        var p = window.MPPlayer ? MPPlayer.getProgress() : null;
+        if (signal && signal.aborted) return reject(new Error('another song'));
+        if (p && p.track && p.track.id === track.id && p.duration > 0) return resolve(p.duration);
+        if (++tries > 120) return reject(new Error('length unknown'));
+        setTimeout(look, 500);
+      })();
+    });
   }
 
   /** Lock-screen / notification art: always the picture that just appeared on the disc */
@@ -380,10 +403,11 @@
   }
 
   async function fetchCoverUrl(track, signal) {
-    var cache = readCache();
+    if (!track.id) return null; // the placeholder before the first song
     var key = String(track.id);
-    if (cache[key] === null) return null; // remembered miss
-    if (cache[key]) return upscaleItunesArt(cache[key]);
+    var known = readCache()[key];
+    if (typeof known === 'string') return upscaleItunesArt(known);
+    if (typeof known === 'number' && Date.now() - known < MISS_LIMIT_MS) return null;
 
     var term = cleanQueryPart(track.artist) + ' ' + cleanQueryPart(track.name);
     if (term.length < 2) return null;
@@ -398,54 +422,86 @@
     if (!res.ok) throw new Error('cover http ' + res.status);
     var data = await res.json();
     var results = (data && data.results) || [];
+    var byTitle = false;
     if (!results.length) {
       // Try title only
+      byTitle = true;
       var url2 =
         'https://itunes.apple.com/search?term=' +
         encodeURIComponent(cleanQueryPart(track.name)) +
         '&media=music&entity=song&limit=8';
       res = await fetch(url2, { signal: signal, credentials: 'omit' });
-      if (res.ok) {
-        data = await res.json();
-        results = (data && data.results) || [];
-      }
+      if (!res.ok) throw new Error('cover http ' + res.status);
+      data = await res.json();
+      results = (data && data.results) || [];
     }
 
     var best = pickBestCover(results, track);
+    // Title and singer do not both fit: the length decides whether it is this recording
+    if (best && !best.certain) {
+      var length = await songLength(track, signal);
+      var off = function (r) {
+        return Math.abs(r.trackTimeMillis / 1000 - length);
+      };
+      // Apple writes many Chinese, Japanese and Korean names in Latin letters, so those need not fit.
+      // Among Latin names an equal length alone is chance: title or singer has to fit as well.
+      var otherScript = OTHER_SCRIPT.test(track.name + track.artist);
+      if (!(off(best.result) <= SAME_LENGTH_S && (best.partly || otherScript))) {
+        // Among the answers for this singer the closest length wins
+        var near = byTitle || !otherScript ? [] : results.filter(function (r) {
+          return (r.artworkUrl100 || r.artworkUrl60) && off(r) <= 1.6;
+        });
+        near.sort(function (x, y) {
+          return off(x) - off(y);
+        });
+        best = near.length ? { result: near[0] } : null;
+      }
+    }
+    best = best && best.result;
     var art = best && (best.artworkUrl100 || best.artworkUrl60);
     if (art) {
       art = upscaleItunesArt(art);
-      cache[key] = art;
-      writeCache(cache);
+      remember(key, art);
       return art;
     }
-    cache[key] = null;
-    writeCache(cache);
+    remember(key, Date.now());
     return null;
   }
 
+  /** Names without accents, spaces and signs: "Celine Dion" = "Céline Dion", "The Fat Rat" = "TheFatRat" */
+  function plain(s) {
+    return MPUtils.normalizeText(s)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .normalize('NFC')
+      .replace(/&/g, 'and')
+      .replace(/[^\p{L}\p{N}]/gu, '');
+  }
+
+  function overlap(x, y) {
+    return !!x && !!y && (x.indexOf(y) >= 0 || y.indexOf(x) >= 0);
+  }
+
+  /** @returns {{result: object, certain: boolean, partly: boolean}|null} certain: title and singer fit, partly: one does */
   function pickBestCover(results, track) {
     if (!results || !results.length) return null;
-    var n = MPUtils.normalizeText(cleanQueryPart(track.name));
-    var a = MPUtils.normalizeText(cleanQueryPart(track.artist));
+    var n = plain(cleanQueryPart(track.name));
+    var a = plain(cleanQueryPart(track.artist));
     var best = null;
     var score = -1;
     for (var i = 0; i < results.length; i++) {
       var r = results[i];
       if (!r.artworkUrl100 && !r.artworkUrl60) continue;
-      var tn = MPUtils.normalizeText(r.trackName || '');
-      var an = MPUtils.normalizeText(r.artistName || '');
-      var s = 0;
-      if (tn === n) s += 6;
-      else if (tn.indexOf(n) >= 0 || n.indexOf(tn) >= 0) s += 3;
-      if (an.indexOf(a) >= 0 || a.indexOf(an) >= 0) s += 4;
+      var tn = plain(r.trackName);
+      var an = plain(r.artistName);
+      var title = overlap(tn, n);
+      var singer = overlap(an, a);
+      var s = (tn === n ? 6 : title ? 3 : 0) + (singer ? 4 : 0) + (title && an === a ? 1 : 0);
       if (s > score) {
         score = s;
-        best = r;
+        best = { result: r, certain: title && singer, partly: title || singer };
       }
     }
-    // Require at least a weak name match to avoid wrong covers
-    if (score < 3) return results[0].artworkUrl100 ? results[0] : null;
     return best;
   }
 
@@ -468,8 +524,9 @@
     pushMediaArtwork(canvas);
 
     // Progressive enhancement: real cover when available
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var signal = ctrl ? ctrl.signal : undefined;
+    if (lookup) lookup.abort();
+    lookup = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var signal = lookup ? lookup.signal : undefined;
 
     fetchCoverUrl(track, signal)
       .then(function (art) {

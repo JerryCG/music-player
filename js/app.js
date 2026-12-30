@@ -4,6 +4,8 @@
 (function () {
   /** True while the user is dragging the seek thumb (not mere focus). */
   let userSeekingProgress = false;
+  /** Session mark: the page is reloaded for a new version while the song is paused */
+  const STAY_PAUSED = 'mp-stay-paused';
 
   function boot() {
     const musics = typeof getMusics === 'function' ? getMusics() : window.MUSICS || [];
@@ -75,32 +77,70 @@
     let startList = MPLibrary.getSelectedTracks();
     if (!startList.length) startList = musics.slice();
 
+    // The player was opened again: go on inside the song, not at its beginning
+    if (MPPlayer.startAt && saved && saved.id === (deepId || saved.id)) MPPlayer.startAt(saved.id, saved.position);
     if (deepId && musics.some((m) => m.id === deepId)) {
       // Deep link ?id= — load silently; title/artist UI already show what is playing
       MPPlayer.setQueue(startList, deepId, (saved && saved.mode) || 'Random');
     } else if (saved && saved.id && musics.some((m) => m.id === saved.id)) {
       MPPlayer.setQueue(startList, saved.id, saved.mode || 'Random');
-      // Restore position after metadata
-      const a = MPPlayer.getAudio();
-      const pos = saved.position || 0;
-      const onMeta = () => {
-        if (pos > 0 && Number.isFinite(a.duration) && pos < a.duration) {
-          a.currentTime = pos;
-        }
-        a.removeEventListener('loadedmetadata', onMeta);
-      };
-      a.addEventListener('loadedmetadata', onMeta);
     } else {
       const mode = MPLibrary.getModePreference();
       MPPlayer.setQueue(startList, null, mode);
     }
 
-    MPPlayer.updateModeUI();
-
-    // Service worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if (sessionStorage.getItem(STAY_PAUSED)) {
+      // Reloaded for a new version while the song was paused: it stays paused
+      sessionStorage.removeItem(STAY_PAUSED);
+      MPPlayer.pause(true);
     }
+
+    MPPlayer.updateModeUI();
+    if (window.MPSleepTimer && MPSleepTimer.restore) MPSleepTimer.restore();
+
+    watchForUpdates();
+  }
+
+  /**
+   * New versions: the service worker stores one in the background while the old one stays on
+   * screen. Then a small line offers to open it; nothing reloads by itself.
+   */
+  function watchForUpdates() {
+    if (!('serviceWorker' in navigator)) return;
+    const sw = navigator.serviceWorker;
+    // On the very first visit the service worker only starts its work: nothing is new
+    let hadVersion = !!sw.controller;
+    let askedAt = 0;
+    sw.addEventListener('controllerchange', () => {
+      if (hadVersion) offerUpdate();
+      hadVersion = true;
+    });
+    const ask = () => {
+      if (document.hidden || Date.now() - askedAt < 30 * 60 * 1000) return;
+      askedAt = Date.now();
+      sw.ready.then((reg) => reg.update()).catch(() => {});
+    };
+    sw.register('./sw.js').then(ask, () => {});
+    document.addEventListener('visibilitychange', ask);
+  }
+
+  function offerUpdate() {
+    const note = document.getElementById('update-note');
+    if (!note || !note.hidden) return;
+    note.hidden = false;
+    document.body.classList.add('has-update-note');
+    document.getElementById('update-load').onclick = () => {
+      if (!MPPlayer.isPlaying()) sessionStorage.setItem(STAY_PAUSED, '1');
+      window.location.reload();
+    };
+    // Space presses the button here instead of playing or pausing the song
+    note.addEventListener('keydown', (e) => {
+      if (e.key === ' ') e.stopPropagation();
+    });
+    document.getElementById('update-later').onclick = () => {
+      note.hidden = true;
+      document.body.classList.remove('has-update-note');
+    };
   }
 
   /**
