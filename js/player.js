@@ -70,9 +70,9 @@
    * The element's volume is the owner's volume times `gain`. The lowest gain is not 0:
    * Chrome gives a song that has never been audible no media session.
    */
-  const FADE_OUT_MS = 400;
-  const FADE_IN_MS = 700;
-  const FADE_RETURN_MS = 1600;
+  const FADE_OUT_MS = 800;
+  const FADE_IN_MS = 1400;
+  const FADE_RETURN_MS = 2800;
   const FADE_LOW = 0.02;
   /** Which open copy of the player played last: only that one may go on by itself */
   const LAST_COPY_KEY = 'mp-last-copy';
