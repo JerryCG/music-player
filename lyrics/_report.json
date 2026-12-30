@@ -1,8 +1,8 @@
 {
     "total":  895,
-    "ok":  847,
+    "ok":  855,
     "skip_existing":  6,
-    "miss":  48,
+    "miss":  40,
     "by_source":  {
                       "netease":  50,
                       "lrclib":  8,
@@ -93,8 +93,9 @@
                       "name":  "当Fade遇见这些旋律",
                       "artist":  "Nightcore",
                       "file":  "dangfadeyujianzhexiexuanlv_nightcore.lrc",
-                      "status":  "miss",
-                      "meta":  "removed 2026-12-28: words of another recording"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; intro credits kept; times scaled by 1.12 to this sped-up version"
                   },
                   {
                       "id":  11,
@@ -128,8 +129,9 @@
                       "name":  "Sail Away Justice - Azure Lane Theme Song",
                       "artist":  "Anna Suzuki",
                       "file":  "sailawayjustice_annasuzuki.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; romanized Japanese"
                   },
                   {
                       "id":  15,
@@ -173,16 +175,17 @@
                       "artist":  "The Fat Rat",
                       "file":  "prideandfear_thefatrat.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:no-match | kugou:a912fda1:score=80"
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; replaces a wrong instrumental note"
                   },
                   {
                       "id":  20,
                       "name":  "風の夢 风之梦",
                       "artist":  "Nightcore",
                       "file":  "fengzhimeng_nightcore.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; wiki page, times added"
                   },
                   {
                       "id":  21,
@@ -306,16 +309,18 @@
                       "name":  "Speechless",
                       "artist":  "Ailee",
                       "file":  "speechless_ailee.lrc",
-                      "status":  "miss",
-                      "meta":  "removed 2026-12-28: words of another recording"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; singer changed to Ailee"
                   },
                   {
                       "id":  35,
                       "name":  "平行线",
                       "artist":  "黄霄云",
                       "file":  "pingxingxian_huangxiaoyun.lrc",
-                      "status":  "miss",
-                      "meta":  "netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29"
                   },
                   {
                       "id":  36,
@@ -689,8 +694,9 @@
                       "name":  "『あなたがいることで』TBS系 日曜劇場「テセウスの船」主題歌",
                       "artist":  "Uru",
                       "file":  "youni_uru.lrc",
-                      "status":  "miss",
-                      "meta":  "removed 2026-12-28: words of another recording"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29"
                   },
                   {
                       "id":  78,
@@ -886,8 +892,9 @@
                       "name":  "Home",
                       "artist":  "Sohyang",
                       "file":  "home_sohyang.lrc",
-                      "status":  "miss",
-                      "meta":  "removed 2026-12-28: words of another recording"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; web page, times added, two choruses this recording leaves out removed"
                   },
                   {
                       "id":  100,
@@ -912,8 +919,9 @@
                       "name":  "깨어나 Starting Now",
                       "artist":  "Ailee",
                       "file":  "startingnow_ailee.lrc",
-                      "status":  "miss",
-                      "meta":  "removed 2026-12-28: words of another recording"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, retimed against the mp3 2026-12-29; web page, times added"
                   },
                   {
                       "id":  103,

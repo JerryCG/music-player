@@ -1,11 +1,3 @@
-10	当Fade遇见这些旋律	Nightcore	removed 2026-12-28: words of another recording
-14	Sail Away Justice - Azure Lane Theme Song	Anna Suzuki	netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match
-20	風の夢 风之梦	Nightcore	netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match
-34	Speechless	Ailee	removed 2026-12-28: words of another recording
-35	平行线	黄霄云	netease:no-match | qq:no-match | kugou:no-match | lrclib:no-match
-77	『あなたがいることで』TBS系 日曜劇場「テセウスの船」主題歌	Uru	removed 2026-12-28: words of another recording
-99	Home	Sohyang	removed 2026-12-28: words of another recording
-102	깨어나 Starting Now	Ailee	removed 2026-12-28: words of another recording
 112	잊었니 你忘了吗	Sohyang	netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match
 121	『ファーストラヴ』初恋 映画「ファーストラヴ」主題歌	Uru	removed 2026-12-28: words of another recording
 122	蛍　サザンオールスターズ 萤火虫南方全明星 (永遠の０主題歌)	Uru	removed 2026-12-28: words of another recording

@@ -2,7 +2,7 @@
 
 The single, always-current summary across all sessions. **Overwrite it at the end of every session**; do not add dates or session names to this file's name. Per-session history goes in `notes/sessions/` (one memo per session, never rewritten). The operating manual is [`AGENTS.md`](../AGENTS.md); where the two disagree on a fact, check git and the live site.
 
-Last updated: 2026-12-29 (主角 has timed lyrics from a file the owner saved, v203; clearer disclaimer, I Can Only Imagine timed, two mismatched lyric files removed, v202; 主角 added without a lyric file, v201; before that: 过活, 还你茉莉, 向日葵朝着夜, MEMORIA (Fate/Zero ED), To the Beginning (Fate/Zero OP), 空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED) added, v199; then the lyrics audit of all 902 songs, v200; player behaviour as in v185). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
+Last updated: 2026-12-29 (nine songs have timed lyrics from files the owner saved: 10, 14, 19, 20, 34, 35, 77, 99, 102, v204; 主角 has timed lyrics from a file the owner saved, v203; clearer disclaimer, I Can Only Imagine timed, two mismatched lyric files removed, v202; 主角 added without a lyric file, v201; before that: 过活, 还你茉莉, 向日葵朝着夜, MEMORIA (Fate/Zero ED), To the Beginning (Fate/Zero OP), 空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED) added, v199; then the lyrics audit of all 902 songs, v200; player behaviour as in v185). Memo of the session before: [`sessions/2026-11-25_to_2026-12-24.md`](sessions/2026-11-25_to_2026-12-24.md).
 
 ---
 
@@ -18,8 +18,8 @@ Last updated: 2026-12-29 (主角 has timed lyrics from a file the owner saved, v
 |--|--|
 | Live | https://jerrycg.github.io/music-player/ (push to `main` deploys via `.github/workflows/static.yml`) |
 | Catalog | 903 entries, ids 1–904, gap at 676. Last id **904** (主角 / 那英). Next **905** |
-| Service worker | `mp-shell-v203` (next bump v204) |
-| Lyrics | `_report.json`: total 895, ok 847, miss 48. `lyrics-map.js`: 857 tracks |
+| Service worker | `mp-shell-v204` (next bump v205) |
+| Lyrics | `_report.json`: total 895, ok 855, miss 40. `lyrics-map.js`: 865 tracks |
 | Python | 3.14 only, via uv. Repo scripts are stdlib-only; `scripts/tools/lrc_offset.py` needs `--with numpy --with soundfile` |
 | Last song work | 2026-12-26: 后来的我们 (891), 海洋 (892), 如河 (RIVER FLOW) (893), 问情 (894); 2026-12-27: Unethical (895), 在夜里跳舞 (896), 珠玉 (897); 2026-12-28: 过活 (898), 还你茉莉 (899), 向日葵朝着夜 (900), MEMORIA (Fate/Zero ED) (901), To the Beginning (Fate/Zero OP) (902), 空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED) (903); 2026-12-29: 主角 (904) |
 
@@ -56,7 +56,7 @@ Last updated: 2026-12-29 (主角 has timed lyrics from a file the owner saved, v
 10. Minor: the Pages workflow uploads the whole repo (~23 MB with `archive/android-wrap/*.apk`). Harmless; the APK could be deleted if the owner wants.
 
 11. **Lyrics audit (2026-12-28, v200), rest open.** All 902 songs were checked by speech recognition, a singing curve and a sound classifier. Published with the owner's OK: 163 files retimed (words unchanged, lines not sung in that version left out), 77 tracks without sung words got the placeholder, 27 files with the words of another recording removed, and the Freesia file that had been stored under id 121 moved to id 66.
-   - Without a lyric file (48 in `lyrics/_misses.txt`): the player asks LRCLIB by itself. 346 and 398 have a title-only file ("暂无歌词"), because LRCLIB returns words of another recording for them. When the owner sends a lyric file, fit its timing with `lrc_offset.py`.
+   - Without a lyric file (40 in `lyrics/_misses.txt`): the player asks LRCLIB by itself. 346 and 398 have a title-only file ("暂无歌词"), because LRCLIB returns words of another recording for them. When the owner sends a lyric file, fit its timing with `lrc_offset.py`.
    - Timing not solved, left as it was: 11, 26, 31, 97, 174, 175, 180, 188, 253, 274, 288, 419, 513, 515, 548, 560, 574, 642, 714, 774, 775, 822.
    - Audio the owner may replace: 171, 274, 770, 100, 396, 469, 541 (muffled or mono); 155, 188, 748, 742 (break off); 85, 243 (50 kbps); 3, 758 (distorted); 288, 271 (excerpts). A replaced file needs its lyrics retimed.
 
