@@ -446,7 +446,7 @@ function getMusics() {
     {id:442,name:"Butterfly",artist:"和田光司",genre:"Japanese Pop",file:"butterfly_hetianguangsi.mp3"},
     {id:443,name:"Brave Heart",artist:"宮崎歩 (みやざき あゆみ)",genre:"Japanese Pop",file:"braveheart_gongqibu.mp3"},
     {id:444,name:"夜明",artist:"佐藤康夫 (き乃はち)",genre:"Light Music",file:"yeming_zuotengkangfu.mp3"},
-    {id:445,name:"Endeavors",artist:"Unknown",genre:"Electronic",file:"endeavors_unknown.mp3"},
+    {id:445,name:"Endeavors",artist:"MitiS",genre:"Electronic",file:"endeavors_unknown.mp3"},
     {id:446,name:"Down By The Salley Gardens",artist:"Joanie Madden",genre:"Western Pop",file:"downbythesalleygardens_joaniemadden.mp3"},
     {id:447,name:"Part 5 - Smash Hit OST",artist:"Douglas Holmquist",genre:"Electronic",file:"part5_douglasholmquist.mp3"},
     {id:448,name:"Late Autumn",artist:"Eddie",genre:"Light Music",file:"lateautumn_eddie.mp3"},

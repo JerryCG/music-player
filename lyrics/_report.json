@@ -3980,11 +3980,11 @@
                   {
                       "id":  445,
                       "name":  "Endeavors",
-                      "artist":  "unknown",
+                      "artist":  "MitiS",
                       "file":  "endeavors_unknown.lrc",
                       "status":  "ok",
-                      "source":  "kugou",
-                      "meta":  "netease:no-match | qq:empty | kugou:00d2be70:score=98"
+                      "source":  "manual",
+                      "meta":  "instrumental-placeholder"
                   },
                   {
                       "id":  446,

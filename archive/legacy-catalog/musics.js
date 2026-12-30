@@ -3113,7 +3113,7 @@ function getMusics() {
             genre:"Electronic",
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/endeavors_unknown.mp3?raw=true",
             name:"Endeavors",
-            artist:"unknown"
+            artist:"MitiS"
         },
         {
             id:446,
