@@ -80,9 +80,7 @@
       },
       stop: () => {
         try {
-          MPPlayer.pause();
-          const a = MPPlayer.getAudio();
-          if (a) a.currentTime = 0;
+          MPPlayer.stop();
         } catch (_) {}
       },
     };

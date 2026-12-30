@@ -316,17 +316,46 @@ body {
   box-shadow: var(--shadow-gold);
 }
 
-/*
- * Flex centering on .icon-btn handles geometry. Moon/sun emoji metrics differ:
- * ☾ needs a tiny lift; ☀ already sits higher in the em-box, so no extra lift.
- */
-#theme-toggle {
-  padding-top: 0;
-  padding-bottom: 1px; /* ☾ optical center */
+/* Day and night: the button shows the theme that is on */
+#theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-[data-theme="light"] #theme-toggle {
-  padding-bottom: 0; /* ☀ — drop the lift so it matches the moon's visual center */
+#theme-toggle .theme-sun,
+[data-theme="light"] #theme-toggle .theme-moon {
+  display: none;
+}
+
+[data-theme="light"] #theme-toggle .theme-sun {
+  display: block;
+}
+
+/* The new theme opens as a circle from the button (js/theme.js) */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Colours change at once, so the circle shows the finished theme */
+.theme-opening *,
+.theme-opening *::before,
+.theme-opening *::after {
+  transition: none !important;
 }
 
 /* —— Sleep timer —— */
@@ -2191,6 +2220,14 @@ button:focus-visible,
 .search-item.muted {
   color: var(--text-muted);
   cursor: default;
+}
+
+.search-label {
+  padding: 0.6rem 1rem 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .search-name {

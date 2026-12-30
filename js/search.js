@@ -1,11 +1,47 @@
 /**
- * Search songs / artists with debounce, keyboard nav, multi-token match
+ * Search songs / artists with debounce, keyboard nav, multi-token match.
+ * Best matches first, accents do not matter, and an empty box offers the last picks.
  */
 (function () {
   let allMusics = [];
   let onPlay = null;
   let activeIndex = -1;
   let currentResults = [];
+  /** The box is empty or still holds the last pick: the list shows recent songs */
+  let showingRecent = false;
+  let pickedLabel = '';
+  const RECENT_KEY = 'mp-recent-picks';
+  const RECENT_MAX = 6;
+  const MAX_RESULTS = 40;
+
+  /** "Señorita" is found with "senorita"; kana and hangul stay as they are */
+  function plain(s) {
+    return MPUtils.normalizeText(
+      String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
+    );
+  }
+
+  /** 0 the title itself, 1 title starts with it, 2 a word of the title does, 3 anything else */
+  function rank(m, q) {
+    const name = plain(m.name);
+    if (name === q) return 0;
+    if (name.startsWith(q)) return 1;
+    return (' ' + name).includes(' ' + q) ? 2 : 3;
+  }
+
+  function recentTracks() {
+    const ids = MPUtils.storageGet(RECENT_KEY, []);
+    if (!Array.isArray(ids)) return [];
+    return ids
+      .map((id) => allMusics.find((m) => m.id === id))
+      .filter(Boolean)
+      .slice(0, RECENT_MAX);
+  }
+
+  function remember(m) {
+    const ids = recentTracks().map((t) => t.id).filter((id) => id !== m.id);
+    MPUtils.storageSet(RECENT_KEY, [m.id].concat(ids).slice(0, RECENT_MAX));
+  }
 
   function init(musics, handlers = {}) {
     allMusics = musics;
@@ -16,9 +52,7 @@
     const run = MPUtils.debounce(getResults, 140);
     input.addEventListener('input', run);
     input.addEventListener('keydown', onKeyDown);
-    input.addEventListener('focus', () => {
-      if (input.value.trim()) getResults();
-    });
+    input.addEventListener('focus', getResults);
 
     document.addEventListener('click', (e) => {
       const box = document.querySelector('.search-container');
@@ -38,25 +72,35 @@
     // Never keep a separate "picked" line under the box
     clearPicked();
 
-    if (!q) {
-      hideResults();
+    showingRecent = !q || q === pickedLabel;
+    if (showingRecent) {
+      const recent = recentTracks();
+      if (!recent.length || document.activeElement !== input) {
+        hideResults();
+        return;
+      }
+      const label = document.createElement('div');
+      label.className = 'search-label';
+      label.textContent = 'Recent picks';
+      resultsEl.appendChild(label);
+      showTracks(resultsEl, recent, '');
       return;
     }
 
-    const hits = [];
+    let hits = [];
     // Full bar text after a pick: "Title — Artist" → exact track first
     const exact = MPUtils.findExactTrackLabel(allMusics, q);
     if (exact) {
       hits.push(exact);
     } else {
-      for (const m of allMusics) {
-        if (MPUtils.matchesQuery(m.name + ' ' + m.artist, q)) {
-          hits.push(m);
-          if (hits.length >= 40) break;
-        }
-      }
+      const low = plain(q);
+      hits = allMusics
+        .filter((m) => MPUtils.matchesQuery(plain(m.name + ' ' + m.artist), low))
+        .map((m) => ({ m: m, at: rank(m, low) }))
+        .sort((a, b) => a.at - b.at)
+        .slice(0, MAX_RESULTS)
+        .map((x) => x.m);
     }
-    currentResults = hits;
 
     if (!hits.length) {
       resultsEl.innerHTML = '<div class="search-item muted">No matches</div>';
@@ -64,8 +108,13 @@
       return;
     }
 
+    showTracks(resultsEl, hits, q);
+  }
+
+  function showTracks(resultsEl, tracks, q) {
+    currentResults = tracks;
     const frag = document.createDocumentFragment();
-    hits.forEach((m, i) => {
+    tracks.forEach((m, i) => {
       const div = document.createElement('div');
       div.className = 'search-item';
       div.setAttribute('role', 'option');
@@ -89,7 +138,11 @@
     // Put the full choice in the search field (autocomplete-style), not under it
     if (input) {
       input.value = m.name + ' - ' + m.artist;
+      pickedLabel = input.value.trim();
+      // The space bar and the other keys belong to the player again; a phone hides its keyboard
+      input.blur();
     }
+    remember(m);
     clearPicked();
     hideResults();
     clearResults();
@@ -131,7 +184,7 @@
       e.preventDefault();
       if (activeIndex >= 0 && currentResults[activeIndex]) {
         selectTrack(currentResults[activeIndex]);
-      } else if (currentResults[0]) {
+      } else if (currentResults[0] && !showingRecent) {
         selectTrack(currentResults[0]);
       }
     }
@@ -176,6 +229,7 @@
     if (input) {
       input.focus();
       input.select();
+      getResults();
     }
   }
 

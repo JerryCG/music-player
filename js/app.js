@@ -366,6 +366,11 @@
       const typing =
         tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target.isContentEditable;
 
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        MPSearch.focus();
+        return;
+      }
       // Focus search (same idea as many sites: type to find)
       if (e.key === '/' && !typing) {
         e.preventDefault();

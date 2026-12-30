@@ -63,6 +63,17 @@
    * player continues.
    */
   const SYSTEM_RESUME_LIMIT_MS = 10 * 60 * 1000;
+  /**
+   * Soft stop and start. A pause fades out first and then really pauses; going on rises
+   * again. When another app takes the sound, Chrome has stopped the song before the page
+   * hears of it, so there only the return can be soft, and it takes longer.
+   * The element's volume is the owner's volume times `gain`. The lowest gain is not 0:
+   * Chrome gives a song that has never been audible no media session.
+   */
+  const FADE_OUT_MS = 400;
+  const FADE_IN_MS = 700;
+  const FADE_RETURN_MS = 1600;
+  const FADE_LOW = 0.02;
   /** Which open copy of the player played last: only that one may go on by itself */
   const LAST_COPY_KEY = 'mp-last-copy';
   const COPY_ID = Math.random().toString(36).slice(2);
@@ -145,6 +156,19 @@
   /** When continueOnReturn() started the music (Date.now()) */
   let continuedAt = 0;
 
+  /** Volume chosen by the owner (or the sleep timer), without the soft stop and start */
+  let userVolume = 0.9;
+  let gain = 1;
+  /** @type {{from: number, to: number, start: number, ms: number, done: Function|null}|null} */
+  let ramp = null;
+  let rampTimer = null;
+  let riseMs = FADE_IN_MS;
+  /** pause() was called and the song is fading out */
+  let stopping = false;
+  let rewindAfterStop = false;
+  /** iPhones do not let a page change the volume: stop at once there */
+  let canFade = true;
+
   function emit(event, payload) {
     const fns = listeners[event];
     if (fns) {
@@ -204,6 +228,12 @@
     el.addEventListener('ended', () => {
       log('ended', suppressEnded ? 'suppressed' : '');
       if (suppressEnded) return;
+      if (stopping) {
+        // The owner has pressed pause just before the end
+        dropStop();
+        emit('pause', currentTrack);
+        return;
+      }
       // Sleep timer may consume this completion and stop instead of advancing
       if (
         window.MPSleepTimer &&
@@ -226,6 +256,10 @@
     el.addEventListener('error', onAudioError);
     el.addEventListener('timeupdate', () => {
       emit('timeupdate', getProgress());
+      // Hidden pages may get slow timers; this event keeps coming. It also makes sure that
+      // no song stays quiet.
+      if (ramp) stepRamp();
+      else if (gain < 1 && !el.paused) rise();
       // Song about to end: keep the media session alive across the change
       if (
         playbackIntent &&
@@ -248,7 +282,7 @@
     el.addEventListener('canplay', () => {
       clearLoadTimer();
       maybeResumePlayback();
-      if (!el.paused) setStatus('playing');
+      if (!el.paused && !stopping) setStatus('playing');
       ensureUpcomingAndPreload();
     });
     el.addEventListener('canplaythrough', () => {
@@ -257,6 +291,10 @@
       ensureUpcomingAndPreload();
     });
     el.addEventListener('play', () => {
+      if (stopping) {
+        log('play', 'fading-out');
+        return;
+      }
       log('play', playbackIntent ? '' : 'resumed-by-system');
       if (!playbackIntent && !el.paused) {
         const late = awakeCtx && Date.now() - interruptedAt > SYSTEM_RESUME_LIMIT_MS;
@@ -293,6 +331,7 @@
     });
     el.addEventListener('pause', () => {
       clearStallTimer();
+      if (stopping) dropStop(); // Chrome stopped the song during the fade
       // Natural end: the 'ended' handler advances (or the sleep timer stops)
       if (el.ended) {
         log('pause', 'ended');
@@ -315,6 +354,12 @@
       // Chrome resumes by itself after a short interruption ('play' restores intent);
       // otherwise continueOnReturn() does when the owner opens the player again.
       log('pause', playbackIntent ? 'external' : 'user');
+      // Whoever starts the song again (the page or Chrome), it begins quietly
+      riseMs = playbackIntent ? FADE_RETURN_MS : FADE_IN_MS;
+      if (el.paused) {
+        endRamp();
+        setGain(FADE_LOW);
+      }
       if (playbackIntent) {
         interruptedAt = Date.now();
         stoppedHere = false;
@@ -341,6 +386,8 @@
     });
     el.addEventListener('playing', () => {
       log('playing', srcLabel(el.currentSrc || el.getAttribute('src')));
+      if (stopping) return;
+      if (gain < 1 && !ramp && !el.paused) rise();
       scheduleBridgeStop();
       clearStallTimer();
       clearLoadTimer();
@@ -574,6 +621,7 @@
       log('continue-on-return', 'after ' + Math.round(age / 1000) + 's');
       continuedAt = Date.now();
       play();
+      riseMs = FADE_RETURN_MS;
     }, RETURN_DELAY_MS);
   }
 
@@ -607,8 +655,73 @@
     });
   }
 
+  function setGain(g) {
+    gain = g;
+    if (audio) audio.volume = Math.max(0, Math.min(1, userVolume * gain));
+  }
+
+  function endRamp() {
+    clearInterval(rampTimer);
+    rampTimer = null;
+    ramp = null;
+  }
+
+  function startRamp(to, ms, done) {
+    endRamp();
+    ramp = { from: gain, to: to, start: performance.now(), ms: ms, done: done || null };
+    rampTimer = setInterval(stepRamp, 20);
+  }
+
+  /** By the clock, so late timers make it coarser but never longer */
+  function stepRamp() {
+    if (!ramp) return;
+    const r = ramp;
+    const t = Math.min(1, (performance.now() - r.start) / r.ms);
+    // Even steps for the ear: slow at the quiet end
+    const eased = r.to > r.from ? t * t : t * (2 - t);
+    setGain(r.from + (r.to - r.from) * eased);
+    if (t < 1) return;
+    endRamp();
+    if (r.done) r.done();
+  }
+
+  function rise() {
+    startRamp(1, riseMs);
+    riseMs = FADE_IN_MS;
+  }
+
+  /** Forget a fade-out that is under way, without pausing */
+  function dropStop() {
+    stopping = false;
+    rewindAfterStop = false;
+    endRamp();
+  }
+
+  function finishStop() {
+    const rewind = rewindAfterStop;
+    dropStop();
+    if (!audio) return;
+    audio.pause();
+    if (rewind) audio.currentTime = 0;
+  }
+
+  /** Something is really sounding, and the song does not end by itself in the meantime */
+  function worthFading() {
+    return (
+      canFade &&
+      !audio.paused &&
+      !audio.ended &&
+      !audio.muted &&
+      audio.volume > 0 &&
+      audio.readyState >= 3 &&
+      audio.duration - audio.currentTime > BRIDGE_LEAD_S
+    );
+  }
+
   function init(audioEl) {
     audio = audioEl || document.createElement('audio');
+    audio.volume = 0.5;
+    canFade = audio.volume === 0.5;
     wireAudioElement(audio);
 
     // Shadow preloader (never attached to Web Audio — avoids MediaElementSource limits)
@@ -1200,6 +1313,8 @@
     blobMode = false;
     revokeObjectUrl();
     suppressEnded = true;
+    dropStop();
+    setGain(1); // a song starts at its full volume
     clearLoadTimer();
     clearStallTimer();
     clearPlayRetries();
@@ -1351,6 +1466,7 @@
 
     if (p && typeof p.then === 'function') {
       p.then(function () {
+        if (stopping) return; // paused again meanwhile
         audioUnlocked = true;
         playbackIntent = true;
         pendingPlayRetry = false;
@@ -1512,9 +1628,22 @@
     if (!audio) return;
     log('play()');
     playbackIntent = true;
-    pendingPlayRetry = true;
     advancing = false;
+    riseMs = FADE_IN_MS;
     audio.muted = false;
+    if (stopping) {
+      // Pressed again during the fade-out: the song has never stopped
+      dropStop();
+      pendingPlayRetry = false;
+      stoppedHere = false;
+      rise();
+      setStatus('playing');
+      keepMediaSessionPlaying();
+      document.body.classList.add('is-playing');
+      return;
+    }
+    pendingPlayRetry = true;
+    if (audio.paused) setGain(audio.currentTime > 1 ? FADE_LOW : 1);
     if (window.MPAudioEnhance) {
       if (MPAudioEnhance.ensureGraph) MPAudioEnhance.ensureGraph();
       if (MPAudioEnhance.resume) MPAudioEnhance.resume();
@@ -1524,7 +1653,8 @@
     schedulePlayRetries();
   }
 
-  function pause() {
+  /** @param {boolean} [atOnce] without the fade (the sleep timer has its own) */
+  function pause(atOnce) {
     log('pause()');
     playbackIntent = false;
     pendingPlayRetry = false;
@@ -1534,13 +1664,30 @@
     stopAwake('pause');
     clearPlayRetries();
     stopBridge();
-    if (audio) audio.pause();
+    if (!audio) return;
+    if (atOnce || !worthFading()) {
+      finishStop();
+      return;
+    }
+    if (stopping) return;
+    // The button answers at once; the media card follows the real pause
+    stopping = true;
+    document.body.classList.remove('is-playing');
+    setStatus('paused');
+    startRamp(FADE_LOW, FADE_OUT_MS, finishStop);
+  }
+
+  /** Pause and go back to the beginning */
+  function stop() {
+    pause();
+    if (stopping) rewindAfterStop = true;
+    else if (audio) audio.currentTime = 0;
   }
 
   function togglePlay() {
     if (!audio) return;
     // A tap just after the automatic start was still meant as "play"
-    if (audio.paused || Date.now() - continuedAt < 700) play();
+    if (audio.paused || stopping || Date.now() - continuedAt < 700) play();
     else pause();
   }
 
@@ -1660,13 +1807,19 @@
     emit('timeupdate', getProgress());
   }
 
-  function setVolume(v) {
+  /** @param {boolean} [passing] do not remember it (the sleep timer turning down) */
+  function setVolume(v, passing) {
     if (!audio) return;
-    audio.volume = Math.max(0, Math.min(1, v));
+    userVolume = Math.max(0, Math.min(1, v));
+    setGain(gain);
     audio.muted = false;
-    MPUtils.storageSet('mp-volume', audio.volume);
+    if (!passing) MPUtils.storageSet('mp-volume', userVolume);
     const slider = document.getElementById('volume-slider');
-    if (slider && Number(slider.value) !== audio.volume) slider.value = audio.volume;
+    if (slider && Number(slider.value) !== userVolume) slider.value = userVolume;
+  }
+
+  function getVolume() {
+    return userVolume;
   }
 
   function getProgress() {
@@ -1738,7 +1891,7 @@
   }
 
   function isPlaying() {
-    return audio && !audio.paused && !audio.ended;
+    return audio && !audio.paused && !audio.ended && !stopping;
   }
 
   function persist() {
@@ -1839,12 +1992,14 @@
     playById,
     play,
     pause,
+    stop,
     togglePlay,
     replay,
     next,
     previous,
     seek,
     setVolume,
+    getVolume,
     getProgress,
     getCurrentTrack,
     getAudio,

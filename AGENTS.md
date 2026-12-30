@@ -23,10 +23,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add timed lyrics for nine songs.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Soft pause and resume, a spotlight for day and night, better search.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **904** (主角 / 那英). Next new track = **905**.
 - **Track count:** 903 entries. IDs 1–904 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v204` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v205` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -48,7 +48,7 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 |------|------|
 | `js/data/musics.js` | **Only catalog.** `{id,name,artist,genre,file}`. Genres/artists derived at runtime. |
 | `js/data/lyrics-map.js` | Generated embed of every `lyrics/*.lrc`. Do not hand-edit. |
-| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s). `play()` retries run only while a track is starting; a pause from outside the page during steady playback (Android audio focus, Chrome controls) is accepted, never fought (fighting it looped pause/play: stutter and a flashing lock-screen card). Android only: if Chrome does not resume by itself, `continueOnReturn()` goes on once when the owner opens the player again (0.8 s on screen, at most an hour later, never after the owner's own pause or the sleep timer, not if the owner had seen it paused on screen, and only in the copy of the player that played last). While interrupted and hidden, an inaudible Web Audio signal (−66 dBFS, from 25 s after the pause, at most 60 min: `startAwake` / `stopAwake`) stops Chrome from freezing the page after 90 s, so a Play command from the lock screen, earphones or an automation app still works. It asks for no audio focus and must never touch the Media Session. Chrome may resume by itself only within 10 min (`SYSTEM_RESUME_LIMIT_MS`: unplugged earphones look like any interruption) and never after `pause()` from the page (owner, sleep timer). Android only: a silent looping WAV "bridge" `<audio>` plays from 2 s before a song ends (or any source change) until 1 s after the next song is playing, so Chrome's media session never empties between songs |
+| `js/player.js` | `<audio>` playback, shuffle list, CDN failover, blob fallback, persist. **Soft stop and start:** `pause()` fades out for 0.4 s and then really pauses (`pause(true)` at once), going on rises for 0.7 s, after an interruption 1.6 s. `audio.volume` = the owner's volume × `gain`, so read `MPPlayer.getVolume()` and never write `audio.volume` elsewhere. While `stopping`, `isPlaying()` is already false but the media card waits for the real pause, so the number of Media Session updates stays the same. Chrome stops the song before the page hears of an interruption, so only the return can be soft. Prefetches the **whole next track** into a blob once the current one is past 12% and plays it from memory (no network in background). Stall recovery acts only if `currentTime` stopped moving; hidden-page load/stall timeouts are longer (12 s / 15 s). `play()` retries run only while a track is starting; a pause from outside the page during steady playback (Android audio focus, Chrome controls) is accepted, never fought (fighting it looped pause/play: stutter and a flashing lock-screen card). Android only: if Chrome does not resume by itself, `continueOnReturn()` goes on once when the owner opens the player again (0.8 s on screen, at most an hour later, never after the owner's own pause or the sleep timer, not if the owner had seen it paused on screen, and only in the copy of the player that played last). While interrupted and hidden, an inaudible Web Audio signal (−66 dBFS, from 25 s after the pause, at most 60 min: `startAwake` / `stopAwake`) stops Chrome from freezing the page after 90 s, so a Play command from the lock screen, earphones or an automation app still works. It asks for no audio focus and must never touch the Media Session. Chrome may resume by itself only within 10 min (`SYSTEM_RESUME_LIMIT_MS`: unplugged earphones look like any interruption) and never after `pause()` from the page (owner, sleep timer). Android only: a silent looping WAV "bridge" `<audio>` plays from 2 s before a song ends (or any source change) until 1 s after the next song is playing, so Chrome's media session never empties between songs |
 | `js/library.js` | Genre/artist filters (exact + involves `+`), sort, table |
 | `js/app.js` | Wire-up, keyboard, restore filters from **session** (not pending UI). The timeline and lyrics are not drawn while the page is hidden; they catch up on `visibilitychange` (a song paused meanwhile sends no `timeupdate`) |
 | `js/lyrics.js` | Timed LRC from the embed; LRCLIB only if a file is missing. Tapping a line plays from it. Dragging the lyrics marks the middle line and shows the gold `#lyrics-seek` button (▶ time) for 3 s; tapping it plays from there |
@@ -57,8 +57,8 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 | `js/media-session.js` | Lock screen / headset. `disc-art.js` hands over the very picture the app shows (`setArtwork(track, canvas or image)`), copied at once to a 512×512 JPEG **blob** URL, so the card always matches the app; omit app logo when song art exists. Sends metadata, position and state **only when they change**: on Android each update costs Chrome new PendingIntents, and ColorOS kills Chrome when they pile up (open item 1). No lyric line on Android for the same reason |
 | `js/disc-art.js` | Disc visual + iTunes cover cache |
 | `js/sleep-timer.js` | Duration / N songs / end of selection |
-| `js/search.js` | Multi-token search; playing from search resets filters to All + Random |
-| `js/theme.js` | `dark` / `light` |
+| `js/search.js` | Multi-token search, best matches first, accents ignored; an empty box offers the last six picks; `/` or `Ctrl K` opens it; playing from search resets filters to All + Random |
+| `js/theme.js` | `dark` / `light`. The new theme opens as a circle from the button (view transition, 620 ms, the same effect as on the sibling site TennisVis); at once with reduced motion or an old browser |
 | `js/audio-enhance.js` | Beat visualizer. Chrome/Edge: analyser taps `audio.captureStream()` so sound stays on the native `<audio>` output (background / lock screen); context suspended while hidden. Never route playback through `createMediaElementSource` on phones |
 | `js/utils.js` | Audio URL candidates + localStorage helpers |
 | `js/playback-log.js` | On-device playback log (`MPLog.add`): media events, pauses with their cause, source switches, page hide/freeze/reload. View, copy or clear it by opening the site with `?log` (Chrome tabs and the installed app share storage) |
@@ -90,6 +90,7 @@ Audio URL order (`js/utils.js`): `raw.githubusercontent.com` (path + refs) → j
 | `mp-library-sort` | `id-asc` / `id-desc` / `title-asc` / `artist-asc` |
 | `mp-library-list-open` | track table expanded |
 | `mp-disc-covers-v1` | iTunes/cover cache |
+| `mp-recent-picks` | ids of the last six songs picked in the search |
 | `mp-lock-lyrics` | `true` when lock-screen lyrics are switched on |
 | `mp-last-copy` | id of the open copy of the player that played last |
 | `mp-playback-log` | Newest 600 playback-log lines (`js/playback-log.js`) |
@@ -118,7 +119,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Commit and push r
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v204** → next **v205**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v205** → next **v206**).
 
 6. Commit and push, then confirm the live site. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 

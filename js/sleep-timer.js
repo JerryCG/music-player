@@ -35,22 +35,14 @@
   }
 
   function getUserVolume() {
-    var a = window.MPPlayer && MPPlayer.getAudio && MPPlayer.getAudio();
-    if (a && typeof a.volume === 'number') return a.volume;
+    if (window.MPPlayer && typeof MPPlayer.getVolume === 'function') return MPPlayer.getVolume();
     var stored = MPUtils.storageGet('mp-volume', 0.9);
     return typeof stored === 'number' ? stored : 0.9;
   }
 
   /** Set playback volume without writing localStorage (used during fade). */
   function applyTransientVolume(v) {
-    v = Math.max(0, Math.min(1, v));
-    var a = window.MPPlayer && MPPlayer.getAudio && MPPlayer.getAudio();
-    if (a) {
-      a.volume = v;
-      a.muted = false;
-    }
-    var slider = $('volume-slider');
-    if (slider && Number(slider.value) !== v) slider.value = String(v);
+    if (window.MPPlayer && typeof MPPlayer.setVolume === 'function') MPPlayer.setVolume(v, true);
   }
 
   function restoreUserVolume() {
@@ -248,7 +240,7 @@
     songsLeft = 0;
 
     if (window.MPPlayer && typeof MPPlayer.pause === 'function') {
-      MPPlayer.pause();
+      MPPlayer.pause(true); // the timer has faded already
     }
 
     restoreUserVolume();
