@@ -23,10 +23,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Soft pause and resume, a spotlight for day and night, better search.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *The name on two lines, and fonts that come with the player.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **904** (主角 / 那英). Next new track = **905**.
 - **Track count:** 903 entries. IDs 1–904 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v205` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v206` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -63,6 +63,7 @@ Vanilla JS modules as IIFEs on `window` (`MPPlayer`, `MPLibrary`, …). `index.h
 | `js/utils.js` | Audio URL candidates + localStorage helpers |
 | `js/playback-log.js` | On-device playback log (`MPLog.add`): media events, pauses with their cause, source switches, page hide/freeze/reload. View, copy or clear it by opening the site with `?log` (Chrome tabs and the installed app share storage) |
 | `sw.js` | App-shell cache **only** — never MP3s |
+| `fonts/` | Outfit, Cormorant Garamond (Latin, Cyrillic) and the four characters 果子狸の, all under the SIL OFL (`fonts/LICENCES.txt`). `@font-face` is at the top of `css/styles.css`; nothing comes from Google. Chinese, Japanese and Korean text uses the device's fonts |
 | `icons/` | Manifest icons: `icon-192/512.png` (any) and `maskable-192/512.png` (logo at 62% on white, inside the safe zone). Generated from the 200×200 `logo-web.png`; replace with a larger original for sharper icons |
 | `archive/` | Historical; **not** loaded by the site. Still append `archive/legacy-catalog/musics.js` when adding tracks. |
 
@@ -119,7 +120,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Commit and push r
 
 4. `uv run --python 3.14 python scripts/build_lyrics_map.py`
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v205** → next **v206**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v206** → next **v207**).
 
 6. Commit and push, then confirm the live site. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 

@@ -1,9 +1,12 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v205';
+const CACHE = 'mp-shell-v206';
 const SHELL = [
   './',
   './index.html',
   './css/styles.css',
+  './fonts/cormorant-latin.woff2',
+  './fonts/outfit-latin.woff2',
+  './fonts/guozili-noto-serif-sc-600.woff2',
   './js/utils.js',
   './js/playback-log.js',
   './js/theme.js',
