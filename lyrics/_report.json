@@ -1,8 +1,8 @@
 {
-    "total":  895,
+    "total":  896,
     "ok":  855,
     "skip_existing":  6,
-    "miss":  40,
+    "miss":  41,
     "by_source":  {
                       "netease":  50,
                       "lrclib":  8,
@@ -8019,8 +8019,16 @@
                       "status":  "ok",
                       "source":  "manual",
                       "meta":  "file from the owner (王菲 version), singer and credits adapted, retimed against the mp3 2026-12-29"
+                  },
+                  {
+                      "id":  905,
+                      "name":  "烂奇迹",
+                      "artist":  "杨羊烊",
+                      "file":  "lanqiji_yangyangyang.lrc",
+                      "status":  "miss",
+                      "meta":  "no lyric file yet"
                   }
               ],
-    "updated_at":  "2026-12-29T16:30:00"
+    "updated_at":  "2026-12-31T17:56:24"
 }
 

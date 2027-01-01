@@ -904,7 +904,8 @@ function getMusics() {
     {id:901,name:"MEMORIA (Fate/Zero ED)",artist:"蓝井艾露",genre:"Japanese Pop",file:"memoria_lanjingailu.mp3",lufs:-6.9},
     {id:902,name:"To the Beginning (Fate/Zero OP)",artist:"Kalafina",genre:"Japanese Pop",file:"tothebeginning_kalafina.mp3",lufs:-8.9},
     {id:903,name:"空は高く風は歌う (天高云阔风语如歌) (Fate/Zero ED)",artist:"春奈るな",genre:"Japanese Pop",file:"tiangaoyunkuofengyuruge_lunaharuna.mp3",lufs:-7.1},
-    {id:904,name:"主角",artist:"那英",genre:"Chinese Pop",file:"zhujue_naying.mp3",lufs:-7.6}
+    {id:904,name:"主角",artist:"那英",genre:"Chinese Pop",file:"zhujue_naying.mp3",lufs:-7.6},
+    {id:905,name:"烂奇迹",artist:"杨羊烊",genre:"Chinese Pop",file:"lanqiji_yangyangyang.mp3",lufs:-10.6}
   ];
 }
 

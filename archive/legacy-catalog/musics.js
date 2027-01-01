@@ -6229,6 +6229,13 @@ function getMusics() {
             src:"https://github.com/JerryCG/music-collection-db/blob/main/music/zhujue_naying.mp3?raw=true",
             name:"主角",
             artist:"那英"
+        },
+        {
+            id:905,
+            genre:"Chinese Pop",
+            src:"https://github.com/JerryCG/music-collection-db/blob/main/music/lanqiji_yangyangyang.mp3?raw=true",
+            name:"烂奇迹",
+            artist:"杨羊烊"
         }
     ]
 }

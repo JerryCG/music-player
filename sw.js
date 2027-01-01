@@ -1,5 +1,5 @@
 /* App-shell service worker — does not cache large MP3s */
-const CACHE = 'mp-shell-v212';
+const CACHE = 'mp-shell-v213';
 const SHELL = [
   './',
   './index.html',
