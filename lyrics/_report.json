@@ -1,8 +1,8 @@
 {
     "total":  896,
-    "ok":  855,
+    "ok":  856,
     "skip_existing":  6,
-    "miss":  41,
+    "miss":  40,
     "by_source":  {
                       "netease":  50,
                       "lrclib":  8,
@@ -8025,8 +8025,9 @@
                       "name":  "烂奇迹",
                       "artist":  "杨羊烊",
                       "file":  "lanqiji_yangyangyang.lrc",
-                      "status":  "miss",
-                      "meta":  "no lyric file yet"
+                      "status":  "ok",
+                      "source":  "manual",
+                      "meta":  "file from the owner, timing checked against the mp3 2026-12-31, no shift"
                   }
               ],
     "updated_at":  "2026-12-31T17:56:24"

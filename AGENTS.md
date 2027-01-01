@@ -23,10 +23,10 @@ There is no backend, no bundler, no tests. Edit JS/CSS/HTML, bump the service wo
 
 Update this section on every catalog/SW change.
 
-- **HEAD:** *Add 杨羊烊 烂奇迹, lyrics to follow.* (confirm the hash with `git log --oneline -1`)
+- **HEAD:** *Add timed lyrics for 杨羊烊 烂奇迹.* (confirm the hash with `git log --oneline -1`)
 - **Catalog:** last id **905** (烂奇迹 / 杨羊烊). Next new track = **906**.
 - **Track count:** 904 entries. IDs 1–905 with a **gap at id 676** (never reuse 676).
-- **SW cache:** `mp-shell-v213` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
+- **SW cache:** `mp-shell-v214` in `sw.js`. Bump on every catalog, lyrics-map, or shell change.
 - **Working tree:** keep `main` clean except the in-progress add.
 - **Python:** 3.14 only, managed by uv (`python` resolves to it). The scripts are stdlib-only; do not install other versions. Use:
 
@@ -124,7 +124,7 @@ Owner typically sends: **title, artist, genre, mp3 filename**. Commit and push r
    uv run --no-project --python 3.14 --with numpy --with scipy --with av python -X utf8 scripts/tools/loudness.py <id>
    ```
 
-5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v213** → next **v214**).
+5. Bump `const CACHE = 'mp-shell-vNNN'` in `sw.js` (currently **v214** → next **v215**).
 
 6. Commit and push, then confirm the live site. Message style: `Add <artist> <title> with timed lyrics.` or `… with instrumental placeholder.`
 

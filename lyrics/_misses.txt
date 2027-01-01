@@ -38,4 +38,3 @@
 732	MementoMori OST	MementoMori	netease:no-match | qq:empty | kugou:no-candidate | lrclib:no-match
 744	Only My Heart Knows (가슴만 알죠) 사의찬미 Hymn Of Death OST	Sohyang	netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match
 770	Queen + I'm Every Woman	Jessie J	netease:no-match | qq:no-match | kugou:no-candidate | lrclib:no-match
-905	烂奇迹	杨羊烊	no lyric file yet
